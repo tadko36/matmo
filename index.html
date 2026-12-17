@@ -112,6 +112,7 @@ h2.s{font-size:26px;margin:30px 0 12px}
 .x{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--soft)}
 .hearts{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--bad)}
 .hearts svg{width:26px;height:26px}
+.endless .hearts{display:none}.lcnt{flex:none;display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 6px 5px 12px;font:800 15px Nunito,sans-serif;cursor:pointer}.lcnt[hidden]{display:none}.lcnt b{color:var(--ok)}.lcnt span{color:var(--soft)}.lcnt i{font-style:normal;background:var(--blue);color:#fff;border-radius:999px;padding:3px 10px}
 .lbody{flex:1;overflow-y:auto;padding:8px max(16px,4vw) 20px}
 .lin{max-width:720px;margin:0 auto}
 .ttag{display:inline-block;font-weight:800;font-size:14px;color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:99px;padding:3px 12px;margin-bottom:12px}
@@ -318,7 +319,7 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 
 <div id="lesson" role="dialog" aria-modal="true" aria-label="Lekcja">
   <div class="lhead"><button class="x" id="quit" aria-label="Zakończ lekcję"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
-    <div class="bar"><i id="lBar"></i></div><div class="hearts"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg><span id="lHearts">5</span></div></div>
+    <div class="bar"><i id="lBar"></i></div><button class="lcnt" id="lCnt" hidden title="Zakończ trening"></button><div class="hearts"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg><span id="lHearts">5</span></div></div>
   <div class="lbody"><div class="lin" id="lMain"></div></div>
   <div class="lfoot" id="lFoot"><div class="lin" id="lFootIn"></div></div>
 </div>
@@ -882,7 +883,7 @@ crown:'<svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z" fill="#ff
 
 /* ---------- UI ---------- */
 const $=id=>document.getElementById(id);
-let view='home',count=10;const pathGrade=null,prGrade=null;
+let view='home',count=0;const pathGrade=null,prGrade=null;
 const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)};
 const gradeBtns=(el,cur,fn)=>{el.innerHTML=GR.map(g=>`<button data-g="${g}" aria-pressed="${g===cur}" aria-label="Klasa ${g}">${g}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)fn(+b.dataset.g)}};
 const lv=id=>S.t[id]?.lv||0;
@@ -935,7 +936,7 @@ const toCur=()=>{const n=document.querySelector('.node.cur');if(n)n.scrollIntoVi
 function renderPractice(){
  const g=prGrade||S.grade||4;
  $('prTitle').textContent=`Zadania · klasa ${g}`;
- $('countSeg').innerHTML=[5,10,15,20].map(n=>`<button aria-pressed="${n===count}" data-n="${n}">${n}</button>`).join('');
+ $('countSeg').innerHTML=[0,5,10,15,20].map(n=>`<button aria-pressed="${n===count}" data-n="${n}"${n?'':' title="Zadania bez końca – kończysz, kiedy chcesz"'}>${n||'∞ Bez limitu'}</button>`).join('');
  $('units').innerHTML=G[g].map(([un,col,ts],u)=>`<div class="card uc" style="--c:${col}"><h3>${un}<small>${ts.length} ${pl(ts.length,'temat','tematy','tematów')}</small></h3>${ts.map(([n],j)=>{const id=`${g}.${u}.${j}`,s=S.t[id];const p=s&&s.n?s.ok/s.n:0;return`<button class="topic" data-id="${id}"><span>${n}</span>${l2(id)}<span class="mini" style="flex:none" title="Skuteczność"><i style="width:${p*100}%"></i></span></button>`}).join('')}</div>`).join('');
 }
 const l2=id=>lv(id)?`<b style="color:var(--sunD);font-size:14px;flex:none">★ ${lv(id)}</b>`:'';
@@ -983,14 +984,16 @@ function startPlan(g,i){const l=plan(g)[i];const tp=shuffle(l.topics),items=[];f
 function renderIntro(){const t=T[L.topics[0]],ex=mkItem(t.id,0).q;$('lBar').style.width='0';$('lHearts').textContent=L.hearts;
  $('lMain').innerHTML=`<span class="ttag">Dzień ${L.idx+1} · Nowy temat</span><h2 style="font-size:clamp(30px,5vw,40px);margin:4px 0 16px">${t.name}</h2><div class="card"><p class="muted" style="margin:0 0 8px;font-weight:800">Przykład z rozwiązaniem</p><div class="q">${ex.q}</div><p style="font-size:21px;font-weight:800;margin:14px 0 0">Odpowiedź: <span style="color:var(--ok)">${ex.show??ex.a}</span></p>${ex.hint?`<p style="margin:6px 0 0;font-weight:700">Jak to policzyć: ${ex.hint}</p>`:''}</div><p class="muted" style="margin-top:14px">Za chwilę ${L.total} podobnych zadań. Przy błędzie zobaczysz podpowiedź.</p>`;
  $('lFoot').className='lfoot';$('lFootIn').innerHTML=`<span></span><button class="big ok" id="go">Zaczynamy</button>`;$('go').onclick=()=>{L.phase='ask';renderQ()};$('go').focus()}
-function startTopic(id,n){const items=[];for(let i=0;i<n;i++)items.push(mkItem(id));begin({kind:'topic',topic:id,title:T[id].name,items})}
+function startTopic(id,n){if(!n)return begin({kind:'topic',endless:1,topic:id,title:T[id].name,items:[mkItem(id,0)],dd:0,run:0,miss:0,ans:0,pend:[]});const items=[];for(let i=0;i<n;i++)items.push(mkItem(id));begin({kind:'topic',topic:id,title:T[id].name,items})}
+function feed(){if(!L.endless||L.i<L.items.length)return;const k=L.pend.findIndex(x=>x.due<=L.i);L.items.push(k>=0?L.pend.splice(k,1)[0].it:mkItem(L.topic,L.dd))}
+function endCnt(){const c=$('lCnt');c.hidden=!L||!L.endless;if(c.hidden)return;c.innerHTML=`<b>✓ ${L.good}</b><span>z ${L.ans}</span><i>Zakończ</i>`;$('lBar').style.width=(L.good%10)*10+'%'}
 function startDaily(){
  const g=S.grade||4;let pool=topicsOf(g).filter(t=>lv(t.id));const nxt=topicsOf(g).find(t=>!lv(t.id));if(nxt)pool.push(nxt,nxt);
  if(pool.length<3)pool=pool.concat(topicsOf(g).slice(0,4));
  const w=pool.map(t=>{const s=S.t[t.id];return 1+(s&&s.n?(1-s.ok/s.n)*3:1)});const tot=w.reduce((a,b)=>a+b,0);
  const items=[];for(let i=0;i<10;i++){let r=Math.random()*tot,j=0;while(r>w[j]&&j<w.length-1){r-=w[j];j++}items.push(mkItem(pool[j].id))}
  begin({kind:'daily',title:'Szybka powtórka',items})}
-function begin(o){L={hearts:5,phase:'ask',...o,i:0,done:0,total:o.items.length,good:0,firstGood:0,xp:0,sel:'',t0:Date.now()};$('lesson').classList.add('on');document.body.style.overflow='hidden';L.phase==='intro'?renderIntro():renderQ()}
+function begin(o){$('lesson').classList.toggle('endless',!!o.endless);L={hearts:5,phase:'ask',...o,i:0,done:0,total:o.items.length,good:0,firstGood:0,xp:0,sel:'',t0:Date.now()};$('lesson').classList.add('on');document.body.style.overflow='hidden';L.phase==='intro'?renderIntro():renderQ();if(L.endless)toast('Ćwicz, ile chcesz – zadania się nie kończą. Gdy skończysz, kliknij „Zakończ”.')}
 const coarse=matchMedia('(pointer:coarse)').matches;
 const BL=/(^|[\s>(])\?(?=<\/(?:b|sup|span)>|\s?[=·:+−π√a-z;)])/g;
 let UI=null;
@@ -1051,8 +1054,8 @@ function hintCard(q,tname){const st=q.col?colSteps(q.col):[];const meth=METH[q.m
  return`<div class="exp hcard" id="hcard"><div class="exh"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="var(--sun)"/><path d="M9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z" fill="var(--soft)"/></svg>Wskazówka</div>${parts.map((x,i)=>`<p${i?'':' class="hl"'}>${x}</p>`).join('')}<p class="muted">Spróbuj teraz sam(a). Za zadanie z wskazówką dostaniesz 1 XP.</p></div>`}
 const pad=n=>`<div class="pad" id="pad">${['7','8','9','⌫','4','5','6','−','1','2','3',',','','0',n>1?'→':'','OK'].map(k=>k?`<button data-k="${k}" aria-label="${k==='→'?'Następne pole':k==='⌫'?'Usuń':k}" ${k==='OK'?'style="background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 3px 0 var(--blueD);font-size:17px"':''}>${k}</button>`:'<span></span>').join('')}</div>`;
 function renderQ(){
- const it=L.items[L.i],q=it.q,t=T[it.id];
- $('lBar').style.width=L.done/L.total*100+'%';$('lHearts').textContent=L.hearts;
+ feed();const it=L.items[L.i],q=it.q,t=T[it.id];
+ $('lBar').style.width=L.done/L.total*100+'%';$('lHearts').textContent=L.hearts;endCnt();
  UI=makeUI(q);noteEl=null;
  if(q.choices){if(typeof L.sel!=='string')L.sel=''}else if(!Array.isArray(L.sel)||L.sel.length!==UI.n)L.sel=Array(UI.n).fill('');
  if(L.act==null||L.act>=UI.n)L.act=UI.dir<0?UI.n-1:0;
@@ -1090,14 +1093,15 @@ function footAsk(){const f=$('lFoot');f.className='lfoot';$('lFootIn').innerHTML
 function check(skip){
  if(L.phase!=='ask')return;const it=L.items[L.i];if(!skip&&!isReady())return;
  const v=it.q.choices?L.sel:UI.comp(L.sel);
- if(skip&&!it.skipped){const again={...it,skipped:1,re:1,helped:it.helped};L.items.push(again);L.skips=(L.skips||0)+1;L.sel=null;L.act=null;L.i++;toast('Pominięte – to zadanie wróci na końcu lekcji');renderQ();return}
+ if(skip&&!it.skipped){const again={...it,skipped:1,re:1,helped:it.helped};if(L.endless)L.pend.push({it:again,due:L.i+3});else L.items.push(again);L.skips=(L.skips||0)+1;L.sel=null;L.act=null;L.i++;toast(L.endless?'Pominięte – to zadanie wróci za chwilę':'Pominięte – to zadanie wróci na końcu lekcji');renderQ();return}
  const ok=!skip&&isOk(it.q,v);L.phase='fb';
  const s=S.t[it.id]||(S.t[it.id]={lv:0,ok:0,n:0});
+ if(L.endless){if(!it.re)L.ans++;if(ok){L.run++;L.miss=0;if(L.run>=4&&L.dd<2){L.dd++;L.run=0;toast('Świetnie! Teraz trochę trudniejsze zadania.')}}else{L.run=0;L.miss++;if(L.miss>=2&&L.dd>0){L.dd--;L.miss=0}}}
  if(skip){L.unsolved=(L.unsolved||0)+1;L.done++}
  else{s.n++;S.solved++;
  if(ok){s.ok++;S.good++;L.good++;if(!it.tries&&!it.helped){L.firstGood++;L.xp+=2}else L.xp+=1;L.done++}
- else{L.hearts--;if(it.tries<1){const again=mkItem(it.id);again.q=it.q;again.tries=1;again.re=1;L.items.push(again);L.total++}else L.done++}}
- $('lBar').style.width=L.done/L.total*100+'%';$('lHearts').textContent=L.hearts;
+ else{if(!L.endless)L.hearts--;if(it.tries<1){const again=mkItem(it.id);again.q=it.q;again.tries=1;again.re=1;if(L.endless)L.pend.push({it:again,due:L.i+3});else L.items.push(again);L.total++}else L.done++}}
+ $('lBar').style.width=L.done/L.total*100+'%';$('lHearts').textContent=L.hearts;endCnt();
  const ans=it.q.show??it.q.a;
  $('lFoot').className='lfoot '+(ok?'good':'wrong');
  $('lFootIn').innerHTML=`<div class="fb"><div class="ic" style="background:${ok?'var(--ok)':'var(--bad)'}">${ok?icons.check:'<svg viewBox="0 0 24 24" width="26"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>'}</div><div><h3>${ok?P(praise):skip?'Pominięte – odpowiedź:':'Poprawna odpowiedź:'}</h3><p>${ok?'+'+(it.tries||it.helped?1:2)+' XP · przeczytaj wyjaśnienie':`<span style="font-size:20px">${ans}</span>`}</p></div></div><button class="big ${ok?'ok':'bad'}" id="nxt">Dalej</button>`;
@@ -1109,11 +1113,11 @@ function check(skip){
 }
 function next(){if(L.phase!=='fb')return;L.phase='ask';L.sel=null;L.act=null;
  if(L.hearts<=0)return finish(true);
- L.i++;if(L.i>=L.items.length)return finish(false);renderQ()}
+ L.i++;feed();if(L.i>=L.items.length)return finish(false);renderQ()}
 function finish(dead){
- const uniq=L.items.filter(x=>!x.re).length,accuracy=Math.min(100,Math.round(L.good/Math.max(1,uniq)*100));
- const perfect=!dead&&!L.unsolved&&L.firstGood===uniq;
- const pass=!dead&&accuracy>=(L.type==='test'||L.kind==='jump'?70:60);
+ const E=L.endless,uniq=E?L.ans:L.items.filter(x=>!x.re).length,accuracy=Math.min(100,Math.round(L.good/Math.max(1,uniq)*100));
+ const perfect=!dead&&!L.unsolved&&L.firstGood===uniq&&(!E||uniq>=10);
+ const pass=!dead&&accuracy>=(L.type==='test'||L.kind==='jump'?70:60)&&(!E||uniq>=10);
  if(pass){L.xp+=5;if(perfect)L.xp+=5}
  const before=liveStreak(),t=today();
  S.xp+=L.xp;S.days[t]=(S.days[t]||0)+L.xp;
@@ -1129,19 +1133,21 @@ function finish(dead){
  save();renderAll();
  const secs=Math.round((Date.now()-L.t0)/1000);
  $('lBar').style.width='100%';
- $('lMain').innerHTML=`${pass?confetti():''}<div class="end"><div style="max-width:170px;margin:auto">${mascot(dead?'sad':'happy')}</div><h1>${L.kind==='jump'?(pass?'Przeskok udany!':'Jeszcze nie tym razem'):dead?'Koniec serduszek':!pass?'Prawie!':L.kind==='plan'?`Dzień ${L.idx+1} zaliczony!`:perfect?'Lekcja bez błędu!':'Lekcja ukończona!'}</h1><p class="muted" style="font-size:17px">${L.kind==='jump'?(pass?`Odblokowano lekcje aż do dnia ${L.to+1}.`:'Test przeskoku wymaga 70% poprawnych odpowiedzi. Możesz spróbować ponownie albo przerobić te lekcje po kolei.'):dead?'Nic straconego – spróbuj jeszcze raz, tym razem pójdzie lepiej.':!pass?`${L.kind==='plan'?'Żeby zaliczyć ten dzień, potrzeba':'Żeby lekcja się liczyła, potrzeba'} co najmniej ${L.type==='test'?70:60}% poprawnych odpowiedzi. Spróbuj jeszcze raz!`:dayUp&&L.idx+1>=plan(L.g).length?'Cały plan roku ukończony. Jesteś mistrzem matematyki!':streakUp?`Seria rośnie: ${S.streak} ${S.streak===1?'dzień':'dni'} z rzędu!`:lvUp?`Temat „${T[one].name}” ma teraz ★ ${S.t[one].lv}.`:'Dobra robota, ćwiczenie czyni mistrza.'}</p>
- <div class="stats"><div class="stat hot"><b>+${L.xp}</b><span>XP</span></div><div class="stat"><b>${accuracy}%</b><span>poprawnie</span></div>${L.unsolved?`<div class="stat"><b>${L.unsolved}</b><span>${pl(L.unsolved,'pominięte zadanie','pominięte zadania','pominiętych zadań')} – nie liczą się</span></div>`:''}<div class="stat"><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b><span>czas</span></div></div>
+ $('lMain').innerHTML=`${pass?confetti():''}<div class="end"><div style="max-width:170px;margin:auto">${mascot(dead?'sad':'happy')}</div><h1>${E?(pass?'Świetny trening!':'Trening zakończony'):L.kind==='jump'?(pass?'Przeskok udany!':'Jeszcze nie tym razem'):dead?'Koniec serduszek':!pass?'Prawie!':L.kind==='plan'?`Dzień ${L.idx+1} zaliczony!`:perfect?'Lekcja bez błędu!':'Lekcja ukończona!'}</h1><p class="muted" style="font-size:17px">${E&&!pass?(uniq<10?`Rozwiązano ${uniq} ${pl(uniq,'zadanie','zadania','zadań')}. Żeby temat dostał gwiazdkę, rozwiąż w jednym treningu co najmniej 10 zadań, z czego 60% dobrze.`:'Żeby temat dostał gwiazdkę, potrzeba co najmniej 60% poprawnych odpowiedzi. Spróbuj jeszcze raz!'):E&&!lvUp&&!streakUp?`Rozwiązano ${uniq} ${pl(uniq,'zadanie','zadania','zadań')}. Dobra robota!`:L.kind==='jump'?(pass?`Odblokowano lekcje aż do dnia ${L.to+1}.`:'Test przeskoku wymaga 70% poprawnych odpowiedzi. Możesz spróbować ponownie albo przerobić te lekcje po kolei.'):dead?'Nic straconego – spróbuj jeszcze raz, tym razem pójdzie lepiej.':!pass?`${L.kind==='plan'?'Żeby zaliczyć ten dzień, potrzeba':'Żeby lekcja się liczyła, potrzeba'} co najmniej ${L.type==='test'?70:60}% poprawnych odpowiedzi. Spróbuj jeszcze raz!`:dayUp&&L.idx+1>=plan(L.g).length?'Cały plan roku ukończony. Jesteś mistrzem matematyki!':streakUp?`Seria rośnie: ${S.streak} ${S.streak===1?'dzień':'dni'} z rzędu!`:lvUp?`Temat „${T[one].name}” ma teraz ★ ${S.t[one].lv}.`:'Dobra robota, ćwiczenie czyni mistrza.'}</p>
+ <div class="stats"><div class="stat hot"><b>+${L.xp}</b><span>XP</span></div>${E?`<div class="stat"><b>${L.good}</b><span>${pl(L.good,'dobre rozwiązanie','dobre rozwiązania','dobrych rozwiązań')}</span></div>`:''}<div class="stat"><b>${accuracy}%</b><span>poprawnie</span></div>${L.unsolved?`<div class="stat"><b>${L.unsolved}</b><span>${pl(L.unsolved,'pominięte zadanie','pominięte zadania','pominiętych zadań')} – nie liczą się</span></div>`:''}<div class="stat"><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b><span>czas</span></div></div>
  ${xpToday()>=S.goal&&xpToday()-L.xp<S.goal?'<p style="font-weight:800;color:var(--ok)">Cel dzienny osiągnięty!</p>':''}</div>`;
  $('lFoot').className='lfoot';
  const ts=L.kind==='topic'?topicsOf(T[L.topic].g):[],nx=ts[ts.findIndex(t=>t.id===L.topic)+1];
- const again=L.kind==='topic'||(L.kind!=='daily'&&!pass)?`<button class="big blue" id="again">${dead||!pass?'Spróbuj ponownie':'Jeszcze raz'}</button>`:'';
+ const again=L.kind==='topic'||(L.kind!=='daily'&&!pass)?`<button class="big blue" id="again">${E?'Ćwicz dalej':dead||!pass?'Spróbuj ponownie':'Jeszcze raz'}</button>`:'';
  $('lFootIn').innerHTML=`${again}${nx?`<button class="big blue" id="nxtT" title="${nx.name}">Następny temat →</button>`:''}<button class="big ok" id="fin">Dalej</button>`;
- L.phase='end';const tp=L.topic,n=L.items.filter(x=>!x.re).length,pk=L.kind,pg=L.g,pi=L.idx,jt=L.to;
+ L.phase='end';endCnt();$('lCnt').hidden=true;const tp=L.topic,n=E?0:L.items.filter(x=>!x.re).length,pk=L.kind,pg=L.g,pi=L.idx,jt=L.to;
  $('fin').onclick=close;if($('again'))$('again').onclick=()=>pk==='plan'?startPlan(pg,pi):pk==='jump'?(close(),jumpModal(pg,jt)):startTopic(tp,n);if($('nxtT'))$('nxtT').onclick=()=>startTopic(nx.id,n);
  $('fin').focus();
 }
+function endIt(){if(!L||!L.endless||L.phase==='end')return;if(!L.ans){close();return}if(L.phase==='fb'){L.phase='x'}finish(false)}
 function close(){$('lesson').classList.remove('on');document.body.style.overflow='';L=null;renderAll();if(view==='home')toCur()}
-$('quit').onclick=()=>{if(!L||L.phase==='end'){close();return}modal(`<h3 style="justify-content:center">Przerwać lekcję?</h3><p>Postęp tej lekcji przepadnie.</p><div class="row" style="justify-content:center"><button class="big blue" data-a="no">Ćwiczę dalej</button><button class="big bad" data-a="yes">Przerwij</button></div>`,a=>{if(a==='yes')close()})};
+$('lCnt').onclick=()=>endIt();
+$('quit').onclick=()=>{if(!L||L.phase==='end'){close();return}if(L.endless){endIt();return}modal(`<h3 style="justify-content:center">Przerwać lekcję?</h3><p>Postęp tej lekcji przepadnie.</p><div class="row" style="justify-content:center"><button class="big blue" data-a="no">Ćwiczę dalej</button><button class="big bad" data-a="yes">Przerwij</button></div>`,a=>{if(a==='yes')close()})};
 document.addEventListener('keydown',e=>{if(!L||$('modal').classList.contains('on'))return;
  if(e.key==='Enter'){e.preventDefault();if(L.phase==='intro'){L.phase='ask';renderQ()}else if(L.phase==='ask')check();else if(L.phase==='fb')next();else if(L.phase==='end')close();return}
  const it=L.items[L.i];if(L.phase==='ask'&&it&&it.q.choices&&/^[1-4]$/.test(e.key)){const b=document.querySelector(`#ch button[data-c="${+e.key-1}"]`);if(b)b.click()}});
@@ -1151,7 +1157,7 @@ $('dailyBtn').onclick=()=>{const g=S.grade||4,i=pdone(g);i>=plan(g).length?start
 function askGrade(){modal(`<div style="max-width:130px;margin:auto">${mascot()}</div><h3 style="justify-content:center;font-size:28px">Cześć, jestem lisek Matix!</h3><p>Do której klasy chodzisz? Ułożę Ci plan na cały rok, zadania i postępy tylko dla tej klasy.</p><div class="grades">${GR.map(g=>`<button data-a="${g}">${g}</button>`).join('')}</div>`,a=>{S.grade=+a;save();renderAll()})}
 
 /* ---------- hot reload ---------- */
-const start=d=>{if(d&&d.view)view=d.view;show(view);if(d&&d.L){L=d.L;$('lesson').classList.add('on');document.body.style.overflow='hidden';if(L.phase==='end')close();else if(L.phase==='intro')renderIntro();else{L.phase='ask';renderQ()}}if(!S.grade)askGrade()};
+const start=d=>{if(d&&d.view)view=d.view;show(view);if(d&&d.L){L=d.L;$('lesson').classList.add('on');$('lesson').classList.toggle('endless',!!L.endless);document.body.style.overflow='hidden';if(L.phase==='end')close();else if(L.phase==='intro')renderIntro();else{L.phase='ask';renderQ()}}if(!S.grade)askGrade()};
 start({});
 
 
