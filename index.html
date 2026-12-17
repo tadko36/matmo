@@ -908,6 +908,372 @@ Object.assign(METH,{
  'Jednostki długości':'1 km = 1000 m, 1 m = 10 dm = 100 cm, 1 dm = 10 cm, 1 cm = 10 mm.',
  'Ceny i zakupy':'Koszt = cena jednej sztuki · liczba sztuk. Cena jednostkowa = koszt : liczba sztuk. Żeby porównać opłacalność, policz, ile kosztuje ta sama liczba sztuk w obu wariantach.',
  'Dane w tabeli':'Czytaj tabelę wierszami i kolumnami. Średnia = suma wszystkich wartości : ich liczba.'});
+/* ---------- program kl. 4–8 ułożony według kolejności działów w podręcznikach (MzP 4–6, Matematyka wokół nas 7–8) ---------- */
+const GEN={},OLDN={};
+for(let g=1;g<=8;g++)G[g].forEach(([un,c,ts],u)=>ts.forEach(([n,f],j)=>{GEN[g+'|'+n]=f;if(g>=4)OLDN[`${g}.${u}.${j}`]=n}));
+const p2=m=>String(m).padStart(2,'0');
+const axisSvg=(n,lab,mk)=>{const x=i=>20+i*260/(n-1);let s=`<line x1="10" y1="40" x2="294" y2="40" stroke="currentColor" stroke-width="3"/><path d="M292 33L304 40L292 47Z" fill="currentColor"/>`;
+ for(let i=0;i<n;i++)s+=`<line x1="${x(i)}" y1="31" x2="${x(i)}" y2="49" stroke="currentColor" stroke-width="2.5"/>`;
+ for(const[i,t]of Object.entries(lab))s+=`<text x="${x(+i)}" y="72" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">${t}</text>`;
+ s+=`<path d="M${x(mk)} 28L${x(mk)-7} 10H${x(mk)+7}Z" fill="var(--bad)"/>`;
+ return`<svg class="v" width="310" height="82" viewBox="0 0 310 82">${s}</svg>`};
+const ynBank=(bank,hint)=>{const[s,y]=P(bank);return YN(`Czy to zdanie jest prawdziwe?<br><b>${s}</b>`,y,hint)};
+const pick=(...fs)=>d=>P(fs)(d);
+const MN=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'],MG=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'],DM=[31,28,31,30,31,30,31,31,30,31,30,31],DN=['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'];
+const sgx=k=>k===1?' + x':k===-1?' − x':sg(k)+'x';
+const NG={
+/* ===== klasa 4 ===== */
+'Rachunki pamięciowe – dodawanie i odejmowanie':d=>{if(!R(0,3)){const s=R(3,d?40:15),a=R(10,60),up=R(0,1),v=[0,1,2,3].map(i=>up?a+s*i:a+s*(4-i));return N(`Jaka liczba będzie następna w ciągu?<br><b>${v.join(', ')}, …</b>`,up?a+4*s:a,{hint:`Każda kolejna liczba jest o ${s} ${up?'większa':'mniejsza'} od poprzedniej.`})}
+ const a=d?R(100,900):R(20,99),b=d?R(11,99):R(6,Math.min(59,a-1));
+ return R(0,1)?N(`<b>${a} + ${b} = ?</b>`,a+b,{hint:`Dodaj najpierw ${b-b%10}, a potem ${b%10}.`}):N(`<b>${a} − ${b} = ?</b>`,a-b,{hint:`Odejmij najpierw ${b-b%10}, a potem ${b%10}.`})},
+'O ile więcej, o ile mniej':d=>{const a=R(12,d?500:120),k=R(5,d?150:60),t=R(0,2);
+ if(t===0)return N(`Podaj liczbę o ${k} większą od ${a}.`,a+k,{hint:`O ${k} większa – dodajemy: ${a} + ${k}.`});
+ if(t===1)return N(`Podaj liczbę o ${k} mniejszą od ${a+k}.`,a,{hint:`O ${k} mniejsza – odejmujemy: ${a+k} − ${k}.`});
+ const n1=P(names),n2=P(names.filter(x=>x!==n1));return N(`${n1} ma ${a+k} naklejek, a ${n2} ma ${a}. O ile więcej naklejek ma ${n1}?`,k,{hint:`O ile więcej – odejmujemy: ${a+k} − ${a}.`})},
+'Rachunki pamięciowe – mnożenie i dzielenie':d=>{let a,b,h;if(d===0){a=R(2,10);b=R(2,10);h='Skorzystaj z tabliczki mnożenia.'}else if(d===1){a=R(11,25);b=R(2,6);h=`Rozbij: 10 · ${b} + ${a-10} · ${b}.`}else{a=R(2,9)*10;b=R(2,9);h=`Policz ${a/10} · ${b} i dopisz zero.`}
+ return R(0,1)?N(`<b>${a} · ${b} = ?</b>`,a*b,{hint:h}):N(`<b>${a*b} : ${b} = ?</b>`,a,{hint:`Szukasz liczby, która pomnożona przez ${b} da ${a*b}.`})},
+'Ile razy więcej, ile razy mniej':d=>{const a=R(2,d?20:10),k=R(2,9),t=R(0,2);
+ if(t===0)return N(`Podaj liczbę ${k} razy większą od ${a}.`,a*k,{hint:`${k} razy większa – mnożymy: ${a} · ${k}.`});
+ if(t===1)return N(`Podaj liczbę ${k} razy mniejszą od ${a*k}.`,a,{hint:`${k} razy mniejsza – dzielimy: ${a*k} : ${k}.`});
+ return N(`Rower kosztuje ${a*k*10} zł, a hulajnoga ${a*10} zł. Ile razy droższy jest rower od hulajnogi?`,k,{hint:`Ile razy – dzielimy: ${a*k*10} : ${a*10}.`})},
+'Zadania tekstowe':d=>{const t=R(0,2);
+ if(t===0){const n=R(2,d?9:5),c=R(2,d?19:9),p=R(1,9);return N(`Kupiono ${n} ${pl(n,'zeszyt','zeszyty','zeszytów')} po ${c} zł i długopis za ${p} zł. Ile zapłacono razem (zł)?`,n*c+p,{hint:`${n} · ${c} + ${p}`})}
+ if(t===1){const a=R(20,50),b=R(3,15),c=R(2,15);return N(`Autobusem jechało ${a} pasażerów. Na przystanku ${b} wysiadło, a ${c} wsiadło. Ilu pasażerów jedzie teraz?`,a-b+c,{hint:`${a} − ${b} + ${c}`})}
+ const k=R(2,6),e=R(3,d?12:9),z=R(1,e-1);return N(`${k*e} cukierków rozdzielono po równo między ${k} dzieci. Każde dziecko zjadło ${z}. Ile cukierków zostało każdemu dziecku?`,e-z,{hint:`${k*e} : ${k} − ${z}`})},
+'Oś liczbowa':d=>{const st=P(d?[2,5,25,50,100]:[1,2,5,10]),s=R(0,d?20:10)*st,n=R(7,11),j=d>1?2:1,k=R(j+1,n-1);return N(`Jaka liczba jest zaznaczona strzałką?${axisSvg(n,{0:big(s),[j]:big(s+j*st)},k)}`,s+k*st,{show:big(s+k*st),hint:j>1?`Między ${big(s)} a ${big(s+j*st)} są 2 odstępy – jeden odstęp to ${st}.`:`Jeden odstęp między kreskami to ${st}.`})},
+'System dziesiątkowy':d=>{if(R(0,1)){const n=R(d?10000:1000,d?999999:99999),s=String(n),RK=['jedności','dziesiątek','setek','tysięcy','dziesiątek tysięcy','setek tysięcy'],p=R(0,s.length-1);return C(`Jaka cyfra stoi w rzędzie <b>${RK[p]}</b> w liczbie ${big(n)}?`,s[s.length-1-p],shuffle([...new Set([...s,'0','1'])]),{hint:'Licz rzędy od prawej strony: jedności, dziesiątki, setki, tysiące…'})}
+ const th=R(1,d?999:99),h=R(0,9),j=R(1,99),v=th*1000+h*100+j;return N(`Zapisz cyframi liczbę: <b>${th} tys. ${h} set. ${j} jedn.</b>`,v,{show:big(v),hint:'Tysiące, potem setki, a na końcu dziesiątki i jedności – puste rzędy uzupełnij zerami.'})},
+'Porównywanie liczb naturalnych':d=>{const a=R(1000,d?999999:99999);if(R(0,1)){let b=R(0,3)?a+P([1,-1])*P([1,10,100,1000]):a;return signQ(a,b,big(a),big(b),'Najpierw porównaj liczbę cyfr, potem kolejne cyfry od lewej.')}
+ const v=[...new Set([a,a+P([1,-1])*P([10,100]),a+P([1,-1])*1000,+String(a).split('').reverse().join('')])].filter(x=>x>0),mx=Math.max(...v);return C('Która liczba jest <b>największa</b>?',big(mx),v.filter(x=>x!==mx).map(big),{hint:'Porównuj liczby cyfr, a potem cyfry od lewej strony.'})},
+'Rachunki pamięciowe na dużych liczbach':d=>{const t=R(0,3),K=d>1?10000:1000,u=K===1000?'tysiącach':'dziesiątkach tysięcy';let a,b;
+ if(t===0){a=R(11,99)*K;b=R(2,60)*K;return N(`<b>${big(a)} + ${big(b)} = ?</b>`,a+b,{show:big(a+b),hint:`Licz w ${u}: ${a/K} + ${b/K}.`})}
+ if(t===1){a=R(30,99)*K;b=R(2,a/K-1)*K;return N(`<b>${big(a)} − ${big(b)} = ?</b>`,a-b,{show:big(a-b),hint:`Licz w ${u}: ${a/K} − ${b/K}.`})}
+ if(t===2){a=R(2,9)*K;b=R(2,9);return N(`<b>${big(a)} · ${b} = ?</b>`,a*b,{show:big(a*b),hint:`${a/K} · ${b} = ${a/K*b}, potem dopisz zera.`})}
+ b=R(2,9);a=b*R(2,9)*K;return N(`<b>${big(a)} : ${b} = ?</b>`,a/b,{show:big(a/b),hint:`${a/K} : ${b} = ${a/K/b}, potem dopisz zera.`})},
+'Jednostki monetarne – złote i grosze':d=>{const t=R(0,2);
+ if(t===0){const z=R(1,d?99:20),g=R(1,99);return N(`<b>${z} zł ${g} gr = ? gr</b>`,z*100+g,{hint:`1 zł = 100 gr, więc ${z} zł = ${z*100} gr.`})}
+ if(t===1){const x=R(1,d?99:9)*100+R(1,99),z=Math.floor(x/100),g=x%100;return Mq(`<b>${big(x)} gr = ? zł ? gr</b>`,[z,g],`${z} zł ${g} gr`,{hint:'Każde 100 gr to 1 zł.'})}
+ const a=R(1,9)*100+R(5,95),b=R(1,9)*100+R(5,95),s=a+b;return Mq(`Zeszyt kosztuje ${Math.floor(a/100)} zł ${a%100} gr, a długopis ${Math.floor(b/100)} zł ${b%100} gr. Ile kosztują razem?<br><b>? zł ? gr</b>`,[Math.floor(s/100),s%100],`${Math.floor(s/100)} zł ${s%100} gr`,{hint:'Dodaj osobno złote i osobno grosze; każde 100 gr zamień na 1 zł.'})},
+'Z kalendarzem za pan brat':d=>{const t=R(0,3);
+ if(t===0){let y=R(101,2099);if(y%100===0)y++;return N(`W którym wieku był (lub będzie) rok ${y}? Podaj numer wieku cyframi.`,Math.ceil(y/100),{hint:'Wiek XX to lata 1901–2000, a wiek XXI to lata 2001–2100.'})}
+ if(t===1){const m=R(0,10);return N(`Ile dni mają razem miesiące ${MN[m]} i ${MN[m+1]} (w roku nieprzestępnym)?`,DM[m]+DM[m+1],{hint:'Kwiecień, czerwiec, wrzesień i listopad mają po 30 dni, luty 28 (w roku przestępnym 29), a pozostałe miesiące 31.'})}
+ if(t===2){const a=R(0,6),k=R(2,d?40:13);return C(`Dziś jest ${DN[a]}. Jaki dzień tygodnia będzie za ${k} dni?`,DN[(a+k)%7],shuffle(DN),{hint:'Co 7 dni wraca ten sam dzień tygodnia.'})}
+ const m=R(0,11),a=R(1,12),b=R(a+3,DM[m]);return N(`Ile dni minie od ${a} ${MG[m]} do ${b} ${MG[m]}?`,b-a,{hint:'Odejmij numery dni.'})},
+'Godziny na zegarach':d=>{const t=R(0,3);
+ if(t===0){const h=R(13,23),m=R(0,11)*5;return{q:`Zapisz godzinę <b>${h-12}:${p2(m)} ${h<=18?'po południu':'wieczorem'}</b> w zapisie 24-godzinnym.`,a:`${h}:${p2(m)}`,show:`${h}:${p2(m)}`,time:1,hint:'Po południu i wieczorem dodaj 12 do liczby godzin.'}}
+ const h=R(7,17),m=R(0,11)*5,k=R(d?20:10,d?150:55),e=h*60+m+k;
+ if(t===1)return{q:`Wycieczka zaczęła się o ${h}:${p2(m)} i trwała ${k} ${pl(k,'minutę','minuty','minut')}. O której się skończyła?`,a:`${Math.floor(e/60)}:${p2(e%60)}`,show:`${Math.floor(e/60)}:${p2(e%60)}`,time:1,hint:'Dolicz najpierw minuty do pełnej godziny, a potem resztę.'};
+ if(t===2)return N(`Film zaczął się o ${h}:${p2(m)}, a skończył o ${Math.floor(e/60)}:${p2(e%60)}. Ile minut trwał?`,k,{hint:'Policz minuty do pełnej godziny, potem pełne godziny (po 60 min) i resztę.'});
+ return GEN['4|Jednostki czasu'](d)},
+'Dodawanie pisemne':d=>{const a=R(d?1000:100,d>1?89999:d?8999:999),b=R(d?100:10,d>1?9999:999);return colQ(a,'+',b,a+b,{hint:'Dodawaj od prawej: jedności, dziesiątki, setki… i pamiętaj o przeniesieniu.'})},
+'Odejmowanie pisemne':d=>{const a=R(d?1000:200,d>1?99999:d?9999:999),b=R(d?100:10,a-1);return colQ(a,'−',b,a-b,{hint:'Odejmuj od prawej; gdy brakuje, pożycz dziesiątkę od sąsiada.'})},
+'Mnożenie pisemne przez liczby jednocyfrowe':d=>{const a=R(12,d>1?9999:d?999:99),b=R(2,9);return colQ(a,'·',b,a*b,{hint:`Mnóż każdą cyfrę liczby ${a} przez ${b}, zaczynając od jedności.`})},
+'Mnożenie przez liczby z zerami na końcu':d=>{const a=R(2,d?99:9)*P([1,1,10]),b=R(2,9)*P(d?[10,100,1000]:[10,100]);return N(`<b>${big(a)} · ${big(b)} = ?</b>`,a*b,{show:big(a*b),hint:'Pomnóż liczby bez zer na końcu, a potem dopisz wszystkie te zera.'})},
+'Mnożenie pisemne przez liczby wielocyfrowe':d=>{const a=R(12,d?999:99),b=R(11,d>1?99:30);return colQ(a,'·',b,a*b,{hint:'Pomnóż przez jedności, potem przez dziesiątki (wynik przesuń o jedno miejsce w lewo) i dodaj oba iloczyny.'})},
+'Działania pisemne – zadania tekstowe':d=>{const t=R(0,2);
+ if(t===0){const a=R(1200,4999),b=R(800,a-100);return N(`Do biblioteki kupiono w tym roku ${big(a)} ${pl(a,'książkę','książki','książek')}, a w zeszłym ${big(b)}. O ile więcej książek kupiono w tym roku?`,a-b,{show:big(a-b),hint:'O ile więcej – odejmij pisemnie.'})}
+ if(t===1){const n=R(12,48),c=R(12,35);return N(`Bilet do teatru kosztuje ${c} zł. Ile zapłaci klasa, w której jest ${n} uczniów (zł)?`,n*c,{show:big(n*c),hint:`Pomnóż pisemnie ${c} · ${n}.`})}
+ const k=R(3,9),q=R(105,999);return N(`Szkoła rozdzieliła ${big(k*q)} zł po równo między ${k} klas. Ile złotych dostała każda klasa?`,q,{hint:`Podziel pisemnie ${k*q} : ${k}.`})},
+'Proste, półproste, odcinki':d=>{const t=R(0,2);
+ if(t===0){const n=R(3,d?6:4);return N(`Na prostej zaznaczono ${n} ${pl(n,'punkt','punkty','punktów')}. Ile jest odcinków o końcach w tych punktach?`,n*(n-1)/2,{hint:'Połącz pierwszy punkt z każdym następnym, potem drugi z każdym następnym itd. i policz odcinki.'})}
+ if(t===1){const[q,a]=P([['ma dwa końce','odcinek'],['ma tylko jeden koniec (początek)','półprosta'],['nie ma końców','prosta']]);return C(`Która figura <b>${q}</b>?`,a,['odcinek','półprosta','prosta'],{hint:'Odcinek ma dwa końce, półprosta – jeden, prosta nie ma końców.'})}
+ return ynBank([['Przez dwa różne punkty można poprowadzić tylko jedną prostą.',1],['Odcinek ciągnie się bez końca w obie strony.',0],['Półprosta ma początek, ale nie ma końca.',1],['Przez jeden punkt przechodzi tylko jedna prosta.',0],['Prosta nie ma końców.',1],['Każdy odcinek ma dokładnie dwa końce.',1]],'Odcinek ma dwa końce, półprosta – jeden, prosta nie ma końców.')},
+'Proste prostopadłe i równoległe':d=>{const t=R(0,2);
+ if(t===0){const x=R(2,9);return N(`Proste a i b są równoległe. Punkt A leży na prostej a i jest oddalony od prostej b o ${x} cm. Jak daleko od prostej b leży inny punkt prostej a (cm)?`,x,{hint:'Odległość między prostymi równoległymi jest wszędzie taka sama.'})}
+ if(t===1){const[q,a]=P([['prosta a jest prostopadła do prostej b','a ⊥ b'],['prosta a jest równoległa do prostej b','a ∥ b']]);return C(`Jak krótko zapisać, że ${q}?`,a,['a ⊥ b','a ∥ b','a = b'],{hint:'⊥ – prostopadłe, ∥ – równoległe.'})}
+ return ynBank([['Proste prostopadłe przecinają się pod kątem prostym.',1],['Proste równoległe przecinają się w jednym punkcie.',0],['Przeciwległe boki prostokąta są równoległe.',1],['Sąsiednie boki prostokąta są prostopadłe.',1],['Dwie proste prostopadłe do tej samej prostej są do siebie równoległe.',1],['Dwie proste równoległe do tej samej prostej są do siebie prostopadłe.',0]],'Proste prostopadłe tworzą kąt prosty, a równoległe nigdy się nie przecinają.')},
+'Mierzenie długości':d=>{const t=R(0,2);
+ if(t===0){const c=R(1,15),m=R(1,9);return N(`<b>${c} cm ${m} mm = ? mm</b>`,c*10+m,{hint:'1 cm = 10 mm.'})}
+ if(t===1){const x=R(1,19)*10+R(1,9);return Mq(`<b>${x} mm = ? cm ? mm</b>`,[Math.floor(x/10),x%10],`${Math.floor(x/10)} cm ${x%10} mm`,{hint:'Każde 10 mm to 1 cm.'})}
+ const a=R(1,8)*10+R(1,9),b=R(1,8)*10+R(1,9);return N(`Odcinek AB ma ${Math.floor(a/10)} cm ${a%10} mm, a odcinek BC ma ${Math.floor(b/10)} cm ${b%10} mm. Ile milimetrów ma łamana ABC?`,a+b,{hint:'Zamień oba odcinki na milimetry i dodaj.'})},
+'Mierzenie kątów':d=>{const t=R(0,2);
+ if(t===0){const a=R(1,17)*5;return N(`Kąt prosty podzielono na dwa kąty. Jeden z nich ma ${a}°. Ile stopni ma drugi?`,90-a,{show:`${90-a}°`,hint:'Kąt prosty ma 90°.'})}
+ if(t===1){const a=R(1,35)*5;return N(`Kąt półpełny podzielono na dwa kąty. Jeden z nich ma ${a}°. Ile stopni ma drugi?`,180-a,{show:`${180-a}°`,hint:'Kąt półpełny ma 180°.'})}
+ const a=R(2,16)*10;return C(`Jaką miarę ma narysowany kąt?${angle(a)}`,a+'°',[a+40,a-40,180-a,a+70,a-70].filter(x=>x>0&&x<180).map(x=>x+'°'),{hint:'Porównaj kąt z kątem prostym (90°): mniejszy – ostry, większy – rozwarty.'})},
+'Wielokąty':d=>{const k=R(3,8),NM=['trójkąt','czworokąt','pięciokąt','sześciokąt','siedmiokąt','ośmiokąt'],nm=NM[k-3],t=R(0,2);
+ if(t===0)return C(`Jak nazywa się ten wielokąt?${poly('',k)}`,nm,shuffle(NM),{hint:'Policz boki albo wierzchołki.'});
+ if(t===1)return N(`Ile wierzchołków ma ${nm}?`,k,{hint:'Wielokąt ma tyle wierzchołków, ile boków.'});
+ const m=R(4,6);return N(`Ile przekątnych ma ${NM[m-3]}?`,m*(m-3)/2,{hint:'Z każdego wierzchołka wychodzą przekątne do wszystkich wierzchołków poza nim samym i dwoma sąsiednimi; każdą przekątną liczymy raz.'})},
+'Obwody prostokątów i kwadratów':d=>{const t=R(0,3),a=R(2,d?40:15),b=R(2,d?40:15);
+ if(t===0)return N(`Oblicz obwód prostokąta o bokach ${a} cm i ${b} cm (cm).`,2*(a+b),{hint:`Obw = ${a} + ${b} + ${a} + ${b}`});
+ if(t===1)return N(`Oblicz obwód kwadratu o boku ${a} cm (cm).`,4*a,{hint:`Obw = 4 · ${a}`});
+ if(t===2)return N(`Obwód kwadratu wynosi ${4*a} cm. Jaką długość ma jego bok (cm)?`,a,{hint:`Kwadrat ma 4 równe boki: ${4*a} : 4.`});
+ return N(`Obwód prostokąta wynosi ${2*(a+b)} cm, a jeden z jego boków ma ${a} cm. Ile centymetrów ma sąsiedni bok?`,b,{hint:`Połowa obwodu to ${a+b} cm. Odejmij ${a}.`})},
+'Co to jest skala?':d=>{const t=R(0,2),k=P([2,3,4,5,10]);
+ if(t===0){const x=R(1,6);return N(`Odcinek ma ${x} cm. Ile centymetrów będzie miał na rysunku w skali ${k} : 1?`,x*k,{hint:`Skala ${k} : 1 to powiększenie ${k} razy.`})}
+ if(t===1){const x=k*R(1,5);return N(`Odcinek ma ${x} cm. Ile centymetrów będzie miał na rysunku w skali 1 : ${k}?`,x/k,{hint:`Skala 1 : ${k} to pomniejszenie ${k} razy.`})}
+ const up=R(0,1);return C(`Rysunek wykonano w skali <b>${up?`${k} : 1`:`1 : ${k}`}</b>. To jest…`,up?'powiększenie':'pomniejszenie',['powiększenie','pomniejszenie','rzeczywista wielkość'],{hint:'1 : k – pomniejszenie, k : 1 – powiększenie.'})},
+'Ułamki i liczby mieszane na osi liczbowej':d=>{const w=d?R(1,2):0,k=w?P([2,3,4,5]):P([2,3,4,5,6,8,10]),n=(w+1)*k+1;let m=R(1,n-2);while(m%k===0)m=R(1,n-2);const lab={};for(let i=0;i<=w+1;i++)lab[i*k]=i;return Fq(`Jaka liczba jest zaznaczona strzałką?${axisSvg(n,lab,m)}`,m,k,{show:mixS(m,k),hint:`Odcinek od 0 do 1 podzielono na ${k} równych części – każda to ${F(1,k)}.`})},
+'Ułamki niewłaściwe':d=>{const k=R(2,9),t=R(0,2);
+ if(t===0){const n=R(1,2*k);return YN(`Czy ${F(n,k)} jest ułamkiem niewłaściwym?`,n>=k,'Ułamek niewłaściwy ma licznik większy od mianownika albo równy mianownikowi.')}
+ if(t===1){const w=R(1,5);return N(`Uzupełnij licznik: <b>${w} = </b>${F('?',k)}`,w*k,{hint:`1 = ${F(k,k)}, więc ${w} = ${w} · ${k} części.`})}
+ return GEN['4|Liczby mieszane'](d)},
+'Dodawanie ułamków zwykłych':d=>{const k=R(3,12),a=R(1,k-1),b=R(1,k-1);if(d<2||R(0,1))return Fq(`<b>${F(a,k)} + ${F(b,k)} = ?</b>`,a+b,k,{show:mixS(a+b,k),hint:'Dodaj liczniki, mianownik zostaw bez zmian.'});
+ const w1=R(1,4),w2=R(1,4);return Fq(`<b>${M(w1,a,k)} + ${M(w2,b,k)} = ?</b>`,(w1+w2)*k+a+b,k,{show:mixS((w1+w2)*k+a+b,k),hint:'Dodaj osobno całości i osobno ułamki.'})},
+'Odejmowanie ułamków zwykłych':d=>{const k=R(3,12),a=R(1,k-1),b=R(1,k-1),t=d?R(0,2):0;
+ if(t===0){const x=Math.max(a,b),y=Math.min(a,b);return Fq(`<b>${F(x,k)} − ${F(y,k)} = ?</b>`,x-y,k,{show:mixS(x-y,k),hint:'Odejmij liczniki, mianownik zostaw bez zmian.'})}
+ const w=R(1,5);if(t===1)return Fq(`<b>${w} − ${F(a,k)} = ?</b>`,w*k-a,k,{show:mixS(w*k-a,k),hint:`Zamień jedną całość na ${F(k,k)}.`});
+ const x=Math.max(a,b),y=Math.min(a,b);return Fq(`<b>${M(w+1,x,k)} − ${F(y,k)} = ?</b>`,(w+1)*k+x-y,k,{show:mixS((w+1)*k+x-y,k),hint:'Odejmij ułamki, całości zostają.'})},
+'Wyrażenia dwumianowane':d=>{if(R(0,1))return GEN['4|Zamiana jednostek (dziesiętnie)'](d);const[A,B,f]=P([['m','cm',100],['zł','gr',100],['kg','dag',100],['km','m',1000],['cm','mm',10],['kg','g',1000]]),x=R(1,9),y=R(1,f-1);return N(`<b>${x} ${A} ${y} ${B} = ? ${A}</b>`,x+y/f,{hint:`1 ${B} = ${F(1,f)} ${A} = ${fmt(1/f)} ${A}.`})},
+'Różne zapisy tego samego ułamka dziesiętnego':d=>{const t=R(0,2),n=R(1,9),m=R(1,9);
+ if(t===0){const s=`0,${n}`;const[x,y]=P([[`${s}0`,1],[`0,0${n}`,0],[`${s}00`,1],[`${n},0`,0]]);return YN(`Czy <b>${s} = ${x}</b>?`,y,'Zera dopisane na końcu (po przecinku) nie zmieniają ułamka dziesiętnego.')}
+ if(t===1){const v=n*10+m;return N(`Zapisz ${F(v,100)} w postaci ułamka dziesiętnego.`,v/100,{hint:'Mianownik 100 – dwie cyfry po przecinku.'})}
+ return C(`Która liczba jest równa <b>${n},${m}</b>?`,`${n},${m}0`,[`${n},0${m}`,`${n}${m},0`,`0,${n}${m}`],{hint:'Dopisanie zera na końcu po przecinku nie zmienia liczby.'})},
+'Dodawanie ułamków dziesiętnych':d=>{if(!d){const s=P([10,100]),a=R(1,s-1),b=R(1,s-1);return N(`<b>${fmt(a/s)} + ${fmt(b/s)} = ?</b>`,(a+b)/s,{hint:'Dodawaj części dziesiąte do dziesiątych, setne do setnych.'})}const s=P([10,100]),a=R(10,d>1?9999:999),b=R(10,d>1?9999:999);return colQ(a/s,'+',b/s,(a+b)/s,{hint:'Przecinek pod przecinkiem.'})},
+'Odejmowanie ułamków dziesiętnych':d=>{const s=P([10,100]);if(!d){const a=R(2,3*s),b=R(1,a-1);return N(`<b>${fmt(a/s)} − ${fmt(b/s)} = ?</b>`,(a-b)/s,{hint:'Odejmuj dziesiąte od dziesiątych, setne od setnych.'})}const a=R(100,d>1?9999:999),b=R(10,a-1);return colQ(a/s,'−',b/s,(a-b)/s,{hint:'Przecinek pod przecinkiem.'})},
+'Jednostki pola. Pole prostokąta':d=>R(0,2)?GEN['4|Pole prostokąta'](d):GEN['4|Pole kwadratu i jego bok'](d),
+'Wycinanki i układanki':d=>{const t=R(0,2);
+ if(t===0){const a=R(5,12),b=R(4,10),c=R(1,Math.min(a,b)-1);return N(`Z prostokąta o wymiarach ${a} cm na ${b} cm wycięto kwadrat o boku ${c} cm. Jakie pole ma pozostała część (cm²)?`,a*b-c*c,{hint:`${a} · ${b} − ${c} · ${c}`})}
+ if(t===1){const k=R(3,12),s=R(1,4);return N(`Figurę ułożono z ${k} ${pl(k,'kwadratu','kwadratów','kwadratów')} o boku ${s} cm. Jakie pole ma ta figura (cm²)?`,k*s*s,{hint:`Pole jednego kwadratu to ${s*s} cm².`})}
+ const a=R(2,8),b=R(2,8),c=R(2,8),e=R(2,8);return N(`Figura składa się z dwóch prostokątów: ${a} cm na ${b} cm oraz ${c} cm na ${e} cm. Jakie ma pole (cm²)?`,a*b+c*e,{hint:`${a} · ${b} + ${c} · ${e}`})},
+'Siatki prostopadłościanów':d=>{const t=R(0,2);
+ if(t===0){const a=R(1,9);return N(`Siatkę sześcianu wycięto z kwadratów o boku ${a} cm. Jakie pole ma cała siatka (cm²)?`,6*a*a,{hint:'Siatka sześcianu składa się z 6 kwadratów.'})}
+ if(t===1){const[a,b,c]=shuffle([2,3,4,5,6,7,8,9]);return N(`Siatka prostopadłościanu o wymiarach ${a} cm × ${b} cm × ${c} cm składa się z prostokątów. Ile z nich ma wymiary ${a} cm × ${b} cm?`,2,{hint:'Przeciwległe ściany prostopadłościanu są jednakowe.'})}
+ return ynBank([['Siatka sześcianu składa się z 6 kwadratów.',1],['Z 5 kwadratów można skleić sześcian.',0],['Siatka prostopadłościanu składa się z 6 prostokątów.',1],['Prostopadłościan ma 8 ścian.',0],['Każdy sześcian ma tylko jedną siatkę.',0]],'Prostopadłościan (i sześcian) ma 6 ścian, więc jego siatka składa się z 6 prostokątów.')},
+'Litry i mililitry':d=>{const t=R(0,3);
+ if(t===0){const x=R(1,9);return N(`<b>${x} l = ? ml</b>`,x*1000,{show:big(x*1000),hint:'1 l = 1000 ml.'})}
+ if(t===1){const[s,v]=P([['½ l',500],['¼ l',250],['¾ l',750],['0,5 l',500],['1,5 l',1500],['0,2 l',200],['2,5 l',2500]]);return N(`<b>${s} = ? ml</b>`,v,{show:big(v),hint:'1 l = 1000 ml.'})}
+ if(t===2){const x=R(1,29)*100;return N(`<b>${big(x)} ml = ? l</b>`,x/1000,{hint:'1000 ml = 1 l, więc dziel przez 1000.'})}
+ const[b,g]=P([[1,250],[1.5,250],[2,250],[1,200],[2,200],[1.5,300],[3,500]]);return N(`Butelka ma ${fmt(b)} l soku. Ile szklanek po ${g} ml można nią napełnić?`,b*1000/g,{hint:`${fmt(b)} l = ${b*1000} ml.`})},
+/* ===== klasa 5 ===== */
+'Wielokrotności i dzielniki':d=>{const t=R(0,2);
+ if(t===0){const a=R(2,12),k=R(2,12),b=R(0,1)?a*k:a*k+R(1,a-1);return YN(`Czy ${a} jest dzielnikiem liczby ${b}?`,b%a===0,`Sprawdź, czy ${b} : ${a} dzieli się bez reszty.`)}
+ if(t===1){const a=R(3,15),m=R(20,100);return N(`Podaj najmniejszą wielokrotność liczby ${a} większą od ${m}.`,(Math.floor(m/a)+1)*a,{hint:`Wielokrotności ${a} to ${a}, ${2*a}, ${3*a}, …`})}
+ const n=P([6,8,10,12,14,15,16,18,20,21,24,28,30,36]);let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return N(`Ile dzielników ma liczba ${n}?`,c,{hint:'Wypisz pary liczb, które pomnożone dają tę liczbę (np. 1 · n).'})},
+'Mnożenie ułamków przez liczby naturalne':d=>{const k=R(2,12),n=R(1,k-1),m=R(2,9);if(d>1&&R(0,1)){const w=R(1,3);return Fq(`<b>${M(w,n,k)} · ${m} = ?</b>`,(w*k+n)*m,k,{show:mixS((w*k+n)*m,k),hint:`Pomnóż całości i ułamek przez ${m}, albo zamień na ułamek niewłaściwy.`})}return Fq(`<b>${F(n,k)} · ${m} = ?</b>`,n*m,k,{show:mixS(n*m,k),hint:`Pomnóż licznik przez ${m}, mianownik zostaw.`})},
+'Dzielenie ułamków przez liczby naturalne':d=>{const k=R(2,9),m=R(2,6),n=R(0,1)?m*R(1,3):R(1,9);return Fq(`<b>${F(n,k)} : ${m} = ?</b>`,n,k*m,{show:fs(n,k*m),hint:`Dzielenie przez ${m} to mnożenie przez ${F(1,m)}.`})},
+'Oś symetrii':d=>{const[f,c]=P([['kwadrat',4],['prostokąt, który nie jest kwadratem',2],['trójkąt równoboczny',3],['trójkąt równoramienny, który nie jest równoboczny',1],['romb, który nie jest kwadratem',2],['trapez równoramienny',1],['równoległobok, który nie jest prostokątem ani rombem',0],['sześciokąt foremny',6],['odcinek',2],['pięciokąt foremny',5]]);return N(`Ile osi symetrii ma ${f}?`,c,{hint:'Oś symetrii dzieli figurę na dwie części, które pokrywają się po złożeniu wzdłuż tej osi.'})},
+'Czworokąty':d=>{if(R(0,1)){const a=R(4,17)*5;return N(`W równoległoboku jeden z kątów ma ${a}°. Ile stopni ma kąt sąsiedni (przy tym samym boku)?`,180-a,{show:`${180-a}°`,hint:'Sąsiednie kąty równoległoboku dają razem 180°.'})}
+ return ynBank([['Każdy romb jest równoległobokiem.',1],['Każdy równoległobok jest rombem.',0],['Każdy kwadrat jest rombem.',1],['Przekątne rombu są prostopadłe.',1],['Przekątne każdego równoległoboku mają równe długości.',0],['W równoległoboku przeciwległe kąty są równe.',1],['Trapez ma co najmniej jedną parę boków równoległych.',1],['Suma kątów czworokąta wynosi 180°.',0]],'Równoległobok ma dwie pary boków równoległych; romb – wszystkie boki równe; trapez – co najmniej jedną parę boków równoległych.')},
+'Jednostki pola':d=>{const[A,B,f]=P([['cm²','mm²',100],['dm²','cm²',100],['m²','dm²',100],['m²','cm²',10000],['a','m²',100],['ha','a',100],['ha','m²',10000],['km²','ha',100]]),x=R(2,9);return R(0,1)?N(`<b>${x} ${A} = ? ${B}</b>`,x*f,{show:big(x*f),hint:`1 ${A} = ${big(f)} ${B}`}):N(`<b>${big(x*f)} ${B} = ? ${A}</b>`,x,{hint:`1 ${A} = ${big(f)} ${B}`})},
+'Działania pisemne':d=>P(['Dodawanie pisemne','Odejmowanie pisemne','Mnożenie pisemne przez liczby wielocyfrowe'].map(n=>NG[n]).concat(GEN['4|Dzielenie pisemne']))(Math.max(1,d)),
+'Zapisywanie i porównywanie liczb':d=>(R(0,1)?NG['System dziesiątkowy']:NG['Porównywanie liczb naturalnych'])(2),
+/* ===== klasa 6 ===== */
+'Liczba spełniająca równanie':d=>{const x=R(-5,10),a=R(2,6),b=nz(-9,9),c=a*x+b;if(R(0,1)){const v=R(0,1)?x:x+P([1,-1]);return YN(`Czy liczba ${fmt(v)} spełnia równanie <b>${a}x${sg(b)} = ${fmt(c)}</b>?`,v===x,'Wstaw liczbę za x i sprawdź, czy obie strony są równe.')}return C(`Która liczba spełnia równanie <b>${a}x${sg(b)} = ${fmt(c)}</b>?`,fmt(x),[x+1,x-1,x+2,-x].map(fmt),{hint:'Wstaw kolejne liczby za x i sprawdź.'})},
+'Graniastosłupy proste':d=>{const n=R(3,8),nm=['trójkątny','czworokątny','pięciokątny','sześciokątny','siedmiokątny','ośmiokątny'][n-3],t=R(0,3);
+ if(t===0)return N(`Ile krawędzi ma graniastosłup ${nm}?`,3*n,{hint:`Podstawy mają po ${n} krawędzi, a krawędzi bocznych jest ${n}.`});
+ if(t===1)return N(`Ile wierzchołków ma graniastosłup ${nm}?`,2*n,{hint:`Każda z dwóch podstaw ma ${n} wierzchołków.`});
+ if(t===2)return N(`Ile ścian ma graniastosłup ${nm}?`,n+2,{hint:`${n} ścian bocznych i 2 podstawy.`});
+ return N(`Graniastosłup ma ${3*n} krawędzi. Ile ścian bocznych ma ten graniastosłup?`,n,{hint:'Liczba krawędzi graniastosłupa to 3 · (liczba boków podstawy).'})},
+'Ostrosłupy':d=>{const n=R(3,8),nm=['trójkątny','czworokątny','pięciokątny','sześciokątny','siedmiokątny','ośmiokątny'][n-3],t=R(0,3);
+ if(t===0)return N(`Ile krawędzi ma ostrosłup ${nm}?`,2*n,{hint:`${n} krawędzi podstawy i ${n} krawędzi bocznych.`});
+ if(t===1)return N(`Ile wierzchołków ma ostrosłup ${nm}?`,n+1,{hint:`${n} wierzchołków podstawy i wierzchołek ostrosłupa.`});
+ if(t===2)return N(`Ile ścian ma ostrosłup ${nm}?`,n+1,{hint:`${n} ścian bocznych (trójkątów) i podstawa.`});
+ return N(`Ostrosłup ma ${2*n} krawędzi. Ile boków ma jego podstawa?`,n,{hint:'Ostrosłup ma 2 razy więcej krawędzi niż boków podstawy.'})},
+'Objętość graniastosłupa':d=>{if(R(0,1)){const p=R(4,30),h=R(2,12);return N(`Pole podstawy graniastosłupa wynosi ${p} cm², a jego wysokość ${h} cm. Oblicz objętość (cm³).`,p*h,{hint:'V = Pp · H'})}const a=R(2,8)*2,b=R(2,9),h=R(2,12);return N(`Podstawą graniastosłupa jest trójkąt prostokątny o przyprostokątnych ${a} cm i ${b} cm. Wysokość graniastosłupa to ${h} cm. Oblicz objętość (cm³).`,a*b/2*h,{hint:`Pp = ${a} · ${b} : 2 = ${a*b/2} cm², V = Pp · H.`})},
+'Jednostki długości i masy':d=>(R(0,1)?GEN['4|Jednostki długości']:GEN['4|Jednostki masy'])(d),
+'Kalendarz i czas':d=>(R(0,1)?NG['Z kalendarzem za pan brat']:NG['Godziny na zegarach'])(Math.max(1,d)),
+'Zaokrąglanie':d=>(R(0,1)?GEN['4|Zaokrąglanie']:GEN['5|Zaokrąglanie dziesiętnych'])(d),
+'Kąty w trójkątach i czworokątach':d=>(R(0,1)?GEN['5|Kąty w trójkącie']:GEN['5|Kąty w czworokącie'])(d),
+'Rachunki pamięciowe':d=>P([NG['Dodawanie ułamków dziesiętnych'],NG['Odejmowanie ułamków dziesiętnych'],NG['Rachunki pamięciowe – mnożenie i dzielenie'],NG['Rachunki pamięciowe na dużych liczbach']])(0),
+/* ===== klasa 7 ===== */
+'Rozwinięcia dziesiętne':d=>{const t=R(0,2);
+ if(t===0){const[n,k]=P([[1,8],[3,8],[5,8],[7,8],[1,4],[3,4],[2,5],[3,20],[7,25],[9,40],[1,16],[13,20]]);return N(`Zamień ${F(n,k)} na ułamek dziesiętny.`,n/k,{hint:`Podziel licznik przez mianownik: ${n} : ${k}.`})}
+ if(t===1){let k=R(3,30),n=R(1,k-1);while(gcd(n,k)!==1){k=R(3,30);n=R(1,k-1)}let m=k;while(m%2===0)m/=2;while(m%5===0)m/=5;return YN(`Czy ułamek ${F(n,k)} ma rozwinięcie dziesiętne skończone?`,m===1,'Ułamek nieskracalny ma rozwinięcie skończone, gdy w rozkładzie mianownika są tylko dwójki i piątki.')}
+ const B=[[1,3,'0,(3)'],[2,3,'0,(6)'],[1,6,'0,1(6)'],[1,9,'0,(1)'],[5,6,'0,8(3)'],[1,11,'0,(09)'],[2,9,'0,(2)'],[4,9,'0,(4)'],[1,12,'0,08(3)'],[7,9,'0,(7)']],[n,k,s]=P(B);return C(`Jak zapisać ${F(n,k)} w postaci ułamka dziesiętnego okresowego?`,s,shuffle(B.filter(x=>x[2]!==s).map(x=>x[2])).concat([s.replace(/[()]/g,'')]),{hint:`Podziel ${n} : ${k} – powtarzające się cyfry zapisz w nawiasie.`})},
+'Proste równoległe przecięte trzecią prostą':d=>{const a=R(5,31)*5,t=R(0,2);
+ if(t===0)return N(`Dwie proste równoległe przecięto trzecią prostą. Jeden z kątów ma ${a}°. Ile stopni ma kąt <b>odpowiadający</b> do niego?`,a,{show:`${a}°`,hint:'Kąty odpowiadające przy prostych równoległych są równe.'});
+ if(t===1)return N(`Dwie proste równoległe przecięto trzecią prostą. Jeden z kątów ma ${a}°. Ile stopni ma kąt <b>naprzemianległy</b> do niego?`,a,{show:`${a}°`,hint:'Kąty naprzemianległe przy prostych równoległych są równe.'});
+ return N(`Dwie proste równoległe przecięto trzecią prostą. Jeden z kątów ma ${a}°. Ile stopni ma kąt do niego <b>przyległy</b>?`,180-a,{show:`${180-a}°`,hint:'Kąty przyległe dają razem 180°.'})},
+'Nierówność trójkąta':d=>{if(R(0,2)){const a=R(2,12),b=R(2,12),c=R(1,a+b+3);return YN(`Czy z odcinków o długościach ${a} cm, ${b} cm i ${c} cm można zbudować trójkąt?`,a+b>c&&a+c>b&&b+c>a,'Każdy bok musi być krótszy od sumy dwóch pozostałych.')}const a=R(2,9),b=R(a+1,a+9);return N(`Dwa boki trójkąta mają ${a} cm i ${b} cm. Trzeci bok ma długość wyrażoną liczbą całkowitą. Jaka jest jego najmniejsza możliwa długość (cm)?`,b-a+1,{hint:`Trzeci bok musi być dłuższy niż ${b} − ${a} = ${b-a}.`})},
+'Przystawanie trójkątów':d=>{if(R(0,2)){const s=[R(3,9),R(4,10),R(5,12)],i=R(0,2),[p,q]=[['AB','KL'],['BC','LM'],['AC','KM']][i];return N(`Trójkąt ABC jest przystający do trójkąta KLM (A↔K, B↔L, C↔M). AB = ${s[0]} cm, BC = ${s[1]} cm, AC = ${s[2]} cm. Ile wynosi ${q} (cm)?`,s[i],{hint:`W trójkątach przystających odpowiadające boki są równe: ${q} = ${p}.`})}
+ return C('Która z tych informacji <b>nie wystarcza</b>, by stwierdzić, że trójkąty są przystające?','równe trzy kąty (kąt – kąt – kąt)',['równe trzy boki (bok – bok – bok)','równe dwa boki i kąt między nimi (bok – kąt – bok)','równy bok i dwa kąty przy nim (kąt – bok – kąt)'],{hint:'Trójkąty o tych samych kątach mogą mieć różną wielkość.'})},
+'Porównywanie liczb wymiernych':d=>{if(R(0,1)){const a=nz(-50,50)/10,b=nz(-50,50)/10;return signQ(a,b,fmt(a),fmt(b),'Na osi liczbowej większa liczba leży bardziej na prawo.')}const k=P([2,3,4,5]),n=R(1,k-1),x=-n/k,y=nz(-9,9)/10;return signQ(x,y,`−${F(n,k)}`,fmt(y),`${F(n,k)} ≈ ${fmt(Math.round(n/k*100)/100)}`)},
+'Działania na liczbach wymiernych':d=>{const a=nz(-50,50)/10,b=nz(-50,50)/10,t=R(0,2);
+ if(t===0)return N(`<b>${fmt(a)} + ${b<0?`(${fmt(b)})`:fmt(b)} = ?</b>`,a+b,{hint:'Przy różnych znakach odejmij wartości bezwzględne i weź znak liczby o większej wartości bezwzględnej.'});
+ if(t===1)return N(`<b>${fmt(a)} − ${b<0?`(${fmt(b)})`:fmt(b)} = ?</b>`,a-b,{hint:'Odjąć liczbę to dodać liczbę do niej przeciwną.'});
+ const c=nz(-9,9),e=nz(-5,5)/10;return N(`<b>${fmt(c)} · ${e<0?`(${fmt(e)})`:fmt(e)} = ?</b>`,c*e,{hint:'Iloczyn liczb o różnych znakach jest ujemny, o jednakowych – dodatni.'})},
+'Wyłączanie wspólnego czynnika przed nawias':d=>{let a=R(2,9),b=R(1,9),c=R(2,9);while(gcd(b,c)!==1){b=R(1,9);c=R(2,9)}const m=R(0,1)?'+':'−',bx=b===1?'x':b+'x',ok=`${a}(${bx} ${m} ${c})`;return C(`Wyłącz wspólny czynnik przed nawias: <b>${a*b}x ${m} ${a*c}</b>`,ok,[`${a}(${bx} ${m} ${a*c})`,`${a*b}(x ${m} ${c})`,`${a}(${b+1}x ${m} ${c})`,`${a}(${bx} ${m==='+'?'−':'+'} ${c})`],{hint:`Oba wyrazy dzielą się przez ${a}.`})},
+'Podział proporcjonalny':d=>{const p=R(1,5),q=R(p+1,8),k=R(2,d?40:12)*(d?5:1),s=(p+q)*k,big1=R(0,1);return N(`Podziel ${s} zł w stosunku ${p} : ${q}. Ile złotych wynosi ${big1?'większa':'mniejsza'} część?`,big1?q*k:p*k,{hint:`Wszystkich części jest ${p} + ${q} = ${p+q}. Jedna część to ${s} : ${p+q} = ${k} zł.`})},
+'Przekształcanie wzorów':d=>{const[f,v,a,w]=P([['P = a · b','a','a = P : b',['a = P · b','a = b : P','a = P − b']],['Obw = 2a + 2b','a','a = (Obw − 2b) : 2',['a = Obw : 2 − 2b','a = Obw − 2b','a = (Obw − b) : 2']],['s = v · t','t','t = s : v',['t = s · v','t = v : s','t = s − v']],['P = a · h : 2','h','h = 2P : a',['h = P : 2a','h = 2a : P','h = P · a : 2']],['y = 2x + 3','x','x = (y − 3) : 2',['x = y : 2 − 3','x = (y + 3) : 2','x = 2y − 3']],['V = a · b · c','c','c = V : (a · b)',['c = V · a · b','c = a · b : V','c = V − a · b']]]);return C(`Z wzoru <b>${f}</b> wyznacz <b>${v}</b>.`,a,w,{hint:'Wykonuj po obu stronach te same działania odwrotne, aż szukana zostanie sama.'})},
+'Układ współrzędnych':d=>{const x=nz(-9,9),y=nz(-9,9),t=R(0,2);
+ if(t===0)return C(`W której ćwiartce układu współrzędnych leży punkt (${fmt(x)}; ${fmt(y)})?`,x>0?(y>0?'I':'IV'):(y>0?'II':'III'),['I','II','III','IV'],{hint:'I: (+; +), II: (−; +), III: (−; −), IV: (+; −).'});
+ if(t===1){const o=R(0,1);return N(`Jaka jest odległość punktu (${fmt(x)}; ${fmt(y)}) od osi ${o?'x':'y'}?`,Math.abs(o?y:x),{hint:'Od osi x dzieli punkt |y|, od osi y – |x|.'})}
+ const k=R(1,6),dir=P([['w prawo',k,0],['w lewo',-k,0],['w górę',0,k],['w dół',0,-k]]);return Mq(`Punkt A = (${fmt(x)}; ${fmt(y)}) przesunięto o ${k} ${pl(k,'jednostkę','jednostki','jednostek')} ${dir[0]}. Podaj współrzędne nowego punktu:<br><b>A′ = (?; ?)</b>`,[x+dir[1],y+dir[2]],`(${fmt(x+dir[1])}; ${fmt(y+dir[2])})`,{hint:'W prawo/lewo zmienia się pierwsza współrzędna, w górę/dół – druga.'})},
+'Pole powierzchni graniastosłupa':d=>{if(R(0,1)){const a=R(2,9),h=R(2,12);return N(`Graniastosłup prawidłowy czworokątny ma krawędź podstawy ${a} cm i wysokość ${h} cm. Oblicz pole powierzchni całkowitej (cm²).`,2*a*a+4*a*h,{hint:'Pc = 2 · Pp + Pb = 2a² + 4ah'})}const[a,b,c]=P(triples.slice(0,5)),h=R(2,10);return N(`Podstawą graniastosłupa jest trójkąt prostokątny o bokach ${a} cm, ${b} cm i ${c} cm. Wysokość graniastosłupa to ${h} cm. Oblicz pole powierzchni całkowitej (cm²).`,a*b+(a+b+c)*h,{hint:`Pp = ${a} · ${b} : 2, Pb = (${a} + ${b} + ${c}) · ${h}, Pc = 2Pp + Pb.`})},
+/* ===== klasa 8 ===== */
+'Potęga potęgi i iloczynu':d=>{const t=R(0,2),a=P([2,3,5,7]),m=R(2,5),n=R(2,4);
+ if(t===0)return N(`<b>(${a}<sup>${m}</sup>)<sup>${n}</sup> = ${a}<sup>?</sup></b>`,m*n,{hint:'Potęgując potęgę, mnożymy wykładniki.'});
+ if(t===1){const b=P([2,3,4,5].filter(x=>x!==a));return N(`<b>${a}<sup>${n}</sup> · ${b}<sup>${n}</sup> = (?)<sup>${n}</sup></b>`,a*b,{hint:'aⁿ · bⁿ = (a · b)ⁿ'})}
+ const k=R(2,5);return N(`<b>2<sup>${k}</sup> · 5<sup>${k}</sup> = ?</b>`,10**k,{show:big(10**k),hint:`2<sup>${k}</sup> · 5<sup>${k}</sup> = (2 · 5)<sup>${k}</sup> = 10<sup>${k}</sup>`})},
+'Szacowanie pierwiastków':d=>{let n=R(2,d?150:60);while(Number.isInteger(Math.sqrt(n)))n++;const f=Math.floor(Math.sqrt(n));if(R(0,1))return N(`Między jakimi kolejnymi liczbami naturalnymi leży √${n}? Podaj <b>mniejszą</b> z nich.`,f,{hint:`${f}² = ${f*f}, a ${f+1}² = ${(f+1)**2}.`});const k=f+P([0,1]);return signQ(Math.sqrt(n),k,`√${n}`,k,`${k}² = ${k*k} – porównaj z ${n}.`)},
+'Pola wielokątów foremnych':d=>{const k=R(1,6),s=2*k,t=R(0,2);
+ if(t===0)return N(`Oblicz pole trójkąta równobocznego o boku ${s} cm.<br><b>P = ?√3 cm²</b>`,k*k,{hint:'P = a²√3 : 4'});
+ if(t===1)return N(`Oblicz pole sześciokąta foremnego o boku ${s} cm.<br><b>P = ?√3 cm²</b>`,6*k*k,{hint:'Sześciokąt foremny składa się z 6 trójkątów równobocznych: P = 6 · a²√3 : 4.'});
+ const a=R(2,12);return N(`Oblicz pole kwadratu, którego przekątna ma ${a}√2 cm (cm²).`,a*a,{hint:`Przekątna kwadratu to a√2, więc bok ma ${a} cm.`})},
+'Mnożenie sumy przez jednomian':d=>{const a=nz(-6,6)||2,b=nz(-6,6),c=nz(-9,9),A=Math.abs(a)<2?a*2:a;const ok=`${cf(A*b,'x²')}${sgx(A*c)}`;return C(`Pomnóż: <b>${cf(A,'x')}(${cf(b,'x')}${sg(c)})</b>`,ok,[`${cf(A*b,'x²')}${sg(c)}`,`${cf(A*b,'x')}${sgx(A*c)}`,`${cf(A*b,'x²')}${sgx(-A*c)}`,`${cf(A+b,'x²')}${sgx(A*c)}`],{hint:'Pomnóż jednomian przez każdy wyraz sumy.'})},
+'Mnożenie sum algebraicznych':d=>{const a=nz(-7,7),b=nz(-7,7);if(a+b===0)return NG['Mnożenie sum algebraicznych'](d);const ok=`x²${sgx(a+b)}${sg(a*b)}`;return C(`Pomnóż: <b>(x${sg(a)})(x${sg(b)})</b>`,ok,[`x²${sg(a*b)}`,`x²${sgx(a+b)}${sg(a+b)}`,`x²${sgx(a*b)}${sg(a+b)}`,`x²${sgx(a+b)}${sg(-a*b)}`],{hint:'Pomnóż każdy wyraz pierwszej sumy przez każdy wyraz drugiej i zredukuj wyrazy podobne.'})},
+'Objętość ostrosłupa':d=>{if(R(0,1)){const a=R(2,9),k=R(1,5);return N(`Ostrosłup prawidłowy czworokątny ma krawędź podstawy ${a} cm i wysokość ${3*k} cm. Oblicz objętość (cm³).`,a*a*k,{hint:'V = ⅓ · Pp · H, a Pp = a².'})}const p=R(2,20)*3,h=R(2,12);return N(`Pole podstawy ostrosłupa wynosi ${p} cm², a wysokość ${h} cm. Oblicz objętość (cm³).`,p*h/3,{hint:'V = ⅓ · Pp · H'})},
+'Pole pierścienia kołowego':d=>{const r=R(1,8),Rr=R(r+1,r+6),t=R(0,1);if(t)return N(`Oblicz pole pierścienia kołowego o promieniach ${Rr} cm i ${r} cm.<br><b>P = ?π cm²</b>`,Rr*Rr-r*r,{hint:'P = πR² − πr²'});return N(`Średnice okręgów ograniczających pierścień mają ${2*Rr} cm i ${2*r} cm. Oblicz pole pierścienia.<br><b>P = ?π cm²</b>`,Rr*Rr-r*r,{hint:'Promień to połowa średnicy; P = πR² − πr².'})},
+'Symetralna i dwusieczna':d=>{const t=R(0,2);
+ if(t===0){const a=R(10,85);return N(`Dwusieczna podzieliła kąt ${2*a}° na dwa kąty. Ile stopni ma każdy z nich?`,a,{show:`${a}°`,hint:'Dwusieczna dzieli kąt na dwa równe kąty.'})}
+ if(t===1){const x=R(3,15);return N(`Punkt P leży na symetralnej odcinka AB i |PA| = ${x} cm. Ile wynosi |PB| (cm)?`,x,{hint:'Każdy punkt symetralnej jest jednakowo oddalony od końców odcinka.'})}
+ return ynBank([['Każdy punkt symetralnej odcinka jest jednakowo oddalony od jego końców.',1],['Symetralna odcinka jest do niego równoległa.',0],['Symetralna przechodzi przez środek odcinka.',1],['Dwusieczna kąta dzieli go na dwa równe kąty.',1],['Dwusieczna kąta prostego tworzy z jego ramionami kąty po 30°.',0]],'Symetralna jest prostopadła do odcinka i przechodzi przez jego środek.')},
+'Symetria środkowa':d=>{const x=nz(-9,9),y=nz(-9,9);if(R(0,2)===0)return ynBank([['Kwadrat ma środek symetrii.',1],['Trójkąt równoboczny ma środek symetrii.',0],['Okrąg ma środek symetrii.',1],['Każdy równoległobok ma środek symetrii.',1],['Trapez równoramienny (niebędący równoległobokiem) ma środek symetrii.',0],['Odcinek ma środek symetrii.',1]],'Figura ma środek symetrii, gdy po obrocie o 180° wokół tego punktu pokrywa się sama ze sobą.');
+ if(d<2||R(0,1))return Mq(`Podaj współrzędne punktu symetrycznego do A = (${fmt(x)}; ${fmt(y)}) względem początku układu współrzędnych:<br><b>A′ = (?; ?)</b>`,[-x,-y],`(${fmt(-x)}; ${fmt(-y)})`,{hint:'Względem punktu (0; 0) obie współrzędne zmieniają znak.'});
+ const a=nz(-4,4),b=nz(-4,4);return Mq(`Podaj współrzędne punktu symetrycznego do A = (${fmt(x)}; ${fmt(y)}) względem punktu S = (${fmt(a)}; ${fmt(b)}):<br><b>A′ = (?; ?)</b>`,[2*a-x,2*b-y],`(${fmt(2*a-x)}; ${fmt(2*b-y)})`,{hint:'S jest środkiem odcinka AA′, więc A′ = (2·xS − xA; 2·yS − yA).'})},
+'Reguła mnożenia':d=>{const t=R(0,3);
+ if(t===0){const a=R(2,5),b=R(2,5),c=R(2,4);return N(`W stołówce można wybrać jedną z ${a} zup, jedno z ${b} drugich dań i jeden z ${c} deserów. Ile jest różnych zestawów obiadowych?`,a*b*c,{hint:`${a} · ${b} · ${c}`})}
+ if(t===1){const n=R(2,4),k=R(2,3);return N(`Ile jest liczb ${['','','dwucyfrowych','trzycyfrowych'][k]} zapisanych tylko cyframi ${[1,2,3,4].slice(0,n).join(', ')} (cyfry mogą się powtarzać)?`,n**k,{hint:`Na każdym miejscu może stać jedna z ${n} cyfr.`})}
+ if(t===2){const n=R(3,5);return N(`Na ile sposobów można ustawić ${n} osób w kolejce?`,[1,1,2,6,24,120][n],{hint:`${n} · ${n-1} · … · 1`})}
+ return N('Ile jest liczb dwucyfrowych o różnych cyfrach?',81,{hint:'Cyfra dziesiątek: 9 możliwości (bez 0), cyfra jedności: 9 możliwości (bez cyfry dziesiątek).'})},
+'Reguła dodawania':d=>{const t=R(0,2);
+ if(t===0){const a=R(2,12),b=R(2,12);return N(`W koszyku jest ${a} ${pl(a,'jabłko','jabłka','jabłek')} i ${b} ${pl(b,'gruszka','gruszki','gruszek')}. Na ile sposobów można wybrać jeden owoc?`,a+b,{hint:'Wybieramy jabłko LUB gruszkę – dodajemy.'})}
+ if(t===1){const k=P([2,5,10]);return N(`Ile jest liczb dwucyfrowych podzielnych przez ${k}?`,90/k,{hint:`Najmniejsza to ${Math.ceil(10/k)*k}, największa ${Math.floor(99/k)*k}; co ${k}.`})}
+ const a=R(1,8),b=R(1,8);return N(`Ile jest liczb dwucyfrowych, których cyfra dziesiątek to ${a} lub ${a===b?b%9+1:b}?`,20,{hint:'Dla każdej z tych cyfr dziesiątek jest 10 liczb – dodajemy.'})},
+'Prawdopodobieństwo zdarzeń':d=>{const t=R(0,2);
+ if(t===0){const s=R(2,12);let c=0;for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)if(i+j===s)c++;return Fq(`Rzucamy dwa razy kostką. Jakie jest prawdopodobieństwo, że suma oczek będzie równa ${s}?`,c,36,{hint:'Wszystkich wyników jest 6 · 6 = 36. Wypisz pary dające tę sumę.'})}
+ if(t===1){const n=P([10,12,15,20,30]),k=P([2,3,4,5]);return Fq(`Losujemy jedną liczbę spośród 1, 2, …, ${n}. Jakie jest prawdopodobieństwo, że będzie podzielna przez ${k}?`,Math.floor(n/k),n,{hint:`Policz liczby podzielne przez ${k} i podziel przez ${n}.`})}
+ const[q,a]=P([['wypadną dwa orły',1],['wypadnie dokładnie jeden orzeł',2],['wypadnie co najmniej jeden orzeł',3]]);return Fq(`Rzucamy dwa razy monetą. Jakie jest prawdopodobieństwo, że ${q}?`,a,4,{hint:'Możliwe wyniki: OO, OR, RO, RR.'})},
+};
+NG['Prostokąty i kwadraty']=d=>{if(R(0,1)){const a=R(2,15),b=R(2,15),s=P(['CD','DA']);return N(`W prostokącie ABCD bok AB ma ${a} cm, a bok BC ma ${b} cm. Ile centymetrów ma bok ${s}?`,s==='CD'?a:b,{hint:'Przeciwległe boki prostokąta mają równe długości.'})}
+ return ynBank([['Każdy kwadrat jest prostokątem.',1],['Każdy prostokąt jest kwadratem.',0],['Prostokąt ma cztery kąty proste.',1],['Przekątne prostokąta mają równe długości.',1],['Przekątne kwadratu są prostopadłe.',1],['Przekątne każdego prostokąta są prostopadłe.',0],['Wszystkie boki kwadratu mają tę samą długość.',1]],'Kwadrat to prostokąt, który ma wszystkie boki równe.')};
+NG['Rozszerzanie i skracanie ułamków']=d=>(R(0,1)?GEN['4|Rozszerzanie ułamków']:GEN['5|Skracanie ułamków'])(d);
+NG['Kwadraty i sześciany liczb']=d=>GEN['4|Kwadraty i sześciany'](d);
+Object.assign(METH,{
+ 'Rachunki pamięciowe – dodawanie i odejmowanie':'Rozbij drugą liczbę na dziesiątki i jedności: najpierw dodaj (odejmij) dziesiątki, potem jedności. W ciągu sprawdź, o ile zmienia się każda kolejna liczba.',
+ 'O ile więcej, o ile mniej':'„O ile więcej” – dodajemy, „o ile mniej” – odejmujemy. Pytanie „o ile się różnią?” rozwiązujemy odejmowaniem: większa − mniejsza.',
+ 'Rachunki pamięciowe – mnożenie i dzielenie':'Mnożąc w pamięci, rozbij liczbę na dziesiątki i jedności, np. 14 · 3 = 10 · 3 + 4 · 3. Dzielenie sprawdzamy mnożeniem.',
+ 'Ile razy więcej, ile razy mniej':'„Ile razy więcej” – mnożymy, „ile razy mniej” – dzielimy. Pytanie „ile razy większa?” rozwiązujemy dzieleniem: większa : mniejsza.',
+ 'Zadania tekstowe':'Przeczytaj uważnie, wypisz dane i zastanów się, jakie działania wykonać po kolei. Na końcu sprawdź, czy wynik ma sens.',
+ 'Oś liczbowa':'Odczytaj dwie podpisane liczby i policz, ile odstępów jest między nimi – tak znajdziesz wartość jednego odstępu. Potem licz odstępy do strzałki.',
+ 'System dziesiątkowy':'Każda cyfra ma swój rząd: jedności, dziesiątki, setki, tysiące… Dziesięć jednostek danego rzędu tworzy jedną jednostkę rzędu wyższego.',
+ 'Porównywanie liczb naturalnych':'Większa jest liczba, która ma więcej cyfr. Przy tej samej liczbie cyfr porównuj cyfry od lewej strony – decyduje pierwsza różna cyfra.',
+ 'Rachunki pamięciowe na dużych liczbach':'Licz pełnymi tysiącami jak jednościami: 34 tys. + 8 tys. = 42 tys. Na końcu dopisz odpowiednią liczbę zer.',
+ 'Jednostki monetarne – złote i grosze':'1 zł = 100 gr. Złote zamieniamy na grosze, mnożąc przez 100; każde 100 groszy to 1 złoty.',
+ 'Z kalendarzem za pan brat':'Rok ma 12 miesięcy, tydzień – 7 dni. Wiek I to lata 1–100, wiek XXI to lata 2001–2100. Dni tygodnia powtarzają się co 7 dni.',
+ 'Godziny na zegarach':'W zapisie 24-godzinnym godziny po południu to 13, 14, …, 23. Upływ czasu licz etapami: do pełnej godziny, pełne godziny, reszta minut.',
+ 'Dodawanie pisemne':'Podpisz liczby równo (jedności pod jednościami) i dodawaj od prawej. Gdy suma w kolumnie ma dwie cyfry, zapisz jedności, a dziesiątkę przenieś dalej.',
+ 'Odejmowanie pisemne':'Podpisz liczby równo i odejmuj od prawej. Gdy cyfra u góry jest za mała, pożycz dziesiątkę od sąsiedniej kolumny.',
+ 'Mnożenie pisemne przez liczby jednocyfrowe':'Mnóż kolejne cyfry od prawej przez liczbę jednocyfrową; dziesiątki z każdego iloczynu dodawaj do następnego.',
+ 'Mnożenie przez liczby z zerami na końcu':'Pomnóż liczby bez zer na końcu, a potem dopisz tyle zer, ile było łącznie na końcu obu czynników.',
+ 'Mnożenie pisemne przez liczby wielocyfrowe':'Pomnóż pierwszą liczbę osobno przez każdą cyfrę drugiej. Każdy kolejny iloczyn zapisz przesunięty o jedno miejsce w lewo, a na końcu wszystkie dodaj.',
+ 'Działania pisemne – zadania tekstowe':'Ustal, jakie działanie trzeba wykonać, zapisz je i oblicz pisemnie. Sprawdź wynik działaniem odwrotnym.',
+ 'Proste, półproste, odcinki':'Prosta nie ma końców, półprosta ma jeden koniec (początek), a odcinek – dwa końce. Przez dwa punkty przechodzi dokładnie jedna prosta.',
+ 'Proste prostopadłe i równoległe':'Proste prostopadłe (⊥) przecinają się pod kątem prostym, a równoległe (∥) nigdy się nie przecinają i są wszędzie tak samo od siebie oddalone.',
+ 'Mierzenie długości':'1 cm = 10 mm, 1 dm = 10 cm, 1 m = 100 cm. Żeby dodać długości, zamień je na tę samą jednostkę.',
+ 'Mierzenie kątów':'Kąt prosty ma 90°, kąt półpełny 180°, a pełny 360°. Kąt ostry jest mniejszy od 90°, a rozwarty – większy od 90° i mniejszy od 180°.',
+ 'Wielokąty':'Wielokąt ma tyle samo boków co wierzchołków. Nazwa mówi, ile ma kątów: trójkąt, czworokąt, pięciokąt…',
+ 'Prostokąty i kwadraty':'Prostokąt ma cztery kąty proste, a jego przeciwległe boki są równe. Kwadrat to prostokąt o wszystkich bokach równych.',
+ 'Obwody prostokątów i kwadratów':'Obwód to suma długości wszystkich boków. Prostokąt: 2 · a + 2 · b, kwadrat: 4 · a.',
+ 'Co to jest skala?':'Skala 1 : 100 oznacza, że 1 cm na rysunku to 100 cm w rzeczywistości (pomniejszenie). Skala 3 : 1 oznacza powiększenie 3 razy.',
+ 'Ułamki i liczby mieszane na osi liczbowej':'Sprawdź, na ile równych części podzielono odcinek od 0 do 1 – to mianownik. Licz kreski od zera – to licznik.',
+ 'Ułamki niewłaściwe':'Ułamek niewłaściwy ma licznik większy od mianownika lub równy mianownikowi, np. 7/4. Można go zamienić na liczbę mieszaną: 7/4 = 1 3/4.',
+ 'Dodawanie ułamków zwykłych':'Ułamki o tych samych mianownikach dodajemy, dodając liczniki. Wynik niewłaściwy zamień na liczbę mieszaną.',
+ 'Odejmowanie ułamków zwykłych':'Ułamki o tych samych mianownikach odejmujemy, odejmując liczniki. Gdy odejmujesz od całości, zamień jedną całość na ułamek, np. 1 = 5/5.',
+ 'Wyrażenia dwumianowane':'Wyrażenie dwumianowane ma dwie jednostki, np. 3 m 25 cm. Zamieniamy je na jedną jednostkę: 3 m 25 cm = 3,25 m = 325 cm.',
+ 'Różne zapisy tego samego ułamka dziesiętnego':'Zera na końcu ułamka dziesiętnego można dopisywać i skreślać: 0,5 = 0,50 = 0,500. Zera tuż po przecinku zmieniają wartość: 0,05 ≠ 0,5.',
+ 'Dodawanie ułamków dziesiętnych':'Podpisz liczby przecinek pod przecinkiem i dodawaj jak liczby naturalne. Przecinek w wyniku stoi pod przecinkami.',
+ 'Odejmowanie ułamków dziesiętnych':'Podpisz liczby przecinek pod przecinkiem (brakujące miejsca uzupełnij zerami) i odejmuj jak liczby naturalne.',
+ 'Jednostki pola. Pole prostokąta':'Pole prostokąta = a · b, pole kwadratu = a · a. 1 cm² to pole kwadratu o boku 1 cm.',
+ 'Wycinanki i układanki':'Pole figury złożonej to suma pól części. Gdy coś wycięto – od pola całości odejmij pole wyciętego kawałka.',
+ 'Siatki prostopadłościanów':'Siatka prostopadłościanu to 6 prostokątów (przeciwległe ściany są jednakowe). Siatka sześcianu to 6 jednakowych kwadratów.',
+ 'Litry i mililitry':'1 l = 1000 ml, więc ½ l = 500 ml, ¼ l = 250 ml. Mililitry zamieniamy na litry, dzieląc przez 1000.',
+ 'Wielokrotności i dzielniki':'Wielokrotności liczby powstają przez mnożenie jej przez 1, 2, 3, … Dzielnik liczby to liczba, przez którą ona dzieli się bez reszty.',
+ 'Mnożenie ułamków przez liczby naturalne':'Ułamek mnożymy przez liczbę naturalną, mnożąc licznik, a mianownik zostawiamy. Wynik skróć i zamień na liczbę mieszaną.',
+ 'Dzielenie ułamków przez liczby naturalne':'Dzielenie przez liczbę naturalną to mnożenie przez jej odwrotność: a/b : n = a/(b · n). Gdy licznik dzieli się przez n, można podzielić sam licznik.',
+ 'Oś symetrii':'Oś symetrii dzieli figurę na dwie części, które pokrywają się po złożeniu. Kwadrat ma 4 osie, prostokąt 2, trójkąt równoboczny 3, koło nieskończenie wiele.',
+ 'Czworokąty':'Równoległobok ma dwie pary boków równoległych, romb – wszystkie boki równe, trapez – co najmniej jedną parę boków równoległych. Suma kątów czworokąta to 360°.',
+ 'Jednostki pola':'1 cm² = 100 mm², 1 dm² = 100 cm², 1 m² = 100 dm² = 10 000 cm², 1 a = 100 m², 1 ha = 100 a = 10 000 m².',
+ 'Działania pisemne':'Podpisuj liczby kolumnami i licz od prawej (dzielenie – od lewej). Wynik sprawdź działaniem odwrotnym albo szacowaniem.',
+ 'Zapisywanie i porównywanie liczb':'Każda cyfra ma swój rząd. Większa jest liczba o większej liczbie cyfr; przy tej samej – porównuj cyfry od lewej.',
+ 'Liczba spełniająca równanie':'Liczba spełnia równanie, jeśli po wstawieniu jej za niewiadomą obie strony są równe.',
+ 'Graniastosłupy proste':'Graniastosłup, którego podstawa ma n boków, ma 3n krawędzi, 2n wierzchołków i n + 2 ściany.',
+ 'Ostrosłupy':'Ostrosłup, którego podstawa ma n boków, ma 2n krawędzi, n + 1 wierzchołków i n + 1 ścian.',
+ 'Objętość graniastosłupa':'Objętość graniastosłupa: V = Pp · H (pole podstawy razy wysokość).',
+ 'Jednostki długości i masy':'1 km = 1000 m, 1 m = 100 cm, 1 cm = 10 mm; 1 t = 1000 kg, 1 kg = 100 dag = 1000 g.',
+ 'Kalendarz i czas':'Doba ma 24 godziny, godzina 60 minut. Wiek XXI to lata 2001–2100. Czas trwania licz etapami.',
+ 'Zaokrąglanie':'Patrz na cyfrę tuż za miejscem zaokrąglenia: 0–4 – zaokrąglamy w dół, 5–9 – w górę.',
+ 'Kąty w trójkątach i czworokątach':'Suma kątów trójkąta to 180°, a czworokąta – 360°.',
+ 'Rachunki pamięciowe':'Licz sprytnie: rozbijaj liczby na łatwiejsze części, a ułamki dziesiętne dodawaj rzędami (dziesiąte do dziesiątych).',
+ 'Rozwinięcia dziesiętne':'Ułamek zwykły zamieniamy na dziesiętny, dzieląc licznik przez mianownik. Gdy cyfry się powtarzają, zapisujemy okres w nawiasie, np. 1/3 = 0,(3).',
+ 'Proste równoległe przecięte trzecią prostą':'Gdy prosta przecina dwie proste równoległe, kąty odpowiadające są równe i kąty naprzemianległe są równe. Kąty przyległe dają 180°.',
+ 'Nierówność trójkąta':'Z trzech odcinków zbudujesz trójkąt tylko wtedy, gdy najdłuższy jest krótszy od sumy dwóch pozostałych.',
+ 'Przystawanie trójkątów':'Trójkąty są przystające, gdy mają równe odpowiednie boki i kąty. Cechy: bok–bok–bok, bok–kąt–bok, kąt–bok–kąt.',
+ 'Porównywanie liczb wymiernych':'Na osi liczbowej większa liczba leży bardziej na prawo. Każda liczba dodatnia jest większa od ujemnej; z dwóch ujemnych większa jest ta bliższa zera.',
+ 'Działania na liczbach wymiernych':'Odejmowanie liczby to dodawanie liczby przeciwnej. Iloczyn dwóch liczb o różnych znakach jest ujemny.',
+ 'Wyłączanie wspólnego czynnika przed nawias':'Znajdź największą liczbę, przez którą dzielą się wszystkie wyrazy, i zapisz ją przed nawiasem, a w nawiasie – wyniki dzielenia.',
+ 'Podział proporcjonalny':'Podział w stosunku a : b: dodaj a + b (liczba części), podziel całość przez tę liczbę i pomnóż przez a oraz przez b.',
+ 'Przekształcanie wzorów':'Traktuj wzór jak równanie: wykonuj po obu stronach te same działania odwrotne, aż szukana wielkość zostanie sama.',
+ 'Układ współrzędnych':'Punkt (x; y): x – przesunięcie w prawo/lewo, y – w górę/dół. Ćwiartki: I (+; +), II (−; +), III (−; −), IV (+; −).',
+ 'Pole powierzchni graniastosłupa':'Pole powierzchni całkowitej: Pc = 2 · Pp + Pb, gdzie Pb to suma pól ścian bocznych (obwód podstawy · wysokość).',
+ 'Potęga potęgi i iloczynu':'(aᵐ)ⁿ = aᵐ·ⁿ, aⁿ · bⁿ = (a · b)ⁿ, aⁿ : bⁿ = (a : b)ⁿ.',
+ 'Szacowanie pierwiastków':'Znajdź dwa kolejne kwadraty liczb naturalnych, między którymi leży liczba pod pierwiastkiem, np. 25 < 30 < 36, więc 5 < √30 < 6.',
+ 'Pola wielokątów foremnych':'Pole trójkąta równobocznego: a²√3 : 4. Sześciokąt foremny to 6 takich trójkątów. Przekątna kwadratu ma długość a√2.',
+ 'Mnożenie sumy przez jednomian':'Jednomian mnożymy przez każdy wyraz sumy: a(b + c) = ab + ac.',
+ 'Mnożenie sum algebraicznych':'Każdy wyraz pierwszej sumy mnożymy przez każdy wyraz drugiej, potem redukujemy wyrazy podobne: (x + a)(x + b) = x² + (a + b)x + ab.',
+ 'Objętość ostrosłupa':'Objętość ostrosłupa: V = ⅓ · Pp · H.',
+ 'Pole pierścienia kołowego':'Pole pierścienia to różnica pól dwóch kół: P = πR² − πr² = π(R² − r²).',
+ 'Symetralna i dwusieczna':'Symetralna odcinka jest do niego prostopadła i przechodzi przez jego środek; jej punkty są jednakowo oddalone od końców odcinka. Dwusieczna dzieli kąt na pół.',
+ 'Symetria środkowa':'Punkt A′ symetryczny do A względem S leży tak, że S jest środkiem odcinka AA′. Względem (0; 0): (x; y) → (−x; −y).',
+ 'Reguła mnożenia':'Gdy wybór składa się z kilku etapów, mnożymy liczby możliwości na każdym etapie.',
+ 'Reguła dodawania':'Gdy wybieramy jedną rzecz z kilku rozłącznych grup („to LUB tamto”), dodajemy liczby możliwości.',
+ 'Prawdopodobieństwo zdarzeń':'P = liczba wyników sprzyjających : liczba wszystkich wyników. Przy dwóch rzutach kostką wszystkich wyników jest 36, a monetą – 4.',
+ 'Rozszerzanie i skracanie ułamków':'Licznik i mianownik mnożymy (rozszerzanie) lub dzielimy (skracanie) przez tę samą liczbę – wartość ułamka się nie zmienia.',
+ 'Kwadraty i sześciany liczb':'Kwadrat liczby to iloczyn dwóch takich samych czynników (a · a), a sześcian – trzech (a · a · a).'});
+/* nazwy tematów, które zmieniły nazwę lub połączyły się z innymi (do przeniesienia postępów) */
+const ALIAS={'4|Kwadraty i sześciany':'Kwadraty i sześciany liczb','4|Kolejność działań':'Kolejność wykonywania działań','4|O ile więcej, ile razy więcej':'Ile razy więcej, ile razy mniej','4|Dodawanie i odejmowanie pisemne':'Dodawanie pisemne','4|Mnożenie pisemne':'Mnożenie pisemne przez liczby jednocyfrowe','4|Dzielenie pisemne':'Dzielenie pisemne przez liczby jednocyfrowe','4|Cyfry rzymskie':'System rzymski','4|Jednostki czasu':'Godziny na zegarach','4|Ceny i zakupy':'Jednostki monetarne – złote i grosze','4|Ułamek z rysunku':'Ułamek jako część całości','4|Dodawanie i odejmowanie ułamków':'Dodawanie ułamków zwykłych','4|Rozszerzanie ułamków':'Rozszerzanie i skracanie ułamków','4|Zapis ułamka dziesiętnego':'Ułamki o mianownikach 10, 100, 1000','4|Porównywanie dziesiętnych':'Porównywanie ułamków dziesiętnych','4|Dodawanie i odejmowanie dziesiętnych':'Dodawanie ułamków dziesiętnych','4|Zamiana jednostek (dziesiętnie)':'Wyrażenia dwumianowane','4|Pole prostokąta':'Jednostki pola. Pole prostokąta','4|Pole kwadratu i jego bok':'Jednostki pola. Pole prostokąta','4|Rodzaje kątów':'Kąty','4|Skala i plan':'Skala na planach','4|Obwód wielokąta':'Obwody prostokątów i kwadratów','4|Koło i okrąg':'Koła i okręgi','4|Prostopadłościan i sześcian':'Opis prostopadłościanu','4|Sprytne liczenie':'Rachunki pamięciowe – dodawanie i odejmowanie',
+ '5|Potęgi':'Kwadraty i sześciany liczb','5|Kolejność działań z potęgami':'Kolejność działań','5|Liczby pierwsze':'Liczby pierwsze i złożone','5|Skracanie ułamków':'Skracanie i rozszerzanie ułamków','5|Porównywanie ułamków (różne mianowniki)':'Porównywanie ułamków','5|Liczby przeciwne i oś liczbowa':'Liczby ujemne','5|Dodawanie o różnych mianownikach':'Dodawanie i odejmowanie (różne mianowniki)','5|Mnożenie i dzielenie przez 10, 100, 1000':'Mnożenie i dzielenie przez 10, 100, 1000',
+ '6|Działania na liczbach mieszanych':'Działania na ułamkach zwykłych','6|Zwykłe i dziesiętne razem':'Ułamki zwykłe i dziesiętne','6|Średnia arytmetyczna (wstęp)':'Średnia arytmetyczna','6|Pole powierzchni sześcianu':'Pole powierzchni','6|Skala i mapa':'Skala','6|Wyrazy podobne':'Upraszczanie wyrażeń','6|Proste równania':'Rozwiązywanie równań','6|Zadania z równaniami':'Zadania tekstowe',
+ '7|Potęgi liczb ujemnych i ułamków':'Potęgi o wykładniku naturalnym','7|Wartość wyrażenia z liczbami ujemnymi':'Wartość wyrażenia','7|Jakim procentem jest…':'Jakim procentem jest…','8|Kombinatoryka':'Zliczanie'};
+const tp=(g,s)=>{const[n,src]=Array.isArray(s)?s:[s,null];
+ const f=typeof src==='function'?src:src?GEN[src]:(NG[n]||GEN[g+'|'+n]);
+ if(!f)throw Error('Brak generatora: '+g+' '+n);
+ if(typeof src==='string'&&!METH[n]&&METH[src.split('|')[1]])METH[n]=METH[src.split('|')[1]];
+ return[n,f]};
+const UCOL=['#ff7a3d','#2f6bff','#14a3a3','#8a5cf6','#e84393','#f2a000','#3aa655','#6366f1','#e0559b'];
+const def=(g,units)=>{G[g]=units.map(([un,ts],i)=>[un,UCOL[i%UCOL.length],ts.map(s=>tp(g,s))])};
+def(4,[
+ ['Liczby i działania',['Rachunki pamięciowe – dodawanie i odejmowanie','O ile więcej, o ile mniej','Rachunki pamięciowe – mnożenie i dzielenie','Mnożenie i dzielenie przez 10, 100, 1000','Ile razy więcej, ile razy mniej','Dzielenie z resztą',['Kwadraty i sześciany liczb','4|Kwadraty i sześciany'],'Zadania tekstowe',['Kolejność wykonywania działań','4|Kolejność działań'],'Oś liczbowa']],
+ ['Systemy zapisywania liczb',['System dziesiątkowy','Porównywanie liczb naturalnych','Rachunki pamięciowe na dużych liczbach','Jednostki monetarne – złote i grosze','Jednostki długości','Jednostki masy',['System rzymski','4|Cyfry rzymskie'],'Z kalendarzem za pan brat','Godziny na zegarach']],
+ ['Działania pisemne',['Dodawanie pisemne','Odejmowanie pisemne','Mnożenie pisemne przez liczby jednocyfrowe','Mnożenie przez liczby z zerami na końcu','Mnożenie pisemne przez liczby wielocyfrowe',['Dzielenie pisemne przez liczby jednocyfrowe','4|Dzielenie pisemne'],'Działania pisemne – zadania tekstowe']],
+ ['Figury geometryczne',['Proste, półproste, odcinki','Proste prostopadłe i równoległe','Mierzenie długości',['Kąty','4|Rodzaje kątów'],'Mierzenie kątów','Wielokąty','Prostokąty i kwadraty','Obwody prostokątów i kwadratów',['Koła i okręgi','4|Koło i okrąg'],'Co to jest skala?',['Skala na planach','4|Skala i plan']]],
+ ['Ułamki zwykłe',[['Ułamek jako część całości','4|Ułamek z rysunku'],'Liczby mieszane','Ułamki i liczby mieszane na osi liczbowej','Porównywanie ułamków','Rozszerzanie i skracanie ułamków','Ułamki niewłaściwe','Dodawanie ułamków zwykłych','Odejmowanie ułamków zwykłych']],
+ ['Ułamki dziesiętne',[['Ułamki o mianownikach 10, 100, 1000','4|Zapis ułamka dziesiętnego'],'Wyrażenia dwumianowane','Różne zapisy tego samego ułamka dziesiętnego',['Porównywanie ułamków dziesiętnych','4|Porównywanie dziesiętnych'],'Dodawanie ułamków dziesiętnych','Odejmowanie ułamków dziesiętnych']],
+ ['Pola figur',[['Co to jest pole figury?','3|Pole w kwadracikach'],'Jednostki pola. Pole prostokąta','Wycinanki i układanki']],
+ ['Prostopadłościany i sześciany',[['Opis prostopadłościanu','4|Prostopadłościan i sześcian'],'Siatki prostopadłościanów',['Pole powierzchni prostopadłościanu','8|Pole powierzchni prostopadłościanu'],['Jednostki objętości','6|Jednostki objętości'],['Objętość prostopadłościanu','6|Objętość prostopadłościanu'],'Litry i mililitry']]]);
+def(5,[
+ ['Liczby i działania',['Zapisywanie i porównywanie liczb',['Rachunki pamięciowe – dodawanie i odejmowanie',d=>NG['Rachunki pamięciowe – dodawanie i odejmowanie'](Math.max(1,d))],['Rachunki pamięciowe – mnożenie i dzielenie',d=>NG['Rachunki pamięciowe – mnożenie i dzielenie'](Math.max(1,d))],['Kwadraty i sześciany liczb','5|Potęgi'],['Kolejność działań','5|Kolejność działań z potęgami'],['Szacowanie','4|Szacowanie wyników'],'Działania pisemne',['Zadania tekstowe',d=>NG['Zadania tekstowe'](Math.max(1,d))]]],
+ ['Własności liczb naturalnych',['Wielokrotności i dzielniki','Cechy podzielności',['Liczby pierwsze i złożone','5|Liczby pierwsze'],'Rozkład na czynniki pierwsze','NWD i NWW']],
+ ['Ułamki zwykłe',[['Ułamki i liczby mieszane','4|Liczby mieszane'],['Ułamek jako iloraz','4|Ułamek jako dzielenie'],['Skracanie i rozszerzanie ułamków',NG['Rozszerzanie i skracanie ułamków']],['Porównywanie ułamków','5|Porównywanie ułamków (różne mianowniki)'],['Dodawanie i odejmowanie ułamków',d=>(R(0,1)?NG['Dodawanie ułamków zwykłych']:NG['Odejmowanie ułamków zwykłych'])(Math.max(1,d))],['Dodawanie i odejmowanie (różne mianowniki)','5|Dodawanie o różnych mianownikach'],'Mnożenie ułamków przez liczby naturalne',['Ułamek liczby','4|Ułamek liczby'],'Mnożenie ułamków','Dzielenie ułamków przez liczby naturalne','Dzielenie ułamków','Ułamki w zadaniach']],
+ ['Figury geometryczne',[['Proste prostopadłe i równoległe',NG['Proste prostopadłe i równoległe']],['Kąty i ich rodzaje','4|Rodzaje kątów'],['Kąty przyległe i wierzchołkowe','7|Kąty przyległe i wierzchołkowe'],['Wielokąty',NG['Wielokąty']],'Rodzaje trójkątów','Kąty w trójkącie','Czworokąty','Kąty w czworokącie','Oś symetrii']],
+ ['Ułamki dziesiętne',[['Zapisywanie ułamków dziesiętnych','4|Zapis ułamka dziesiętnego'],['Porównywanie ułamków dziesiętnych','4|Porównywanie dziesiętnych'],['Wyrażenia dwumianowane',NG['Wyrażenia dwumianowane']],['Dodawanie i odejmowanie dziesiętnych','4|Dodawanie i odejmowanie dziesiętnych'],'Mnożenie i dzielenie przez 10, 100, 1000','Mnożenie dziesiętnych','Dzielenie dziesiętnych','Zaokrąglanie dziesiętnych','Zamiana na ułamek dziesiętny',['Procenty a ułamki','6|Procent jako ułamek'],'Dziesiętne w zadaniach']],
+ ['Pola figur',[['Pole prostokąta i kwadratu',NG['Jednostki pola. Pole prostokąta']],'Jednostki pola','Pole równoległoboku i trapezu',['Pole rombu','7|Pole rombu'],'Pole trójkąta']],
+ ['Liczby całkowite',[['Liczby ujemne','5|Liczby przeciwne i oś liczbowa'],'Porównywanie liczb całkowitych','Dodawanie i odejmowanie całkowitych',['Mnożenie i dzielenie całkowitych','6|Mnożenie i dzielenie całkowitych']]],
+ ['Objętość',[['Jednostki objętości','6|Jednostki objętości'],['Objętość prostopadłościanu','6|Objętość prostopadłościanu'],['Litry i mililitry',NG['Litry i mililitry']],'Prostopadłościan']]]);
+def(6,[
+ ['Liczby naturalne i ułamki',['Rachunki pamięciowe',['Działania pisemne',NG['Działania pisemne']],['Działania na ułamkach zwykłych','6|Działania na liczbach mieszanych'],'Ułamek z liczby','Odwrotność liczby',['Ułamki zwykłe i dziesiętne','6|Zwykłe i dziesiętne razem'],'Porównywanie ułamków i dziesiętnych',['Kwadraty i sześciany liczb','4|Kwadraty i sześciany']]],
+ ['Figury na płaszczyźnie',[['Proste i odcinki',NG['Proste prostopadłe i równoległe']],['Okręgi i koła','4|Koło i okrąg'],['Trójkąty','5|Rodzaje trójkątów'],['Czworokąty i wielokąty',NG['Czworokąty']],['Kąty','7|Kąty przyległe i wierzchołkowe'],'Kąty w trójkątach i czworokątach']],
+ ['Liczby na co dzień',['Kalendarz i czas','Jednostki długości i masy',['Skala','6|Skala i mapa'],'Zaokrąglanie',['Odczytywanie informacji','4|Dane w tabeli'],['Średnia arytmetyczna','6|Średnia arytmetyczna (wstęp)']]],
+ ['Prędkość, droga, czas',[['Prędkość, droga, czas','6|Prędkość, droga, czas']]],
+ ['Pola wielokątów',[['Pole prostokąta',NG['Jednostki pola. Pole prostokąta']],['Pole równoległoboku i rombu',d=>(R(0,1)?GEN['5|Pole równoległoboku i trapezu']:GEN['7|Pole rombu'])(d)],['Pole trójkąta','5|Pole trójkąta'],['Pole trapezu','5|Pole równoległoboku i trapezu'],['Jednostki pola',NG['Jednostki pola']]]],
+ ['Procenty',['Procent jako ułamek','Procent jako ułamek dziesiętny',['Jaki to procent?','7|Jakim procentem jest…'],'Procenty na diagramach','Procent z liczby',['Obniżki i podwyżki','7|Podwyżki i obniżki']]],
+ ['Liczby dodatnie i ujemne',[['Porównywanie liczb','5|Porównywanie liczb całkowitych'],['Dodawanie i odejmowanie','5|Dodawanie i odejmowanie całkowitych'],'Mnożenie i dzielenie całkowitych','Wartość bezwzględna','Kolejność działań z całkowitymi','Potęgi liczb całkowitych']],
+ ['Wyrażenia algebraiczne i równania',['Zapisywanie wyrażeń','Wartość wyrażenia',['Upraszczanie wyrażeń','6|Wyrazy podobne'],'Liczba spełniająca równanie',['Rozwiązywanie równań','6|Proste równania'],['Zadania tekstowe','6|Zadania z równaniami']]],
+ ['Figury przestrzenne',[['Prostopadłościany i sześciany','5|Prostopadłościan'],'Graniastosłupy proste',['Siatki brył',NG['Siatki prostopadłościanów']],['Pole powierzchni',d=>(R(0,1)?GEN['6|Pole powierzchni sześcianu']:GEN['8|Pole powierzchni prostopadłościanu'])(d)],'Objętość prostopadłościanu','Jednostki objętości','Objętość graniastosłupa','Ostrosłupy']]]);
+def(7,[
+ ['Ułamki zwykłe i dziesiętne',[['Działania na ułamkach','6|Działania na liczbach mieszanych'],['Ułamki zwykłe i dziesiętne','6|Zwykłe i dziesiętne razem'],'Rozwinięcia dziesiętne',['Przybliżenia','5|Zaokrąglanie dziesiętnych']]],
+ ['Procenty',[['Procent liczby','6|Procent z liczby'],'Liczba z jej procentu','Jakim procentem jest…','Podwyżki i obniżki',['Procenty w praktyce','7|Odsetki i lokaty']]],
+ ['Figury płaskie',['Kąty przyległe i wierzchołkowe','Proste równoległe przecięte trzecią prostą',['Kąty w trójkącie','5|Kąty w trójkącie'],'Nierówność trójkąta','Przystawanie trójkątów',['Jednostki pola',NG['Jednostki pola']],['Pole trójkąta','5|Pole trójkąta'],['Pola czworokątów',d=>(R(0,1)?GEN['5|Pole równoległoboku i trapezu']:GEN['7|Pole rombu'])(d)],'Kąty w wielokątach']],
+ ['Liczby wymierne',['Porównywanie liczb wymiernych','Działania na liczbach wymiernych',['Potęgi o wykładniku naturalnym','7|Potęgi liczb ujemnych i ułamków'],'Wykładnik zero i jeden','Pierwiastki']],
+ ['Rachunek algebraiczny',[['Wartość wyrażenia','7|Wartość wyrażenia z liczbami ujemnymi'],['Suma algebraiczna','6|Wyrazy podobne'],'Upraszczanie z nawiasami','Mnożenie sumy przez liczbę','Wyłączanie wspólnego czynnika przed nawias']],
+ ['Równania',['Niewiadoma po obu stronach','Równania z nawiasami','Równania w zadaniach','Proporcjonalność prosta','Proporcje','Podział proporcjonalny','Przekształcanie wzorów']],
+ ['Twierdzenie Pitagorasa',['Układ współrzędnych','Twierdzenie Pitagorasa',['Długość odcinka w układzie współrzędnych','8|Długość odcinka'],'Pitagoras w zadaniach']],
+ ['Graniastosłupy',[['Rodzaje graniastosłupów',NG['Graniastosłupy proste']],'Pole powierzchni graniastosłupa',['Jednostki objętości','6|Jednostki objętości'],['Objętość graniastosłupa',NG['Objętość graniastosłupa']]]],
+ ['Statystyka',[['Tabele i diagramy','4|Dane w tabeli'],['Diagramy procentowe','6|Procenty na diagramach'],['Średnia arytmetyczna','8|Średnia arytmetyczna']]]]);
+def(8,[
+ ['Potęgi i pierwiastki',[['Działania na potęgach','7|Działania na potęgach'],'Potęga potęgi i iloczynu',['Notacja wykładnicza','7|Notacja wykładnicza'],'Notacja wykładnicza małych liczb',['Działania na pierwiastkach','7|Działania na pierwiastkach'],'Wyłączanie czynnika','Dodawanie pierwiastków','Szacowanie pierwiastków']],
+ ['Własności figur płaskich',['Trójkąty szczególne','Pola wielokątów foremnych',['Kąty w wielokątach','7|Kąty w wielokątach']]],
+ ['Rachunek algebraiczny i równania',[['Mnożenie jednomianów','7|Mnożenie jednomianów'],'Mnożenie sumy przez jednomian','Mnożenie sum algebraicznych','Równania – powtórka',['Równania w zadaniach','7|Równania w zadaniach']]],
+ ['Bryły',['Ściany, krawędzie, wierzchołki','Pole powierzchni prostopadłościanu','Objętość brył','Krawędź z objętości i pola',['Ostrosłupy',NG['Ostrosłupy']],'Objętość ostrosłupa']],
+ ['Wprowadzenie do prawdopodobieństwa',[['Zliczanie','8|Kombinatoryka'],'Prawdopodobieństwo']],
+ ['Powtórzenie przed egzaminem',['Procenty w praktyce','Wyrażenia – powtórka','Potęgi – powtórka','Średnia arytmetyczna','Mediana','Dominanta i rozstęp']],
+ ['Okrąg, koło i pierścień kołowy',['Obwód i pole koła','Okrąg w zadaniach','Pole pierścienia kołowego']],
+ ['Symetrie',['Symetralna i dwusieczna',['Figury osiowosymetryczne',NG['Oś symetrii']],'Symetria w układzie współrzędnych','Symetria środkowa','Środek odcinka','Długość odcinka']],
+ ['Kombinatoryka i prawdopodobieństwo',['Reguła mnożenia','Reguła dodawania','Prawdopodobieństwo zdarzeń']]]);
+
+for(const[a,b]of[['Skracanie i rozszerzanie ułamków','Rozszerzanie i skracanie ułamków'],['Pole prostokąta i kwadratu','Jednostki pola. Pole prostokąta'],['Pole prostokąta','Jednostki pola. Pole prostokąta'],['Proste i odcinki','Proste prostopadłe i równoległe'],['Czworokąty i wielokąty','Czworokąty'],['Siatki brył','Siatki prostopadłościanów'],['Rodzaje graniastosłupów','Graniastosłupy proste'],['Figury osiowosymetryczne','Oś symetrii']])if(!METH[a])METH[a]=METH[b];
+Object.assign(METH,{'Pole równoległoboku i rombu':'Pole równoległoboku: P = a · h (bok razy wysokość opuszczona na ten bok). Pole rombu: P = a · h albo P = e · f : 2 (iloczyn przekątnych przez 2).','Pola czworokątów':'Równoległobok: P = a · h, romb: P = e · f : 2, trapez: P = (a + b) · h : 2.','Pole powierzchni':'Pole powierzchni bryły to suma pól wszystkich jej ścian. Sześcian: P = 6a², prostopadłościan: P = 2(ab + bc + ac).'});
 const T={};const GR=[1,2,3,4,5,6,7,8];
 for(const g of GR)G[g].forEach(([un,col,ts],u)=>ts.forEach(([name,gen],j)=>{T[`${g}.${u}.${j}`]={id:`${g}.${u}.${j}`,g,u,un,col,name,gen}}));
 const topicsOf=g=>Object.values(T).filter(t=>t.g===g);
@@ -916,7 +1282,8 @@ const YEAR=300,MONTHS=['wrzesień','październik','listopad','grudzień','stycze
 const plans={};
 function plan(g){if(plans[g])return plans[g];
  const U=G[g],L=[],seen=[],tc=topicsOf(g).length,uc=U.length;
- const k=Math.max(5,Math.min(10,Math.round((215-uc*4-tc/3)/tc)));
+ let k=Math.max(5,Math.min(10,Math.round((215-uc*4-tc/3)/tc)));
+ for(;;k--){L.length=0;seen.length=0;
  U.forEach(([un,col,ts],u)=>{const ids=ts.map((_,j)=>`${g}.${u}.${j}`),b='u'+u;
   ids.forEach((id,j)=>{const nm=T[id].name;
    L.push({type:'learn',b,topics:[id],d:0,n:8,name:nm});
@@ -926,6 +1293,7 @@ function plan(g){if(plans[g])return plans[g];
    if(j%2===1&&j<ids.length-1)L.push({type:'mix',b,topics:ids.slice(0,j+1),d:1,n:10,name:'Mieszanka działu'});
    const old=seen.filter(x=>!ids.includes(x));if(old.length&&j%3===2)L.push({type:'review',b,topics:old,d:1,n:10,name:'Powtórka wcześniejszych działów'})});
   L.push({type:'mix',b,topics:ids,d:1,n:12,name:'Powtórka działu'},{type:'mix',b,topics:ids,d:2,n:12,name:'Powtórka działu'},{type:'test',b,topics:ids,d:2,n:15,hearts:3,name:'Sprawdzian: '+un})});
+ if(L.length<=YEAR-4||k<=3)break}
  const all=topicsOf(g).map(t=>t.id),A=L.length;let c=0;
  while(L.length<YEAR-4){const u=c%uc,ids=U[u][2].map((_,j)=>`${g}.${u}.${j}`),r=Math.floor(c/uc),b='b'+Math.floor((L.length-A)/25);
   L.push({type:'mix',b,topics:ids,d:2,n:12,name:'Utrwalanie: '+U[u][0]});
@@ -940,6 +1308,11 @@ const KEY='matmo-v1';
 const blank=()=>({plan:{},skip:{},grade:null,goal:30,xp:0,streak:0,best:0,last:null,days:{},t:{},solved:0,good:0,upd:0});
 let S=blank();
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)S={...S,...r}}catch(e){}
+/* przeniesienie gwiazdek po zmianie układu tematów kl. 4–8 (wersja programu 2) */
+function migrate(){if((S.cv||1)>=2)return;const nid={};for(const t of Object.values(T))nid[t.g+'|'+t.name]=t.id;const nt={};
+ for(const[id,v]of Object.entries(S.t||{})){const g=+id.split('.')[0];let k=id;if(g>=4){const on=OLDN[id];k=on&&nid[g+'|'+(ALIAS[g+'|'+on]||on)]}if(!k||!v)continue;const e=nt[k];nt[k]=e?{lv:Math.max(e.lv||0,v.lv||0),ok:(e.ok||0)+(v.ok||0),n:(e.n||0)+(v.n||0)}:v}
+ S.t=nt;if(S.quiz&&S.quiz.topics)S.quiz.topics=S.quiz.topics.filter(id=>T[id]&&+id.split('.')[0]<4);S.cv=2}
+migrate();
 const pdone=g=>(S.plan||(S.plan={}))[g]||0;
 const skips=g=>((S.skip||(S.skip={}))[g]||[]);
 const isSkip=(g,i)=>skips(g).includes(i);
@@ -1181,6 +1554,7 @@ function colSteps(c){const st=[];
  const X=String(Math.round(c.x*k)),Y=String(Math.round(c.y*k)),nm=[...['setne','dziesiąte'].slice(2-D),...POS],dg=(t,i)=>+(t[t.length-1-i]||0);
  if(c.op==='+'){let cr=0;for(let i=0;i<Math.max(X.length,Y.length)||cr;i++){if(i>=Math.max(X.length,Y.length)){st.push(`Przeniesioną 1 wpisuję na początku.`);break}const a=dg(X,i),b=dg(Y,i),s=a+b+cr;st.push(`${nm[i]}: ${a} + ${b}${cr?' + 1':''} = ${s}${s>9?` → piszę ${s%10}, 1 przenoszę dalej`:''}.`);cr=s>9?1:0}}
  else if(c.op==='−'){let br=0;for(let i=0;i<X.length;i++){const a=dg(X,i)-br,b=dg(Y,i);if(i>=Y.length&&!br){continue}if(a<b){st.push(`${nm[i]}: ${br?`${a+1} − 1 (pożyczka) = ${a}; `:''}${a} − ${b} nie da się – pożyczam dziesiątkę: ${a+10} − ${b} = ${a+10-b}.`);br=1}else{st.push(`${nm[i]}: ${br?`${a+1} − 1 (pożyczka) = ${a}; `:''}${a} − ${b} = ${a-b}.`);br=0}}}
+ else if(Y.length>1){const pp=[];[...Y].reverse().forEach((ch,j)=>{const p=+X*+ch;pp.push(p*10**j);st.push(`${X} · ${ch}${j?` (${POS[j]})`:''} = ${p}${j?` → zapisz przesunięte o ${j} ${pl(j,'miejsce','miejsca','miejsc')} w lewo, czyli ${p*10**j}`:''}.`)});st.push(`Dodaj iloczyny częściowe: ${pp.join(' + ')} = ${+X*+Y}.`)}
  else{let cr=0;const b=+Y;for(let i=0;i<X.length;i++){const a=dg(X,i),s=a*b+cr;st.push(`${nm[i]}: ${a} · ${b}${cr?` + ${cr}`:''} = ${s}${i<X.length-1&&s>9?` → piszę ${s%10}, ${Math.floor(s/10)} dalej`:` → piszę ${s}`}.`);cr=Math.floor(s/10)}}
  return st}
 const strip=h=>h.replace(/<svg[\s\S]*?<\/svg>/g,'');
@@ -1315,7 +1689,7 @@ start({});
 /* ---------- kopia postępów ---------- */
 $('bkSave').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`matix-postepy-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('bkLoad').onclick=()=>$('bkFile').click();
-$('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const r=JSON.parse(await f.text());if(!r||typeof r!=='object'||!('xp' in r))throw 0;S={...blank(),...r,upd:Date.now()};save();renderAll();$('modal').classList.remove('on');alert('Wczytano postępy.')}catch(err){alert('To nie jest plik z postępami Matix.')}};
+$('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const r=JSON.parse(await f.text());if(!r||typeof r!=='object'||!('xp' in r))throw 0;S={...blank(),...r,upd:Date.now()};migrate();save();renderAll();$('modal').classList.remove('on');alert('Wczytano postępy.')}catch(err){alert('To nie jest plik z postępami Matix.')}};
 }
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
