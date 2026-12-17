@@ -31,6 +31,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
 header.top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
 header.top .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
 .logo{display:flex;align-items:center;gap:8px;font:800 24px "Baloo 2",sans-serif;margin-right:auto}
+.gpill{border:0;color:inherit;font:inherit;font-weight:800;cursor:pointer}.gpill::after{content:'▾';font-size:12px;opacity:.85}.gpill:active{transform:translateY(1px)}
 .pill{display:flex;align-items:center;gap:5px;font-weight:800;background:rgba(255,255,255,.16);border-radius:99px;padding:5px 12px 5px 8px;white-space:nowrap}
 .pill svg{width:22px;height:22px}
 main{padding-bottom:96px}
@@ -296,7 +297,7 @@ input,select,textarea{font-size:max(16px,1em)}
 <body>
 <header class="top"><div class="wrap">
   <div class="logo"><svg width="36" height="36" aria-hidden="true" viewBox="0 0 100 100"><path d="M12 46L16 6L42 28z" fill="#ff8a2a"/><path d="M88 46L84 6L58 28z" fill="#ff8a2a"/><path d="M20 38L22 16L36 30z" fill="#7a3b12"/><path d="M80 38L78 16L64 30z" fill="#7a3b12"/><path d="M6 52Q6 22 50 21Q94 22 94 52Q94 72 50 90Q6 72 6 52z" fill="#ff9c3f"/><path d="M6 52Q16 62 34 62Q44 63 50 58Q56 63 66 62Q84 62 94 52Q94 72 50 90Q6 72 6 52z" fill="#fff4e6"/><circle cx="34" cy="48" r="10" fill="#fff"/><circle cx="66" cy="48" r="10" fill="#fff"/><circle cx="36" cy="49" r="5" fill="#1b2133"/><circle cx="68" cy="49" r="5" fill="#1b2133"/><ellipse cx="50" cy="68" rx="6.5" ry="4.5" fill="#1b2133"/><path d="M43 75q7 7 14 0" stroke="#1b2133" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Matix</div>
-  <div class="pill" title="Twoja klasa" id="hGrade" style="padding:5px 12px">Klasa –</div>
+  <button class="pill gpill" title="Zmień klasę" aria-label="Zmień klasę" id="hGrade" style="padding:5px 10px 5px 12px">Klasa –</button>
   <div class="pill" title="Seria dni"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#ff9a3d"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2.5 3-5z" fill="#ffd84a"/></svg><span id="hStreak">0</span><span class="t">&nbsp;dni</span></div>
   <div class="pill" title="Punkty XP"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffc83d"/></svg><span id="hXp">0</span><span class="t">&nbsp;XP</span></div>
 </div></header>
@@ -1474,6 +1475,7 @@ function renderStats(){
  $('mastery').innerHTML=G[mg].map(([un],u)=>{const ts=topicsOf(mg).filter(t=>t.u===u),p=ts.reduce((s,t)=>s+Math.min(lv(t.id),5),0)/(ts.length*5);return`<div style="margin:8px 0"><b style="display:block;font-size:15px">${un}</b><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1;background:var(--line)"><i style="width:${p*100}%"></i></div><span class="muted" style="width:40px;text-align:right;flex:none">${Math.round(p*100)}%</span></div></div>`}).join('');
  $('goalSeg').innerHTML=[[10,'Luźno'],[20,'Spokojnie'],[30,'Solidnie'],[50,'Ambitnie']].map(([n,l])=>`<button aria-pressed="${n===S.goal}" data-n="${n}">${l} · ${n}</button>`).join('');
 }
+$('hGrade').onclick=()=>$('chgGrade').click();
 $('chgGrade').onclick=()=>modal(`<h3 style="justify-content:center">Zmienić klasę?</h3><p>Każda klasa ma osobny plan i postęp. Postęp klasy ${S.grade||4} zostanie zapamiętany – wrócisz do niego, jeśli znów ją wybierzesz.</p><div class="grades" style="justify-content:center;flex-wrap:wrap">${GR.map(g=>`<button data-a="${g}" aria-pressed="${g===S.grade}">${g}</button>`).join('')}</div><button class="big" data-a="no" style="background:none;box-shadow:none;color:var(--soft);margin-top:8px">Anuluj</button>`,a=>{if(a==='no'||+a===S.grade)return;S.grade=+a;lastPathKey='';save();renderAll();toast(`Teraz uczysz się z klasą ${a}`)});
 $('goalSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.goal=+b.dataset.n;save();renderAll()}};
 $('resetBtn').onclick=()=>modal(`<h3 style="justify-content:center">Wyzerować postępy?</h3><p>Seria, XP i gwiazdki tematów zostaną usunięte.</p><div class="row" style="justify-content:center"><button class="big blue" data-a="no">Anuluj</button><button class="big bad" data-a="yes">Wyzeruj</button></div>`,a=>{if(a==='yes'){const g=S.grade;S=blank();S.grade=g;save();renderAll();toast('Postępy wyzerowane')}});
