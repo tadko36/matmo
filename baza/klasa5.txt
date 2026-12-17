@@ -3,10 +3,10 @@
 
 ## Zapisywanie i porównywanie liczb
 a:2-9;b:100-999;c:100-999 | Zapisz cyframi: <b>{a} mln {b} tys. {c}</b>. | a*1000000+b*1000+c | Milion ma 6 zer: {a} 000 000. | | 1
-a:10-99;b:1-9 | Zapisz cyframi: <b>{a} tysięcy {b} jedności</b>. | a*1000+b | Puste rzędy uzupełnij zerami. | | 0
+a:10-99;b:1-9 | Zapisz cyframi: <b>{a} {pl(a,'tysiąc','tysiące','tysięcy')} {b} {pl(b,'jedność','jedności','jedności')}</b>. | a*1000+b | Puste rzędy uzupełnij zerami. | | 0
 n:100000-999999 | Ile pełnych tysięcy jest w liczbie {n}? | Math.floor(n/1000) | | | 1
 a:1000000-9999999;k@1|10|100|1000 | Wstaw znak:<br><b>{a} … {a-k}</b> | #> ~ < ~ = | | | 1
-a:100-999 | Liczba {a} tysięcy to ile jedności? | a*1000 | | | 0
+a:100-999 | Liczba {a} {pl(a,'tysiąc','tysiące','tysięcy')} to ile jedności? | a*1000 | | | 0
 p:20-60;q:20-60 | Ludność dwóch miast to {p*1000+137} i {q*1000+86} mieszkańców. Ilu mieszkańców ma większe miasto? | Math.max(p*1000+137,q*1000+86) | | p!=q | 0
 a:1-9;b:0-9;c:0-9;d:0-9 | Z cyfr {a}, {b}, {c}, {d} ułóż najmniejszą liczbę czterocyfrową (każdą cyfrę raz). | +(()=>{const x=[a,b,c,d].sort((u,v)=>u-v);const i=x.findIndex(v=>v>0);const f=x.splice(i,1)[0];return f+x.join('')})() | Pierwsza cyfra nie może być zerem. | new Set([a,b,c,d]).size==4 | 2
 
@@ -98,8 +98,8 @@ w:1-4;d@2|4;n:1-3 | Ile ćwierćlitrowych kubków napełnimy {M(w,n,d)} l soku? 
 
 ## Ułamek jako iloraz
 a:1-9;b:2-9 | Zapisz iloraz {a} : {b} w postaci ułamka. | F:a,b | | | 0
-k:2-9;n:1-12 | {n} pizz podzielono po równo na {k} osób… Jaką część pizzy dostała każda osoba? | F:n,k |  | (n%k>0)&&g5(k) | 1
-k:3-8;n:2-9 | {n} m taśmy pocięto na {k} równych części. Ile metrów ma każda część? | F:n,k | | n%k>0 | 1
+k:2-9;n:1-12 | {n} {pl(n,'pizzę','pizze','pizz')} podzielono po równo na {k} osób… Jaką część pizzy dostała każda osoba? | F:n,k |  | (n%k>0)&&g5(k) | 1
+k:3-8;n:2-9 | {n} m taśmy pocięto na {k} {pl(k,'równą część','równe części','równych części')}. Ile metrów ma każda część? | F:n,k | | n%k>0 | 1
 
 ## Skracanie i rozszerzanie ułamków
 d:2-9;n:1-8;k:2-6 | Skróć ułamek {F(n*k,d*k)} jak najbardziej. | F:n,d | | n<d&&gcd(n,d)==1 | 0
@@ -148,7 +148,7 @@ d@2|3|4|5|8;n:2-9 | Ile kawałków długości {F(1,d)} m można odciąć od taś
 w:1-3;d:2-4;n:1-3;e@2|3|4 | <b>{M(w,n,d)} : {F(1,e)} = ?</b> | F:(w*d+n)*e,d | | n<d | 2
 
 ## Ułamki w zadaniach
-k@3|4|5;x:4-10 | Mama upiekła {k*x} pierogów. {F(1,k)} z nich zjedzono na obiad. Ile pierogów zostało? | k*x-x | | | 0
+k@3|4|5;x:4-10 | Mama upiekła {k*x} {pl(k*x,'pieróg','pierogi','pierogów')}. {F(1,k)} z nich zjedzono na obiad. Ile pierogów zostało? | k*x-x | | | 0
 k@2|3|4;x:3-9 | Wycieczka ma {k*x} km. Pierwszego dnia przejechano {F(1,k)} trasy. Ile kilometrów zostało? | k*x-x | | | 1
 a:1-3;b@4|5|6 | Kasia wydała {F(a,b)} kieszonkowego na książkę i {F(1,b)} na lody. Jaka część kieszonkowego jej została? | F:b-a-1,b | | a+1<b | 1
 k@3|4;x:5-12 | Na parkingu stoi {k*x} samochodów, z czego {F(1,k)} to samochody czerwone, a połowa pozostałych – białe. Ile jest białych samochodów? | (k*x-x)/2 |  | ((k*x-x)%2==0)&&g5(k*x) | 2
@@ -163,7 +163,7 @@ a:10-80;b:10-80 | Suma dwóch kątów ostrych {a}° i {b}°. Czy powstały kąt 
 a:15-165 | Jeden z kątów przyległych ma {a}°. Ile stopni ma drugi? | 180-a | Kąty przyległe dają razem 180°. | | 0
 a:15-165 | Kąty wierzchołkowe: jeden ma {a}°. Ile stopni ma drugi? | a | Kąty wierzchołkowe są równe. | | 0
 a:20-80 | Dwie proste przecinają się. Jeden z kątów ma {a}°. Ile stopni ma kąt do niego przyległy? | 180-a | | | 1
-k:2-5;x:10-35 | Jeden z kątów przyległych jest {k} razy większy od drugiego. Ile stopni ma mniejszy? | 180/(k+1) | Razem {k+1} równe części dają 180°. | 180%(k+1)==0 | 2
+k:2-5;x:10-35 | Jeden z kątów przyległych jest {k} razy większy od drugiego. Ile stopni ma mniejszy? | 180/(k+1) | Razem {k+1} {pl(k+1,'część','równe części','równych części')} to 180°. | 180%(k+1)==0 | 2
 
 ## Rodzaje trójkątów
 a:50-85;b:50-85 | Trójkąt ma kąty {a}°, {b}° i {180-a-b}°. Jaki to trójkąt? | #ostrokątny ~ prostokątny ~ rozwartokątny | | 180-a-b<90&&180-a-b>0 | 0
@@ -204,7 +204,7 @@ k:5-8 | Ile osi symetrii ma {['','','','','','pięciokąt','sześciokąt','siedm
 ## Zapisywanie ułamków dziesiętnych
 n:1-99 | Zapisz {F(n,100)} w postaci ułamka dziesiętnego. | n/100 | | | 0
 w:1-9;n:1-999 | Zapisz {M(w,n,1000)} w postaci ułamka dziesiętnego. | w+n/1000 | | | 1
-c:1-9;d:1-9 | Zapisz liczbę: <b>{c} całe i {d} setnych</b>. | c+d/100 | | | 1
+c:1-9;d:1-9 | Zapisz liczbę: <b>{c} {pl(c,'cała','całe','całych')} i {d} {pl(d,'setna','setne','setnych')}</b>. | c+d/100 | | | 1
 n:1001-9999 | Jaka cyfra stoi na miejscu tysięcznych w liczbie {fmt(n/1000)}? | n%10 | | n%10>0 | 2
 
 ## Dodawanie i odejmowanie dziesiętnych
@@ -237,7 +237,7 @@ b:2-9;q:2-20 | Ile butelek po 0,{b} l napełnimy {fmt(b*q/10)} l soku? | q | | |
 x:1001-9999 | Zaokrąglij {fmt(x/1000)} do części setnych. | Math.round(x/10)/100 | | x%10!=5 | 0
 x:101-999 | Zaokrąglij {fmt(x/100)} do całości. | Math.round(x/100) | | x%100!=50 | 0
 x:1001-9999 | Zaokrąglij {fmt(x/1000)} do części dziesiątych. | Math.round(x/100)/10 | | x%100!=50 | 1
-a:205-995:5;k:3-7 | Za {k} batony zapłacono {zl(a/100)}. Ile kosztuje jeden baton? Wynik zaokrąglij do groszy (zł). | Math.round(a/k)/100 | | a%k!=0 | 2
+a:205-995:5;k:3-7 | Za {k} {pl(k,'baton','batony','batonów')} zapłacono {zl(a/100)}. Ile kosztuje jeden baton? Wynik zaokrąglij do groszy (zł). | Math.round(a/k)/100 | | a%k!=0 | 2
 
 ## Zamiana na ułamek dziesiętny
 d@2|4|5|20|25|50;n:1-9 | Zamień {F(n,d)} na ułamek dziesiętny. | n/d | Rozszerz do mianownika 10, 100 lub 1000. | n<d | 0
@@ -252,7 +252,7 @@ d@2|4|5|10|20|25;n:1-3 | Jakim procentem jest {F(n,d)}? (podaj liczbę) | n*100/
 k:3-9;n@20|40|60|80 | W klasie jest {k*5} uczniów, z czego {n}% to dziewczynki. Ile jest dziewczynek? | k*5*n/100 | | | 2
 
 ## Dziesiętne w zadaniach
-c:25-99;k:2-5 | Bilet kosztuje {zl(c/10)}. Ile kosztują {k} bilety (zł)? | c*k/10 | | | 0
+c:25-99;k:2-5 | Bilet kosztuje {zl(c/10)}. Ile {pl(k,'kosztuje','kosztują','kosztuje')} {k} {pl(k,'bilet','bilety','biletów')} (zł)? | c*k/10 | | | 0
 z@20|50;a:115-890:5;b:115-890:5 | Kupiono chleb za {zl(a/100)} i masło za {zl(b/100)}. Ile reszty wydano z banknotu {z} zł? | z-(a+b)/100 | | (a+b)<z*100 | 1
 s:115-485:5;d:3-6 | Ewa codziennie przebiega {fmt(s/100)} km. Ile kilometrów przebiegnie w ciągu {d} dni? | s*d/100 | | | 1
 a:105-495:5;k:2-4 | Wstążkę długości {fmt(a*k/100)} m podzielono na {k} równe części. Ile metrów ma każda? | a/100 | | | 2
@@ -289,7 +289,7 @@ a:3-9 | Kwadrat o boku {a*2} cm przecięto przekątną. Jakie pole ma każdy z t
 
 ## Liczby ujemne
 t:1-15 | Termometr pokazuje {t} stopni poniżej zera. Zapisz tę temperaturę liczbą. | -t |  | g5(t) | 0
-a:-15--1;k:2-9 | Jaka liczba leży na osi o {k} jednostek na prawo od {a}? | a+k | | | 1
+a:-15--1;k:2-9 | Jaka liczba leży na osi o {k} {pl(k,'jednostkę','jednostki','jednostek')} na prawo od {a}? | a+k | | | 1
 a:1-20 | Jaka liczba jest przeciwna do {a}? | -a | | | 0
 a:-20--1 | Jaka liczba jest przeciwna do {a}? | -a | | | 0
 t:2-9;k:3-12 | Rano było −{t}°C, a w południe temperatura wzrosła o {k} stopni. Ile stopni było w południe? | k-t |  | g5(k) | 2

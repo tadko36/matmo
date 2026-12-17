@@ -11,7 +11,7 @@ a:2-20 | Jaka liczba stoi tuż przed {a}? | a-1 | | | 0
 a:2-19 | Liczba {a} ma dwóch sąsiadów. Ile wynosi ich suma? | 2*a | | | 2
 
 ## Dodawanie do 10
-a:1-9;b:1-9 | W koszyku są {a} {pl(a,'jabłko','jabłka','jabłek')}. Mama dołożyła {b}. Ile jest jabłek? | a+b | | a+b<=10 | 0
+a:1-9;b:1-9 | W koszyku {pl(a,'jest','są','jest')} {a} {pl(a,'jabłko','jabłka','jabłek')}. Mama dołożyła {b}. Ile jest jabłek? | a+b | | a+b<=10 | 0
 a:1-9;b:1-9 | Na drzewie siedzą {a} {pl(a,'ptak','ptaki','ptaków')}. Przyleciały jeszcze {b}. Ile jest ptaków? | a+b | | a+b<=10&&b>1&&b<5&&a>1&&a<5 | 1
 a:1-5;b:1-5;c:1-5 | <b>{a} + {b} + {c} = ?</b> | a+b+c | | a+b+c<=10 | 2
 

@@ -42,7 +42,7 @@ a:2-5;b:2-6 | {a*b} cukierków podzielono po równo między {a} dzieci. Ile dost
 a:2-5;b:5-6 | {a*b} jajek włożono do wytłaczanek po {b}. Ile wytłaczanek zapełniono? | a |  | g5(a*b) | 2
 
 ## Zadania na mnożenie
-a:2-5;b:2-5 | Rower ma 2 koła. Ile kół ma {a} {pl(a,'rower','rowery','rowerów')}? | 2*a | | | 0
+a:2-5;b:2-5 | Rower ma 2 koła. Ile kół {pl(a,'ma','mają','ma')} {a} {pl(a,'rower','rowery','rowerów')}? | 2*a | | | 0
 a:2-5 | Trójkąt ma 3 boki. Ile boków mają razem {a} trójkąty? | 3*a | | a<5 | 1
 a:2-5;c:2-5 | Lizak kosztuje {c} zł. Ile kosztują {a} lizaki? | a*c | | a<5 | 1
 
@@ -65,7 +65,7 @@ m:1-4;c:10-90:10 | Ile centymetrów to {m} m {c} cm? | m*100+c | | | 2
 a:10-99;b:10-99 | Wstaw znak:<br><b>{a} … {b}</b> | #{a<b?'<':a>b?'>':'='} ~ {a<b?'>':'<'} ~ {a==b?'>':'='} | Porównaj najpierw dziesiątki. | | 0
 a:1-9;b:1-9 | Wstaw znak:<br><b>{a*10+b} … {b*10+a}</b> | #{a*10+b<b*10+a?'<':'>'} ~ {a*10+b<b*10+a?'>':'<'} ~ = | Uważaj na kolejność cyfr. | a!=b | 1
 a:20-90:10;b:1-9 | Wstaw znak:<br><b>{a} + {b} … {a+b+1}</b> | #< ~ > ~ = | | | 2
-a:30-80;b:30-80 | Ola ma {a} naklejek, a Kuba {b}. Kto ma więcej? | #{a>b?'Ola':'Kuba'} ~ {a>b?'Kuba':'Ola'} ~ mają tyle samo | | a!=b | 1
+a:30-80;b:30-80 | Ola ma {a} naklejek, a Kuba {b}. Kto ma więcej? | #{a>b?'Ola':'Kuba'} ~ {a>b?'Kuba':'Ola'} ~ mają tyle samo | | a!=b&&g5(a) | 1
 
 ## Ciągi do 100
 a:10-50;d@2|5|10 | Jaka liczba pasuje dalej? <b>{a}, {a+d}, {a+2*d}, ?</b> | a+3*d | | | 0

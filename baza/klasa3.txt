@@ -22,7 +22,7 @@ a:2-10;b:2-10 | Ile kosztuje {a} biletów po {b} zł? | a*b |  | (a>4)&&g5(a) | 
 
 ## Dzielenie do 100
 a:2-10;b:2-10 | <b>{a*b} : {a} = ?</b> | b | | | 0
-a:2-10;b:5-10 | {a*b} uczniów podzielono na {a} równe grupy. Ilu jest w grupie? | b | | a>4 | 1
+a:2-10;b:5-10 | {a*b} uczniów podzielono na {a} równych grup. Ilu jest w grupie? | b | | a>4 | 1
 a:2-10;b:2-10 | Ile razy {a} mieści się w {a*b}? | b | | | 2
 
 ## Brakujący czynnik
@@ -57,7 +57,7 @@ h:8-10;m:0-45:15;k:35-90:5 | Mecz zaczął się o {h}:{p2(m)} i trwał {k} minut
 
 ## Tygodnie, doby, godziny
 k:2-5 | Ile godzin mają {k} doby? | 24*k | | k<5 | 0
-k:2-9 | Ile dni ma {k} {pl(k,'tydzień','tygodnie','tygodni')}? | 7*k |  |  | 1
+k:2-9 | Ile dni {pl(k,'ma','mają','ma')} {k} {pl(k,'tydzień','tygodnie','tygodni')}? | 7*k |  |  | 1
 h@48|72|96 | Ile dób to {h} {pl(h,'godzina','godziny','godzin')}? | h/24 |  |  | 1
 
 ## Temperatura
@@ -102,4 +102,4 @@ m:1-12 | Który to miesiąc: {rom(m)}? | #{['styczeń','luty','marzec','kwiecie�
 ## Pole w kwadracikach
 a:2-6;b:2-6 | Ile kwadracików 1 cm × 1 cm zmieści się w prostokącie?{rect(a,b,'cm')} | a*b | Policz rzędy i kwadraciki w rzędzie. | | 0
 a:2-6;b:2-6 | Prostokąt ma {a} {pl(a,'rząd','rzędy','rzędów')} po {b} {pl(b,'kwadracik','kwadraciki','kwadracików')}. Ile kwadracików ma cały prostokąt? | a*b | | | 1
-a:2-5 | Kwadrat ma bok {a} kratek. Ile kratek ma w środku? | a*a | | | 2
+a:2-5 | Kwadrat ma bok długości {a} kratek. Ile kratek ma w środku? | a*a | | | 2

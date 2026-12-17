@@ -141,7 +141,7 @@ n:10-40 | Ile jest liczb parzystych od 1 do {2*n}? | n | | | 0
 
 ## Prawdopodobieństwo
 k:1-6 | Rzucamy kostką. Jakie jest prawdopodobieństwo wyrzucenia liczby większej od {k-1}? | F:7-k,6 | | k>1 | 0
-c:2-9;b:2-9 | W pudełku jest {c} czerwonych i {b} białych kul. Jakie jest prawdopodobieństwo wylosowania białej? | F:b,b+c | | | 0
+c:2-9;b:2-9 | W pudełku są kule: {c} {pl(c,'czerwona','czerwone','czerwonych')} i {b} {pl(b,'biała','białe','białych')}. Jakie jest prawdopodobieństwo wylosowania białej? | F:b,b+c | | | 0
 - | Rzucamy kostką. Jakie jest prawdopodobieństwo wyrzucenia liczby parzystej? | F:1,2 | | | 0
 n:10-30 | Losujemy liczbę od 1 do {n}. Jakie jest prawdopodobieństwo, że będzie podzielna przez 5? | F:Math.floor(n/5),n | | | 1
 - | Rzucamy dwiema kostkami. Jakie jest prawdopodobieństwo, że suma oczek wyniesie 7? | F:1,6 | | | 2
@@ -186,7 +186,7 @@ r:2-9 | Obwód koła to {2*r}π. Pole = ?π | r*r | | | 2
 r:2-9 | Pole koła to {r*r}π cm². Promień (cm)? | r | | | 1
 
 ## Okrąg w zadaniach
-r:2-9;n:10-50:10 | Koło roweru ma promień {r*5} cm. Jaką drogę przebędzie po {n} obrotach? Wynik = ?π cm | 10*r*n | | | 1
+r:5-7;n:10-50:10 | Koło roweru ma promień {r*5} cm. Jaką drogę przebędzie po {n} obrotach? Wynik = ?π cm | 10*r*n | | | 1
 a:2-9 | Koło wpisane w kwadrat o boku {2*a}: pole = ?π | a*a | Promień to połowa boku. | | 1
 a:2-9 | Ile wynosi pole kwadratu wpisanego w okrąg o promieniu {a}? | 2*a*a | Przekątna kwadratu = średnica. | | 2
 r:2-12 | Pole półkola o promieniu {2*r} = ?π | 2*r*r | | | 1

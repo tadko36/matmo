@@ -49,7 +49,7 @@ x:2-9 | Proste k i l są równoległe, odległość między nimi to {x} cm. Pros
 ## Okręgi i koła
 r:2-15 | Promień koła ma {r} cm. Ile centymetrów ma średnica? | 2*r | | | 0
 r:3-10;d:1-5 | Dwa okręgi mają promienie {r} cm i {d} cm, a ich środki leżą {r+d} cm od siebie. Ile punktów wspólnych mają? | 1 | Odległość środków = suma promieni. | | 2
-r:2-9;n:3-6 | W rzędzie leży {n} jednakowych krążków o średnicy {2*r} cm, stykających się ze sobą. Jak długi jest rząd (cm)? | n*2*r | | | 1
+r:2-9;n:3-6 | W rzędzie {pl(n,'leży','leżą','leży')} {n} {pl(n,'krążek','jednakowe krążki','jednakowych krążków')} o średnicy {2*r} cm, stykających się ze sobą. Jak długi jest rząd (cm)? | n*2*r | | | 1
 - | Cięciwa przechodząca przez środek okręgu to… | #średnica ~ promień ~ łuk ~ styczna | | | 0
 
 ## Trójkąty
@@ -109,7 +109,7 @@ a:205-995;k@3|6|7 | Podziel {a} zł na {k} osób i zaokrąglij wynik do groszy (
 a:12-40;b:12-40;c:12-40 | Ile osób odwiedziło bibliotekę w sumie?{table(['Dzień','Pn','Wt','Śr'],[['Osoby',a,b,c]])} | a+b+c | | | 0
 a:12-40;b:12-40;c:12-40 | W którym dniu bibliotekę odwiedziło najwięcej osób?{table(['Dzień','Pn','Wt','Śr'],[['Osoby',a,b,c]])} | #{['Pn','Wt','Śr'][[a,b,c].indexOf(Math.max(a,b,c))]} ~ {['Pn','Wt','Śr'][[a,b,c].indexOf(Math.min(a,b,c))]} ~ {['Pn','Wt','Śr'][3-[a,b,c].indexOf(Math.max(a,b,c))-[a,b,c].indexOf(Math.min(a,b,c))]} | | a!=b&&b!=c&&a!=c | 0
 p:25-45;q:15-35 | O ile złotych bilet ulgowy jest tańszy od normalnego?{table(['Bilet','Cena'],[['normalny',p+' zł'],['ulgowy',q+' zł']])} | p-q | | p>q | 1
-a:2-6;b:2-6;p:3-9;q:2-6 | Ile zapłaci rodzina za {a} biletów normalnych i {b} ulgowych?{table(['Bilet','Cena'],[['normalny',(p*2)+' zł'],['ulgowy',q+' zł']])} | a*p*2+b*q |  | g5(a) | 2
+a:2-6;b:2-6;p:3-9;q:2-6 | Ile zapłaci rodzina za {a} biletów normalnych i {b} ulgowych?{table(['Bilet','Cena'],[['normalny',(p*2)+' zł'],['ulgowy',q+' zł']])} | a*p*2+b*q |  | g5(a)&&g5(b) | 2
 
 ## Średnia arytmetyczna
 a:2-10;b:2-10;c:2-10 | Oblicz średnią liczb {a}, {b}, {c}. | (a+b+c)/3 | Suma : liczba składników. | (a+b+c)%3==0 | 0
