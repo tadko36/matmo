@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Matmo – nauka matematyki dla szkoły podstawowej, klasy 1–8. Codzienne lekcje na cały rok szkolny.">
+<meta name="description" content="Matix – nauka matematyki dla szkoły podstawowej, klasy 1–8. Codzienne lekcje na cały rok szkolny.">
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Matmo">
+<meta name="apple-mobile-web-app-title" content="Matix">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Matmo dla podstawówki</title>
+<title>Matix – matematyka dla podstawówki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -251,7 +251,7 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="logo"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="54" r="40" fill="#ffc83d"/><circle cx="36" cy="48" r="9" fill="#fff"/><circle cx="64" cy="48" r="9" fill="#fff"/><circle cx="37" cy="50" r="4.5" fill="#1b2133"/><circle cx="65" cy="50" r="4.5" fill="#1b2133"/><path d="M38 68q12 10 24 0" stroke="#1b2133" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Matmo</div>
+  <div class="logo"><svg width="36" height="36" aria-hidden="true" viewBox="0 0 100 100"><path d="M12 46L16 6L42 28z" fill="#ff8a2a"/><path d="M88 46L84 6L58 28z" fill="#ff8a2a"/><path d="M20 38L22 16L36 30z" fill="#7a3b12"/><path d="M80 38L78 16L64 30z" fill="#7a3b12"/><path d="M6 52Q6 22 50 21Q94 22 94 52Q94 72 50 90Q6 72 6 52z" fill="#ff9c3f"/><path d="M6 52Q16 62 34 62Q44 63 50 58Q56 63 66 62Q84 62 94 52Q94 72 50 90Q6 72 6 52z" fill="#fff4e6"/><circle cx="34" cy="48" r="10" fill="#fff"/><circle cx="66" cy="48" r="10" fill="#fff"/><circle cx="36" cy="49" r="5" fill="#1b2133"/><circle cx="68" cy="49" r="5" fill="#1b2133"/><ellipse cx="50" cy="68" rx="6.5" ry="4.5" fill="#1b2133"/><path d="M43 75q7 7 14 0" stroke="#1b2133" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>Matix</div>
   <div class="pill" title="Twoja klasa" id="hGrade" style="padding:5px 12px">Klasa –</div>
   <div class="pill" title="Seria dni"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#ff9a3d"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2.5 3-5z" fill="#ffd84a"/></svg><span id="hStreak">0</span><span class="t">&nbsp;dni</span></div>
   <div class="pill" title="Punkty XP"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#ffc83d"/></svg><span id="hXp">0</span><span class="t">&nbsp;XP</span></div>
@@ -851,21 +851,25 @@ let dbDoc=null,remoteReady=false,saveT=0;
 const save=()=>{S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dbDoc&&remoteReady){clearTimeout(saveT);saveT=setTimeout(()=>dbDoc.set(JSON.parse(JSON.stringify(S))).catch(()=>{}),700)}};
 
 /* ---------- mascot ---------- */
-const mascot=(mood='happy')=>`<svg class="mascot" viewBox="0 0 200 200" aria-hidden="true">
-<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.18)"/>
-<path d="M100 18v18" stroke="#1b2133" stroke-width="5" stroke-linecap="round"/><path d="M92 16h16M100 8v16" stroke="#ff4d5e" stroke-width="6" stroke-linecap="round"/>
-<ellipse cx="100" cy="112" rx="72" ry="74" fill="#ffc83d"/>
-<path d="M45 70a72 74 0 0 1 110 0a80 80 0 0 0-110 0z" fill="#ffe08a"/>
-<path d="M40 150a72 74 0 0 0 120 0q-60 30-120 0z" fill="#f0ae1a"/>
-<ellipse cx="100" cy="140" rx="38" ry="30" fill="#fff1c2"/>
-<circle cx="74" cy="96" r="19" fill="#fff"/><circle cx="126" cy="96" r="19" fill="#fff"/>
-<circle cx="${mood==='sad'?72:78}" cy="${mood==='sad'?102:98}" r="9" fill="#1b2133"/><circle cx="${mood==='sad'?122:130}" cy="${mood==='sad'?102:98}" r="9" fill="#1b2133"/>
-<circle cx="81" cy="94" r="3" fill="#fff"/><circle cx="133" cy="94" r="3" fill="#fff"/>
-<rect x="50" y="82" width="48" height="30" rx="14" fill="none" stroke="#1b2133" stroke-width="4"/><rect x="102" y="82" width="48" height="30" rx="14" fill="none" stroke="#1b2133" stroke-width="4"/><path d="M98 95h4" stroke="#1b2133" stroke-width="4"/>
-<circle cx="56" cy="126" r="8" fill="#ff8a8a" opacity=".6"/><circle cx="144" cy="126" r="8" fill="#ff8a8a" opacity=".6"/>
-${mood==='sad'?'<path d="M84 140q16-12 32 0" stroke="#1b2133" stroke-width="5" fill="none" stroke-linecap="round"/>':'<path d="M80 128q20 22 40 0z" fill="#1b2133"/><path d="M90 136q10 6 20 0" fill="#ff6b6b"/>'}
-<path d="M30 120q-20 -10 -16 -34" stroke="#f0ae1a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M170 120q22-6 18-30" stroke="#f0ae1a" stroke-width="12" fill="none" stroke-linecap="round"/>
-<rect x="176" y="62" width="10" height="34" rx="3" fill="#2f6bff" transform="rotate(18 181 79)"/></svg>`;
+const mascot=(mood='happy')=>{const sad=mood==='sad',px=sad?-2:3,py=sad?5:1;return `<svg class="mascot" viewBox="0 0 200 200" aria-hidden="true">
+<ellipse cx="100" cy="190" rx="62" ry="7" fill="rgba(0,0,0,.18)"/>
+<path d="M136 176q52 4 52-46q0-30-20-44q10 34-14 52q-14 10-26 12z" fill="#ff8a2a"/><path d="M168 86q10 8 14 22q-8 0-16-6q2-8 2-16z" fill="#fff"/>
+<ellipse cx="100" cy="160" rx="46" ry="30" fill="#ff8a2a"/><ellipse cx="100" cy="166" rx="26" ry="20" fill="#fff4e6"/>
+<ellipse cx="78" cy="184" rx="13" ry="7" fill="#7a3b12"/><ellipse cx="122" cy="184" rx="13" ry="7" fill="#7a3b12"/>
+<path d="M40 86L44 16L92 54z" fill="#ff8a2a"/><path d="M160 86L156 16L108 54z" fill="#ff8a2a"/>
+<path d="M52 70L54 30L80 54z" fill="#7a3b12"/><path d="M148 70L146 30L120 54z" fill="#7a3b12"/>
+<path d="M26 96Q26 46 100 44Q174 46 174 96Q174 128 100 152Q26 128 26 96z" fill="#ff9c3f"/>
+<path d="M60 52Q100 40 140 52Q100 48 60 52z" fill="#ffb873"/>
+<path d="M26 96Q40 110 72 112Q86 114 100 106Q114 114 128 112Q160 110 174 96Q174 128 100 152Q26 128 26 96z" fill="#fff4e6"/>
+<circle cx="74" cy="90" r="17" fill="#fff"/><circle cx="126" cy="90" r="17" fill="#fff"/>
+<circle cx="${74+px}" cy="${90+py}" r="8.5" fill="#1b2133"/><circle cx="${126+px}" cy="${90+py}" r="8.5" fill="#1b2133"/>
+<circle cx="${77+px}" cy="${87+py}" r="3" fill="#fff"/><circle cx="${129+px}" cy="${87+py}" r="3" fill="#fff"/>
+${sad?'<path d="M56 74L86 64M144 74L114 64" stroke="#7a3b12" stroke-width="5" stroke-linecap="round"/>':''}
+<rect x="52" y="74" width="44" height="32" rx="14" fill="none" stroke="#1b2133" stroke-width="4"/><rect x="104" y="74" width="44" height="32" rx="14" fill="none" stroke="#1b2133" stroke-width="4"/><path d="M96 88h8" stroke="#1b2133" stroke-width="4"/>
+<circle cx="50" cy="118" r="8" fill="#ff8a8a" opacity=".55"/><circle cx="150" cy="118" r="8" fill="#ff8a8a" opacity=".55"/>
+<ellipse cx="100" cy="122" rx="10" ry="7" fill="#1b2133"/><ellipse cx="97" cy="120" rx="3" ry="2" fill="#fff" opacity=".6"/>
+${sad?'<path d="M88 142q12-9 24 0" stroke="#1b2133" stroke-width="4.5" fill="none" stroke-linecap="round"/>':'<path d="M86 132q14 16 28 0z" fill="#1b2133"/><path d="M94 138q6 4 12 0" fill="#ff6b6b"/>'}
+</svg>`};
 const icons={
 star:'<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="#fff"/></svg>',
 lock:'<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>',
@@ -1144,7 +1148,7 @@ document.addEventListener('keydown',e=>{if(!L||$('modal').classList.contains('on
 $('dailyBtn').onclick=()=>{const g=S.grade||4,i=pdone(g);i>=plan(g).length?startDaily():startPlan(g,i)};$('quickBtn').onclick=startDaily;
 
 /* ---------- first run ---------- */
-function askGrade(){modal(`<div style="max-width:130px;margin:auto">${mascot()}</div><h3 style="justify-content:center;font-size:28px">Cześć, jestem Matmo!</h3><p>Do której klasy chodzisz? Ułożę Ci plan na cały rok, zadania i postępy tylko dla tej klasy.</p><div class="grades">${GR.map(g=>`<button data-a="${g}">${g}</button>`).join('')}</div>`,a=>{S.grade=+a;save();renderAll()})}
+function askGrade(){modal(`<div style="max-width:130px;margin:auto">${mascot()}</div><h3 style="justify-content:center;font-size:28px">Cześć, jestem lisek Matix!</h3><p>Do której klasy chodzisz? Ułożę Ci plan na cały rok, zadania i postępy tylko dla tej klasy.</p><div class="grades">${GR.map(g=>`<button data-a="${g}">${g}</button>`).join('')}</div>`,a=>{S.grade=+a;save();renderAll()})}
 
 /* ---------- hot reload ---------- */
 const start=d=>{if(d&&d.view)view=d.view;show(view);if(d&&d.L){L=d.L;$('lesson').classList.add('on');document.body.style.overflow='hidden';if(L.phase==='end')close();else if(L.phase==='intro')renderIntro();else{L.phase='ask';renderQ()}}if(!S.grade)askGrade()};
@@ -1152,9 +1156,9 @@ start({});
 
 
 /* ---------- kopia postępów ---------- */
-$('bkSave').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`matmo-postepy-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('bkSave').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`matix-postepy-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('bkLoad').onclick=()=>$('bkFile').click();
-$('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const r=JSON.parse(await f.text());if(!r||typeof r!=='object'||!('xp' in r))throw 0;S={...blank(),...r,upd:Date.now()};save();renderAll();$('modal').classList.remove('on');alert('Wczytano postępy.')}catch(err){alert('To nie jest plik z postępami Matmo.')}};
+$('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const r=JSON.parse(await f.text());if(!r||typeof r!=='object'||!('xp' in r))throw 0;S={...blank(),...r,upd:Date.now()};save();renderAll();$('modal').classList.remove('on');alert('Wczytano postępy.')}catch(err){alert('To nie jest plik z postępami Matix.')}};
 }
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>

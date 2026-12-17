@@ -1,4 +1,4 @@
-# Matmo – matematyka dla podstawówki
+# Matix – matematyka dla podstawówki
 
 Aplikacja do nauki matematyki dla klas 1–8: codzienna ścieżka ok. 300 lekcji na cały rok szkolny, ćwiczenia z wybranego działu i tematu, działania pisemne „pod kreską”, wyjaśnienia i podpowiedzi.
 
