@@ -30,7 +30,7 @@ a:3-9;b:4-9 | W pudełku jest {b} rzędów po {a} czekoladek. Ile czekoladek jes
 a:12-19;b:3-6 | Bilet do muzeum kosztuje {a} zł. Ile zapłaci rodzina za {b} {pl(b,'bilet','bilety','biletów')}? | a*b | Rozbij: 10 · {b} + {a-10} · {b}. | | 1
 k:3-9;q:4-9 | {k*q} uczniów podzielono na {k} równe drużyny. Ilu uczniów jest w każdej drużynie? | q | | | 0
 k:3-8;q:11-19 | Ciasto ma {k*q} kawałków. Podzielono je po równo na {k} talerzy. Ile kawałków jest na każdym talerzu? | q | Rozbij {k*q} na {k*10} i {k*(q-10)}. | | 2
-a:20-90:10;b:3-8 | Jedna paczka papieru waży {a} dag. Ile dekagramów ważą {b} takie paczki? | a*b | Policz {a/10} · {b} i dopisz zero. | | 1
+a:20-90:10;b:3-8 | Jedna paczka papieru waży {a} dag. Ile dekagramów {pl(b,'waży','ważą','waży')} {b} {pl(b,'taka paczka','takie paczki','takich paczek')}? | a*b | Policz {a/10} · {b} i dopisz zero. | | 1
 a:2-9;b:2-9 | <b>{a} · {b} = ?</b> | a*b | | | 0
 k:4-9;q:12-25 | <b>{k*q} : {k} = ?</b> | q | Sprawdź mnożeniem: ? · {k} = {k*q}. | | 2
 k:3-6;q:3-9 | W ogrodzie posadzono {k*q} sadzonek pomidorów w {k} równych rzędach. Ile sadzonek jest w jednym rzędzie? | q | | | 0
@@ -479,6 +479,6 @@ a:2-6;b:2-6;v:2-8 | Objętość prostopadłościanu wynosi {a*b*v} cm³, a podst
 x:1-9 | <b>{x} l = ? ml</b> | x*1000 | | | 0
 x:1-29 | <b>{x*100} ml = ? l</b> | x/10 | | | 1
 b@1|2;g@200|250|500 | W dzbanku jest {b} l soku. Ile szklanek po {g} ml można napełnić? | b*1000/g | | | 1
-k:2-6 | Kubek ma 250 ml. Ile mililitrów mieszczą {k} takie kubki? | k*250 | | | 0
+k:2-6 | Kubek ma 250 ml. Ile mililitrów {pl(k,'mieści','mieszczą','mieści')} {k} {pl(k,'taki kubek','takie kubki','takich kubków')}? | k*250 | | | 0
 k:2-9 | Ile półlitrowych butelek napełnimy {k} litrami wody? | 2*k | | | 1
 b@1.5|2|3|5;w:1-3 | Butelka ma {fmt(b)} l wody. Wylano {w*250} ml. Ile mililitrów zostało? | b*1000-w*250 | | | 2

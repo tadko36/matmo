@@ -39,7 +39,7 @@ a:3-9;b:2-4 | <b>{a*b*10} : ({a} · {b}) − {b}<sup>2</sup> = ?</b> | 10-b*b | 
 
 ## Szacowanie
 a:120-480;b:120-480 | Oszacuj sumę {a} + {b}, zaokrąglając obie liczby do setek. | Math.round(a/100)*100+Math.round(b/100)*100 | | a%100!=50&&b%100!=50 | 1
-c:18-49;k:3-9 | Bluza kosztuje {c} zł. Czy {k*50} zł wystarczy na {k} takie bluzy? | Y:c*k<=k*50 | Zaokrąglij cenę w górę do pełnych dziesiątek. | | 1
+c:18-49;k:3-9 | Bluza kosztuje {c} zł. Czy {k*50} zł wystarczy na {k} {pl(k,'taką bluzę','takie bluzy','takich bluz')}? | Y:c*k<=k*50 | Zaokrąglij cenę w górę do pełnych dziesiątek. | | 1
 a:28-72;b:3-9 | Oszacuj iloczyn {a} · {b}, zaokrąglając {a} do dziesiątek. | Math.round(a/10)*10*b | | a%10!=5 | 0
 a:410-890;b:380-790 | Wybierz najlepsze oszacowanie różnicy {a} − {b}. | #{Math.round(a/100)*100-Math.round(b/100)*100} ~ {Math.round(a/100)*100+Math.round(b/100)*100} ~ {Math.round(a/100)*100} | | a>b+100&&a%100!=50&&b%100!=50 | 2
 

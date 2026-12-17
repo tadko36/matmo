@@ -31,7 +31,7 @@ a:2-10;b:2-10 | <b>? · {b} = {a*b}</b> | a | | | 1
 a:2-10;b:2-10 | <b>? : {a} = {b}</b> | a*b | | | 2
 
 ## Mnożenie dwucyfrowe przez jednocyfrowe
-a:11-49;b:2-9 | <b>{a} · {b} = ?</b> | a*b | Rozbij: {Math.floor(a/10)*10} · {b} + {a%10} · {b}. | a*b<=500 | 1
+a:11-49;b:2-9 | <b>{a} · {b} = ?</b> | a*b | Rozbij: {Math.floor(a/10)*10} · {b} + {a%10} · {b}. | a*b<=500&&a%10!=0 | 1
 a:11-25;b:2-4 | <b>{a} · {b} = ?</b> | a*b | | | 0
 a:12-30;b:3-7 | Album ma {a} stron, a na każdej jest {b} zdjęć. Ile jest zdjęć? | a*b |  | (b>4)&&g5(a)&&g5(b) | 2
 
@@ -74,3 +74,32 @@ a:2-15 | Kwadrat ma bok {a} cm. Jaki ma obwód (cm)? | 4*a | | | 0
 a:2-15;b:2-15 | Prostokąt ma boki {a} cm i {b} cm. Jaki ma obwód (cm)? | 2*(a+b) | | a!=b | 0
 a:2-15 | Obwód kwadratu to {4*a} cm. Jaki ma bok (cm)? | a | | | 1
 a:2-9;b:10-30 | Ogródek ma kształt prostokąta {a} m na {b} m. Ile metrów siatki potrzeba na płot? | 2*(a+b) | | | 2
+
+## Setki, dziesiątki, jedności
+s:1-9;d:0-9;j:0-9 | Ile setek ma liczba {s*100+d*10+j}? | s | | | 0
+s:1-9;d:0-9;j:0-9 | Jaka liczba ma {s} {pl(s,'setkę','setki','setek')}, {d} {pl(d,'dziesiątkę','dziesiątki','dziesiątek')} i {j} {pl(j,'jedność','jedności','jedności')}? | s*100+d*10+j | | | 0
+s:1-9;d:1-9;j:1-9 | <b>{s*100} + {d*10} + {j} = ?</b> | s*100+d*10+j | | | 1
+s:1-9;d:0-9;j:0-9 | Jaka cyfra stoi na miejscu dziesiątek w liczbie {s*100+d*10+j}? | d | | | 2
+
+## Porównywanie do 1000
+a:100-999;b:100-999 | Wstaw znak:<br><b>{a} … {b}</b> | #{a<b?'<':a>b?'>':'='} ~ {a<b?'>':'<'} ~ {a==b?'>':'='} | Porównaj najpierw setki. | | 0
+a:1-9;b:1-9;c:1-9 | Wstaw znak:<br><b>{a*100+b*10+c} … {c*100+b*10+a}</b> | #{a<c?'<':'>'} ~ {a<c?'>':'<'} ~ = | | a!=c | 1
+a:100-900;b:100-900;c:100-900 | Która liczba jest największa: {a}, {b}, {c}? | Math.max(a,b,c) | | a!=b&&b!=c&&a!=c | 1
+a:1-9;b:0-9;c:1-9 | Ułóż z cyfr {a}, {b}, {c} największą liczbę trzycyfrową. | [a,b,c].sort((x,y)=>y-x).join('')*1 | | a!=b&&b!=c&&a!=c | 2
+
+## Mnożenie przez 10 i 100
+a:2-99 | <b>{a} · 10 = ?</b> | a*10 | Dopisz jedno zero. | | 0
+a:2-9 | <b>{a} · 100 = ?</b> | a*100 | Dopisz dwa zera. | | 0
+a:2-9 | Paczka ma 10 zeszytów. Ile zeszytów jest w {a} paczkach? | a*10 | | | 1
+a:2-9 | 1 metr to 100 cm. Ile centymetrów to {a} m? | a*100 | | | 1
+a:12-90 | <b>{a*10} : 10 = ?</b> | a | Skreśl jedno zero. | | 2
+
+## Cyfry rzymskie do XII
+a:1-12 | Jaką liczbę zapisano znakami rzymskimi: {rom(a)}? | a | I = 1, V = 5, X = 10 | | 0
+a:1-12;b:1-12 | Ile to {rom(a)} + {rom(b)}? Wynik zapisz cyframi arabskimi. | a+b | | a+b<=20 | 1
+m:1-12 | Który to miesiąc: {rom(m)}? | #{['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'][m-1]} ~ {['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'][m%12]} ~ {['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'][(m+10)%12]} | | | 2
+
+## Pole w kwadracikach
+a:2-6;b:2-6 | Ile kwadracików 1 cm × 1 cm zmieści się w prostokącie?{rect(a,b,'cm')} | a*b | Policz rzędy i kwadraciki w rzędzie. | | 0
+a:2-6;b:2-6 | Prostokąt ma {a} {pl(a,'rząd','rzędy','rzędów')} po {b} {pl(b,'kwadracik','kwadraciki','kwadracików')}. Ile kwadracików ma cały prostokąt? | a*b | | | 1
+a:2-5 | Kwadrat ma bok {a} kratek. Ile kratek ma w środku? | a*a | | | 2

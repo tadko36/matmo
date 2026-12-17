@@ -60,3 +60,56 @@ k:2-4 | Ile dni mają {k} tygodnie? | 7*k | | | 1
 m:1-9 | Ile centymetrów ma {m} m? | m*100 | 1 m = 100 cm | | 0
 a:10-60;b:10-30 | Wstążka miała {a} cm. Odcięto {b} cm. Ile cm zostało? | a-b | | a>b | 1
 m:1-4;c:10-90:10 | Ile centymetrów to {m} m {c} cm? | m*100+c | | | 2
+
+## Porównywanie do 100
+a:10-99;b:10-99 | Wstaw znak:<br><b>{a} … {b}</b> | #{a<b?'<':a>b?'>':'='} ~ {a<b?'>':'<'} ~ {a==b?'>':'='} | Porównaj najpierw dziesiątki. | | 0
+a:1-9;b:1-9 | Wstaw znak:<br><b>{a*10+b} … {b*10+a}</b> | #{a*10+b<b*10+a?'<':'>'} ~ {a*10+b<b*10+a?'>':'<'} ~ = | Uważaj na kolejność cyfr. | a!=b | 1
+a:20-90:10;b:1-9 | Wstaw znak:<br><b>{a} + {b} … {a+b+1}</b> | #< ~ > ~ = | | | 2
+a:30-80;b:30-80 | Ola ma {a} naklejek, a Kuba {b}. Kto ma więcej? | #{a>b?'Ola':'Kuba'} ~ {a>b?'Kuba':'Ola'} ~ mają tyle samo | | a!=b | 1
+
+## Ciągi do 100
+a:10-50;d@2|5|10 | Jaka liczba pasuje dalej? <b>{a}, {a+d}, {a+2*d}, ?</b> | a+3*d | | | 0
+a:60-99;d@2|5|10 | Jaka liczba pasuje dalej? <b>{a}, {a-d}, {a-2*d}, ?</b> | a-3*d | | | 1
+a:1-9 | Licz dziesiątkami: <b>{a}, {a+10}, {a+20}, ?</b> | a+30 | | | 0
+a:10-40;d@3|4|6 | Jakiej liczby brakuje? <b>{a}, {a+d}, ?, {a+3*d}</b> | a+2*d | | | 2
+
+## Największa liczba do 100
+a:10-99;b:10-99;c:10-99 | Która liczba jest największa: {a}, {b}, {c}? | Math.max(a,b,c) | | a!=b&&b!=c&&a!=c | 0
+a:1-9;b:1-9 | Ułóż z cyfr {a} i {b} największą liczbę dwucyfrową. | Math.max(a,b)*10+Math.min(a,b) | | a!=b | 1
+a:1-9;b:1-9 | Ułóż z cyfr {a} i {b} najmniejszą liczbę dwucyfrową. | Math.min(a,b)*10+Math.max(a,b) | | a!=b | 2
+- | Jaka jest największa liczba dwucyfrowa? | 99 | | | 1
+
+## Parzyste i nieparzyste do 100
+a:10-99 | Czy liczba {a} jest parzysta? | Y:a%2==0 | Patrz na ostatnią cyfrę. | | 0
+a:10-49 | Jaka jest najbliższa liczba parzysta większa od {2*a+1}? | 2*a+2 | | | 1
+a:10-40 | Ile jest liczb nieparzystych między {2*a} a {2*a+10}? | 5 | | | 2
+k:10-45 | W klasie jest {2*k} uczniów. Ustawiają się parami. Ile jest par? | k | | | 1
+
+## Pełne dziesiątki
+a:1-8;b:1-8 | <b>{a*10} + {b*10} = ?</b> | (a+b)*10 | | a+b<=10 | 0
+a:2-9;b:1-8 | <b>{a*10} − {b*10} = ?</b> | (a-b)*10 | | a>b | 0
+a:2-9 | Ile dziesiątek ma liczba {a*10}? | a | | | 1
+a:1-5;b:1-4 | W pudełku jest {a*10} kredek. Dokupiono {b*10}. Ile kredek jest razem? | (a+b)*10 | | | 1
+
+## Dodawanie trzech liczb
+a:2-9;b:2-9;c:2-9 | <b>{a} + {b} + {c} = ?</b> | a+b+c | Dodaj najpierw liczby, które dają 10. | | 0
+a:1-9 | <b>{a} + {10-a} + {a+3} = ?</b> | a+13 | {a} + {10-a} = 10 | | 1
+a:10-30;b:10-30;c:10-30 | Na trzech półkach stoi {a}, {b} i {c} książek. Ile książek jest razem? | a+b+c | | g5(c) | 2
+
+## Podwajanie i połowa
+a:2-25 | Ile to podwojone {a}? | 2*a | Podwoić – dodać tę samą liczbę: {a} + {a}. | | 0
+a:2-25 | Ile to połowa z {2*a}? | a | | | 0
+a:5-20 | Kuba ma {a} kulek, a Staś dwa razy więcej. Ile kulek ma Staś? | 2*a | | g5(a)&&g5(2*a) | 1
+a:5-25 | Tort podzielono na pół. Cały tort waży {2*a} dag. Ile waży połowa? | a | | | 2
+
+## Mnożenie przez 2, 5 i 10
+a:2-10;k@2|5|10 | <b>{a} · {k} = ?</b> | a*k | | | 0
+a:2-10 | Ręka ma 5 palców. Ile palców ma {a} rąk? | 5*a | | a>4 | 1
+a:2-9 | Ile złotych to {a} {pl(a,'moneta','monety','monet')} po 10 zł? | 10*a | | | 1
+a:2-10 | Ile kół mają {a} rowery? | 2*a | | a<5 | 2
+
+## Upływ czasu
+h:7-15;k:1-4 | Lekcje zaczęły się o {h}:00 i trwały {k} {pl(k,'godzinę','godziny','godzin')}. O której się skończyły? | T:h+k,0 | | | 0
+h:8-16;k:1-3 | Wycieczka skończyła się o {h+k}:00 i trwała {k} {pl(k,'godzinę','godziny','godzin')}. O której się zaczęła? | T:h,0 | | | 1
+h:8-15 | Film zaczął się o {h}:00 i skończył o {h}:30. Ile minut trwał? | 30 | | | 1
+h:8-14;k:2-4 | Ile godzin mija od {h}:00 do {h+k}:00? | k | | | 2

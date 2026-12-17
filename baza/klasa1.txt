@@ -51,3 +51,36 @@ h:7-10;k:2-5 | Lekcje zaczynają się o {h}:00 i trwają {k} godziny. O której 
 d:0-6 | Dziś jest {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][d]}. Jaki dzień będzie jutro? | #{['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+1)%7]} ~ {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+6)%7]} ~ {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+2)%7]} | | | 0
 d:0-6 | Dziś jest {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][d]}. Jaki dzień był wczoraj? | #{['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+6)%7]} ~ {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+1)%7]} ~ {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+5)%7]} | | | 1
 - | Ile dni ma tydzień? | 7 | | | 0
+
+## Parzyste i nieparzyste
+a:1-20 | Czy liczba {a} jest parzysta? | Y:a%2==0 | Liczby parzyste można podzielić na dwie równe części. | | 0
+a:2-10 | Ola ma {2*a} {pl(2*a,'cukierek','cukierki','cukierków')} i dzieli je po równo z bratem. Czy zostanie jakiś cukierek? | Y:0 | | | 1
+a:1-9 | Jaka jest najmniejsza liczba parzysta większa od {2*a+1}? | 2*a+2 | | | 1
+a:1-8 | Ile jest liczb parzystych od 1 do {2*a}? | a | | | 2
+k:1-9 | Skarpetki są w parach. Ile skarpetek jest w {k} {pl(k,'parze','parach','parach')}? | 2*k | | | 0
+
+## Ciągi liczbowe
+a:1-8;d@1|2 | Jaka liczba pasuje dalej? <b>{a}, {a+d}, {a+2*d}, {a+3*d}, ?</b> | a+4*d | Co ile rosną liczby? | | 0
+a:12-20;d@1|2 | Jaka liczba pasuje dalej? <b>{a}, {a-d}, {a-2*d}, ?</b> | a-3*d | Liczby maleją. | | 1
+a:0-4 | Jaka liczba pasuje dalej? <b>{a*5}, {a*5+5}, {a*5+10}, ?</b> | a*5+15 | | | 1
+a:1-5;d@2|3 | Jakiej liczby brakuje w środku? <b>{a}, {a+d}, ?, {a+3*d}</b> | a+2*d | | | 2
+
+## Największa i najmniejsza
+a:1-20;b:1-20;c:1-20 | Która liczba jest największa: {a}, {b}, {c}? | Math.max(a,b,c) | | a!=b&&b!=c&&a!=c | 0
+a:1-20;b:1-20;c:1-20 | Która liczba jest najmniejsza: {a}, {b}, {c}? | Math.min(a,b,c) | | a!=b&&b!=c&&a!=c | 0
+a:2-9;b:2-9;c:2-9 | Ala ma {a} zł, Ola {b} zł, a Kuba {c} zł. Kto ma najwięcej? | #{a>b&&a>c?'Ala':b>c?'Ola':'Kuba'} ~ {a>b&&a>c?'Ola':'Ala'} ~ {a>b&&a>c?'Kuba':b>c?'Kuba':'Ola'} | | a!=b&&b!=c&&a!=c | 1
+- | Jaka jest największa liczba jednocyfrowa? | 9 | | | 1
+- | Jaka jest najmniejsza liczba dwucyfrowa? | 10 | | | 2
+
+## Dopełnianie do 10
+a:1-9 | <b>{a} + ? = 10</b> | 10-a | | | 0
+a:1-9 | Ile brakuje do 10, jeśli masz {a}? | 10-a | | | 0
+a:1-9 | Na parkingu jest 10 miejsc. Zajętych jest {a}. Ile miejsc jest wolnych? | 10-a | | | 1
+a:11-19 | Ile brakuje liczbie {a} do 20? | 20-a | | | 2
+a:2-8;b:1-7 | <b>{a} + {b} + ? = 10</b> | 10-a-b | | a+b<10 | 2
+
+## Dłuższy i krótszy
+a:5-18;b:2-9 | Ołówek ma {a} cm, a gumka {b} cm. O ile centymetrów ołówek jest dłuższy? | a-b | | a>b | 0
+a:3-9;b:3-9 | Wstążka czerwona ma {a} cm, a niebieska {b} cm. Ile centymetrów mają razem? | a+b | | | 0
+a:5-15;b:5-15 | Kasia ma {a} cm wstążki, a Ola {b} cm. Która wstążka jest dłuższa? | #{a>b?'Kasi':'Oli'} ~ {a>b?'Oli':'Kasi'} ~ są równe | | a!=b | 1
+a:2-9 | Patyk ma {a} cm. Drugi patyk jest 2 razy dłuższy. Ile cm ma drugi patyk? | 2*a | | | 2

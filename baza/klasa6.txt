@@ -61,7 +61,7 @@ a:3-9;b:3-9;c:3-15 | Czy z odcinków {a} cm, {b} cm i {c} cm zbudujesz trójkąt
 ## Czworokąty i wielokąty
 a:3-12;b:3-12 | Równoległobok ma boki {a} cm i {b} cm. Ile wynosi obwód (cm)? | 2*(a+b) | | | 0
 k:5-10 | Ile przekątnych ma wielokąt o {k} bokach? | k*(k-3)/2 | | | 2
-a:2-9;k:5-8 | Wielokąt foremny ma {k} boków po {a} cm. Ile wynosi obwód (cm)? | k*a | | | 1
+a:2-9;k:5-8 | Wielokąt foremny ma {k} {pl(k,'bok','boki','boków')} po {a} cm. Ile wynosi obwód (cm)? | k*a | | | 1
 - | Czy każdy romb jest równoległobokiem? | Y:1 | | | 0
 - | Czy każdy trapez jest równoległobokiem? | Y:0 | | | 1
 
@@ -84,7 +84,7 @@ h:6-11;m:0-55:5;k:35-170:5 | Wyjazd był o {h}:{p2(m)}, a podróż trwała {Math
 d:1-28;k:5-20 | Paweł wyjechał na obóz {d} lipca na {k} dni. Którego lipca (lub sierpnia) wróci? Podaj dzień miesiąca. | (d+k-1)%31+1 | Lipiec ma 31 dni. | | 2
 y@2024|2028|2032|2025|2026|2027 | Ile dni ma rok {y}? | y%4==0?366:365 | Rok przestępny dzieli się przez 4 (z wyjątkami co 100 lat). | | 1
 y:1501-2099 | Do którego wieku należy rok {y}? Podaj numer cyframi arabskimi. | Math.ceil(y/100) | | y%100!=0 | 0
-s:2-9 | Ile sekund ma {s} godziny? | s*3600 | | | 1
+s:2-9 | Ile sekund {pl(s,'ma','mają','ma')} {s} {pl(s,'godzina','godziny','godzin')}? | s*3600 | | | 1
 
 ## Jednostki długości i masy
 k:2-9;d:10-990:10 | <b>{k} kg {d} g = ? g</b> | k*1000+d | | | 0
@@ -136,7 +136,7 @@ a:3-9 | Pole kwadratu to {a*a} cm². Ile wynosi jego obwód (cm)? | 4*a | | | 1
 a:3-15;h:2-12 | Równoległobok ma podstawę {a} cm i wysokość {h} cm. Oblicz pole (cm²). | a*h | | | 0
 e:2-14;f:2-14 | Romb ma przekątne {e} cm i {f} cm. Oblicz pole (cm²). | e*f/2 | | e*f%2==0 | 0
 a:3-12;h:2-12 | Pole rombu wynosi {a*h} cm², a jego bok ma {a} cm. Ile wynosi wysokość (cm)? | h | | h<=a | 1
-a:4-12;b:3-10;h:2-8 | Równoległobok ma boki {a} cm i {b} cm, a wysokość opuszczona na bok {a} cm ma {h} cm. Ile wynosi wysokość opuszczona na drugi bok (cm)? | a*h/b | P = {a*h} cm² | (a*h)%b==0&&h<b | 2
+a:4-12;b:3-10;h:2-8 | Równoległobok ma boki {a} cm i {b} cm, a wysokość opuszczona na bok {a} cm ma {h} cm. Ile wynosi wysokość opuszczona na drugi bok (cm)? | a*h/b | P = {a*h} cm² | (a*h)%b==0&&h<b&&a!=b | 2
 
 ## Pole trapezu
 a:4-16;b:2-12;h:2-10 | Trapez ma podstawy {a} cm i {b} cm, a wysokość {h} cm. Oblicz pole (cm²). | (a+b)*h/2 | | (a+b)*h%2==0&&a!=b | 0
@@ -223,7 +223,7 @@ a:2-6 | Oblicz pole kwadratu o boku a dla a = {a} (wzór P = a<sup>2</sup>). | a
 
 ## Upraszczanie wyrażeń
 a:2-9;b:2-9 | Uprość: <b>{a}x + {b}x</b> | #{a+b}x ~ {a*b}x ~ {a+b}x² ~ {a}x{b} | | | 0
-a:5-12;b:2-4 | Uprość: <b>{a}x − {b}x</b> | #{a-b}x ~ {a+b}x ~ {a-b} ~ {a*b}x | | | 0
+a:5-12;b:2-4 | Uprość: <b>{a}x − {b}x</b> | #{cf(a-b,'x')} ~ {a+b}x ~ {a-b} ~ {a*b}x | | | 0
 a:2-9;b:2-9;c:2-9 | Uprość: <b>{a}x + {b} + {c}x</b> | #{a+c}x + {b} ~ {a+b+c}x ~ {a+c+b} ~ {a*c}x + {b} | | | 1
 a:2-6;b:2-6 | Uprość: <b>{a} · {b}x</b> | #{a*b}x ~ {a+b}x ~ {a}{b}x ~ {a*b} | | | 1
 a:2-9;b:2-9;c:2-9;d:2-9 | Uprość: <b>{a}x + {b}y − {c}x + {d}y</b> | #{cf(a-c,'x')} + {b+d}y ~ {a+c}x + {b+d}y ~ {cf(a-c,'x')} − {b+d}y ~ {a-c+b+d}xy | | a>c | 2
@@ -257,8 +257,8 @@ v@8|27|64|125|216 | Objętość sześcianu to {v} cm³. Jaka jest krawędź (cm)
 ## Graniastosłupy proste
 n:3-8 | Ile krawędzi ma graniastosłup o podstawie {['','','','trójkąta','czworokąta','pięciokąta','sześciokąta','siedmiokąta','ośmiokąta'][n]}? | 3*n | | | 0
 n:3-8 | Ile ścian ma graniastosłup o podstawie {['','','','trójkąta','czworokąta','pięciokąta','sześciokąta','siedmiokąta','ośmiokąta'][n]}? | n+2 | | | 0
-n:3-8 | Graniastosłup ma {2*n} wierzchołków. Ile boków ma jego podstawa? | n | | | 1
-n:3-10 | Graniastosłup ma {n+2} ścian. Ile ma krawędzi? | 3*n | | | 2
+n:3-8 | Graniastosłup ma {2*n} {pl(2*n,'wierzchołek','wierzchołki','wierzchołków')}. Ile boków ma jego podstawa? | n | | | 1
+n:3-10 | Graniastosłup ma {n+2} {pl(n+2,'ścianę','ściany','ścian')}. Ile ma krawędzi? | 3*n | | | 2
 a:2-9;h:3-12 | Graniastosłup prawidłowy trójkątny ma krawędź podstawy {a} cm i wysokość {h} cm. Ile wynosi suma długości wszystkich krawędzi (cm)? | 6*a+3*h | | | 2
 
 ## Siatki brył
@@ -282,5 +282,5 @@ a:2-6;h:2-10 | Basen ma kształt prostopadłościanu o dnie {a*5} m × {a*2} m i
 ## Ostrosłupy
 n:3-8 | Ile krawędzi ma ostrosłup o podstawie {['','','','trójkąta','czworokąta','pięciokąta','sześciokąta','siedmiokąta','ośmiokąta'][n]}? | 2*n | | | 0
 n:3-8 | Ile wierzchołków ma ostrosłup o podstawie {['','','','trójkąta','czworokąta','pięciokąta','sześciokąta','siedmiokąta','ośmiokąta'][n]}? | n+1 | | | 0
-n:3-9 | Ostrosłup ma {2*n} krawędzi. Ile ma ścian? | n+1 | | | 1
-a:2-9;b:3-12 | Ostrosłup prawidłowy czworokątny ma krawędź podstawy {a} cm i krawędź boczną {b} cm. Ile wynosi suma długości krawędzi (cm)? | 4*a+4*b | | | 2
+n:3-9 | Ostrosłup ma {2*n} {pl(2*n,'krawędź','krawędzie','krawędzi')}. Ile ma ścian? | n+1 | | | 1
+a:2-9;b:3-12 | Ostrosłup prawidłowy czworokątny ma krawędź podstawy {a} cm i krawędź boczną {b} cm. Ile wynosi suma długości krawędzi (cm)? | 4*a+4*b | | b>a | 2

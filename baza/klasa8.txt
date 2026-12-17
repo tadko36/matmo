@@ -82,13 +82,13 @@ a:2-6;b:2-6 | <b>−{a}x(x − {b}) = ?</b> | #−{a}x<sup>2</sup> + {a*b}x ~ �
 
 ## Mnożenie sum algebraicznych
 a:1-9;b:1-9 | <b>(x + {a})(x + {b}) = ?</b> | #x<sup>2</sup> + {a+b}x + {a*b} ~ x<sup>2</sup> + {a*b}x + {a+b} ~ x<sup>2</sup> + {a*b} ~ 2x + {a*b} | | a!=b | 0
-a:2-9;b:1-9 | <b>(x + {a})(x − {b}) = ?</b> | #x<sup>2</sup> {a-b>0?'+ '+(a-b)+'x':a-b<0?'− '+(b-a)+'x':''} − {a*b} ~ x<sup>2</sup> − {a*b} + {a+b}x ~ x<sup>2</sup> + {a*b} ~ x<sup>2</sup> {a-b>0?'− '+(a-b)+'x':a-b<0?'+ '+(b-a)+'x':''} + {a*b} | | a!=b | 1
+a:2-9;b:1-9 | <b>(x + {a})(x − {b}) = ?</b> | #x<sup>2</sup> {a-b>0?'+ '+(Math.abs(a-b)==1?'':Math.abs(a-b))+'x':a-b<0?'− '+(Math.abs(a-b)==1?'':Math.abs(a-b))+'x':''} − {a*b} ~ x<sup>2</sup> − {a*b} + {a+b}x ~ x<sup>2</sup> + {a*b} ~ x<sup>2</sup> {a-b>0?'− '+(Math.abs(a-b)==1?'':Math.abs(a-b))+'x':a-b<0?'+ '+(Math.abs(a-b)==1?'':Math.abs(a-b))+'x':''} + {a*b} | | a!=b | 1
 a:1-9;b:1-9;x:-4-4 | Oblicz wartość <b>(x + {a})(x − {b})</b> dla x = {x}. | (x+a)*(x-b) | | | 1
 a:2-5;b:1-9 | <b>({a}x + 1)(x + {b}) = ?</b> | #{a}x<sup>2</sup> + {a*b+1}x + {b} ~ {a}x<sup>2</sup> + {a*b}x + {b} ~ {a}x<sup>2</sup> + {b} ~ {a+1}x<sup>2</sup> + {a*b}x + {b} | | | 2
 
 ## Równania – powtórka
 x:2-15;a:2-9;b:1-20 | Rozwiąż: <b>{a}x − {b} = {a*x-b}</b>. x = ? | x | | | 0
-x:-8-8;a:3-9;b:1-5;c:1-9 | Rozwiąż: <b>{a}x + {c} = {b}x + {c+(a-b)*x}</b>. x = ? | x | | a>b&&c+(a-b)*x>0&&x!=0 | 1
+x:-8-8;a:3-9;b:1-5;c:1-9 | Rozwiąż: <b>{a}x + {c} = {cf(b,'x')} + {c+(a-b)*x}</b>. x = ? | x | | a>b&&c+(a-b)*x>0&&x!=0 | 1
 x:1-9;a:2-5;b:2-5 | Rozwiąż: <b>{a}(x − 1) − {b}(x − 2) = {a*(x-1)-b*(x-2)}</b>. x = ? | x | | a!=b | 2
 x:2-12;a@2|3|4|5 | Rozwiąż: <b>{F('x − 1',a)} = {F(x-1,a)}</b>. x = ? | x | | | 1
 
@@ -101,8 +101,8 @@ x:3-9;p:2-6 | Bilet normalny jest o {p} zł droższy od ulgowego. 2 normalne i 3
 n:3-10 | Ile krawędzi ma ostrosłup o podstawie {n}-kąta? | 2*n | | | 0
 n:3-10 | Ile wierzchołków ma graniastosłup o podstawie {n}-kąta? | 2*n | | | 0
 n:3-10 | Ile ścian ma ostrosłup o podstawie {n}-kąta? | n+1 | | | 0
-n:3-12 | Bryła ma {3*n} krawędzi i jest graniastosłupem. Ile ma wierzchołków? | 2*n | | | 1
-n:4-12 | Ostrosłup ma {n+1} wierzchołków. Ile ma krawędzi? | 2*n | | | 2
+n:3-12 | Bryła ma {3*n} {pl(3*n,'krawędź','krawędzie','krawędzi')} i jest graniastosłupem. Ile ma wierzchołków? | 2*n | | | 1
+n:4-12 | Ostrosłup ma {n+1} {pl(n+1,'wierzchołek','wierzchołki','wierzchołków')}. Ile ma krawędzi? | 2*n | | | 2
 
 ## Pole powierzchni prostopadłościanu
 a:2-9;b:2-9;c:2-9 | Prostopadłościan {a} × {b} × {c} cm. Pole powierzchni (cm²)? | 2*(a*b+b*c+a*c) | | | 0
@@ -153,7 +153,7 @@ p@10|20|25;z:2-9 | Po podwyżce o {p}% cena wynosi {z*(100+p)} zł. Jaka była c
 k:2-9;p@10|20 | Lokata {k*1000} zł, {p}% rocznie, odsetki doliczane co rok. Ile będzie po 2 latach (zł)? | k*1000*(1+p/100)**2 | | | 2
 
 ## Wyrażenia – powtórka
-a:2-9;b:2-9 | Uprość: <b>{a}(x + 1) − (x − {b})</b> | #{cf(a-1,'x')} + {a+b} ~ {cf(a-1,'x')} + {a-b} ~ {a+1}x + {a+b} ~ {cf(a-1,'x')} − {a+b} | | a>2 | 0
+a:2-9;b:2-9 | Uprość: <b>{a}(x + 1) − (x − {b})</b> | #{cf(a-1,'x')} + {a+b} ~ {cf(a-1,'x')} + {Math.abs(a-b)+1} ~ {a+1}x + {a+b} ~ {cf(a-1,'x')} − {a+b} | | a>2 | 0
 x:-4-4;a:2-6 | Oblicz wartość <b>x<sup>2</sup> − {a}x</b> dla x = {x}. | x*x-a*x | | x!=0 | 1
 a:1-6;b:1-6 | <b>(x + {a})(x − {b}) − x<sup>2</sup> = ?</b> | #{cf(a-b,'x')} − {a*b} ~ {cf(a-b,'x')} + {a*b} ~ {cf(a+b,'x')} − {a*b} ~ −{a*b} | | a!=b | 2
 
@@ -231,7 +231,7 @@ x:-5-5;a:1-9;y:-5-5 | Długość odcinka A = ({x}; {y}), B = ({x}; {y+a}) wynosi
 a:1-9;b:1-9 | Ile wynosi kwadrat długości odcinka od (0; 0) do ({a}; {b})? | a*a+b*b | | | 1
 
 ## Reguła mnożenia
-a:2-6;b:2-6 | Masz {a} {pl(a,'koszulkę','koszulki','koszulek')} i {b} spodni. Ile różnych zestawów możesz ułożyć? | a*b | | | 0
+a:2-6;b:2-6 | Masz {a} {pl(a,'koszulkę','koszulki','koszulek')} i {b} {pl(b,'parę spodni','pary spodni','par spodni')}. Ile różnych zestawów możesz ułożyć? | a*b | | | 0
 a:2-5;b:2-5;c:2-4 | Obiad: {a} {pl(a,'zupa','zupy','zup')}, {b} {pl(b,'drugie danie','drugie dania','drugich dań')}, {c} {pl(c,'deser','desery','deserów')}. Ile różnych obiadów (zupa + danie + deser)? | a*b*c | | | 1
 - | Ile jest liczb trzycyfrowych? | 900 | | | 1
 - | Ile jest liczb dwucyfrowych o różnych cyfrach? | 81 | | | 2
@@ -244,7 +244,7 @@ a:2-6;b:2-6 | Z miasta A do B {pl(a,'prowadzi','prowadzą','prowadzi')} {a} {pl(
 - | Ile jest liczb dwucyfrowych podzielnych przez 2 lub przez 5? | 54 | | | 2
 
 ## Prawdopodobieństwo zdarzeń
-c:2-9;b:2-9;z:2-9 | W urnie: {c} czerwonych, {b} białych, {z} zielonych kul. Prawdopodobieństwo wylosowania kuli nie-białej? | F:c+z,b+c+z | | | 1
+c:2-9;b:2-9;z:2-9 | W urnie są kule: czerwone – {c}, białe – {b}, zielone – {z}. Prawdopodobieństwo wylosowania kuli nie-białej? | F:c+z,b+c+z | | | 1
 - | Rzucamy dwa razy monetą. Jakie jest prawdopodobieństwo wyrzucenia dwóch orłów? | F:1,4 | | | 1
 k:2-6 | Rzucamy kostką. Prawdopodobieństwo wyrzucenia liczby podzielnej przez {k}? | F:Math.floor(6/k),6 | | | 0
 - | Rzucamy dwiema kostkami. Prawdopodobieństwo, że wypadną dwie szóstki? | F:1,36 | | | 2
