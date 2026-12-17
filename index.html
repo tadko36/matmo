@@ -130,7 +130,7 @@ h2.s{font-size:26px;margin:30px 0 12px}
 .q{font-size:clamp(21px,3.6vw,28px);font-weight:800;line-height:1.35}
 .q b{font-weight:800;white-space:nowrap}
 .q svg.v{display:block;margin:14px auto 0;max-width:100%;height:auto}
-.dt{border-collapse:collapse;margin:12px 0;font-size:16px}.dt th,.dt td{border:2px solid var(--line);padding:6px 10px;text-align:center}.dt th{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.dt{border-collapse:collapse;margin:12px 0;font-size:16px}.dt th,.dt td{border:2px solid var(--line);padding:6px 10px;text-align:center}@media (max-width:400px){.dt{font-size:14px}.dt th,.dt td{padding:5px 6px}}.dt th{background:color-mix(in srgb,var(--blue) 10%,transparent)}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 3px}
 .fr span:first-child{border-bottom:2.5px solid currentColor;padding:0 3px}
 .ans{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -243,7 +243,7 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}}
 .exp{width:100%;max-width:640px;text-align:left;background:light-dark(#fff8df,#2a2617);border:2px solid light-dark(#f3dc8c,#5a4a1a);border-radius:20px;padding:16px 18px;animation:up .25s ease-out}
 .exh{display:flex;align-items:center;gap:8px;font:800 18px "Baloo 2",sans-serif;margin-bottom:6px}
-.exp .sol{font-size:22px;font-weight:700;margin:4px 0 8px}.exp .calc{font-size:18px;font-weight:700;margin:2px 0 10px;padding:8px 12px;border-radius:12px;background:light-dark(#fff,#1f1c12);font-variant-numeric:tabular-nums;line-height:1.55}.exp .calc div:first-child{color:var(--soft)}
+.exp .sol{font-size:22px;font-weight:700;margin:4px 0 8px}#heroMascot{cursor:pointer}.wdBtn{margin-left:auto;float:right;font:inherit;font-size:14px;font-weight:800;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.wd{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;max-height:46vh;overflow:auto;padding:2px}.wdi{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:center}.wdi svg{width:70px;height:48px}.wdi b{font-size:13px}.wdi small{font-size:11px;color:var(--soft)}.wdi.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--card))}.wdi.on small{color:var(--blue);font-weight:800}.wdi.lk{opacity:.55;cursor:default}.wdi.lk svg{filter:grayscale(1)}.exp .calc{font-size:18px;font-weight:700;margin:2px 0 10px;padding:8px 12px;border-radius:12px;background:light-dark(#fff,#1f1c12);font-variant-numeric:tabular-nums;line-height:1.55}.exp .calc div:first-child{color:var(--soft)}
 .exp .fill{color:var(--ok);background:var(--okBg);border-radius:8px;padding:0 6px;font-weight:800}
 .exp ol{margin:6px 0 8px;padding-left:22px}.exp li{margin:3px 0}
 .exp p{margin:6px 0 0}.exp .hl{font-weight:700}
@@ -305,7 +305,8 @@ input,select,textarea{font-size:max(16px,1em)}
 .mistc{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px;border-left:6px solid var(--bad)}.mistc .big{font-size:15px;min-height:44px;padding:0 18px}
 .opts{margin:12px 0 0;display:grid;gap:8px}.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:light-dark(#f4f6fb,#262b38);cursor:pointer}.opt input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue);flex:none}.opt b{display:block}.opt small{display:block;color:var(--soft);font-size:14px;margin-top:2px}#say.on{outline:3px solid var(--sun)}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.bdg{border-radius:16px;padding:12px;background:light-dark(#f4f6fb,#262b38);text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.75}.bdg i{font-style:normal;font-size:34px;filter:grayscale(1);opacity:.45}.bdg b{font-size:15px}.bdg small{color:var(--soft);font-size:13px}.bdg.got{opacity:1;background:light-dark(#fff4d1,#3a3320);box-shadow:inset 0 0 0 2px var(--sun)}.bdg.got i{filter:none;opacity:1}.bb{display:block;width:80%;height:6px;border-radius:9px;background:light-dark(#dfe4ef,#39404f);margin-top:6px;overflow:hidden}.bb span{display:block;height:100%;background:var(--blue)}.newb{display:grid;gap:8px;max-width:360px;margin:12px auto}.newb .bdg{flex-direction:row;text-align:left;gap:10px}.newb .bdg b{display:block}.weak{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid light-dark(#e6e9f2,#2c3240)}.weak small{display:block;color:var(--soft);font-size:14px}.weak .big{font-size:15px;min-height:40px;padding:0 16px;flex:none}
-#blitz{position:fixed;inset:0;z-index:21;display:none;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;overflow:auto}#blitz.on{display:block}.bzin{max-width:520px;margin:0 auto;padding:12px 16px 24px;min-height:100%;display:flex;flex-direction:column}.bzh{display:flex;align-items:center;gap:12px}.bzh .x{width:44px;height:44px;border-radius:12px;font-size:22px;color:var(--soft)}.bzh .bar{flex:1;height:14px}.bzh .bar i{background:var(--sun);transition:width .2s linear}.bzh b{font-size:22px;min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}.bzbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}.bzbody h2{font-size:30px;margin:6px 0}.bzsc{font-weight:800;color:var(--soft)}.bzsc b{color:var(--ink);font-size:22px}.bzq{font-size:clamp(34px,10vw,54px);font-weight:900;margin:18px 0 22px;min-height:1.4em}.bzv{display:inline-block;min-width:1.4em;padding:0 .2em;border-bottom:4px solid var(--blue)}.bzv.ok{color:var(--ok);border-color:var(--ok)}.bzv.bad{color:var(--bad);border-color:var(--bad);text-decoration:line-through}.bzc{font-size:.55em;color:var(--ok)}#bzPad{margin:0 auto}
+#blitz{position:fixed;inset:0;z-index:21;display:none;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;overflow:auto}#blitz.on{display:block}.bzin{max-width:520px;margin:0 auto;padding:12px 16px 24px;min-height:100%;display:flex;flex-direction:column}.bzh{display:flex;align-items:center;gap:12px}.bzh .x{width:44px;height:44px;border-radius:12px;font-size:22px;color:var(--soft)}.bzh .bar{flex:1;height:14px}.bzh .bar i{background:var(--sun);transition:width .2s linear}.bzh b{font-size:22px;min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}.bzbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}.bzbody h2{font-size:30px;margin:6px 0}.bzsc{font-weight:800;color:var(--soft)}.bzsc b{color:var(--ink);font-size:22px}.bzq{font-size:clamp(34px,10vw,54px);font-weight:900;margin:18px 0 22px;min-height:1.4em}.bzv{display:inline-block;min-width:1.4em;padding:0 .2em;border-bottom:4px solid var(--blue)}.bzv.ok{color:var(--ok);border-color:var(--ok)}.bzv.bad{color:var(--bad);border-color:var(--bad);text-decoration:line-through}.mtg{border-collapse:separate;border-spacing:3px;margin:8px auto;font-size:13px;font-weight:800}.mtg th{color:var(--soft);padding:2px 4px}.mtg td{min-width:28px;height:26px;border-radius:7px;background:var(--line);color:var(--soft);text-align:center;font-variant-numeric:tabular-nums}.mtg td.g{background:var(--ok);color:#fff}.mtg td.y{background:#f6c344;color:#3a2a00}.mtg td.off{opacity:.25}.mtl{display:flex;gap:12px;justify-content:center;font-size:12px;color:var(--soft);font-weight:700}.mtl i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--line);margin-right:4px;vertical-align:-1px}.mtl i.g{background:var(--ok)}.mtl i.y{background:#f6c344}.mtbad{max-width:420px;font-size:14px}@media (max-width:380px){.mtg{font-size:11px;border-spacing:2px}.mtg td{min-width:24px;height:22px}}
+.bzc{font-size:.55em;color:var(--ok)}#bzPad{margin:0 auto}
 </style>
 </head>
 <body>
@@ -319,7 +320,7 @@ input,select,textarea{font-size:max(16px,1em)}
 <main>
 <section id="v-home">
   <div class="hero"><div class="deco" id="deco" aria-hidden="true"></div><div class="wrap">
-    <div id="heroMascot"></div>
+    <div id="heroMascot" role="button" tabindex="0" aria-label="Szafa liska – przebierz liska" title="Przebierz liska"></div>
     <div class="bubble">
       <h1 id="greet">Cześć! Gotowy na matmę?</h1>
       <p id="greetSub">Jedna lekcja dziennie – od września do czerwca.</p>
@@ -327,7 +328,7 @@ input,select,textarea{font-size:max(16px,1em)}
       <div class="bar"><i id="goalBar" style="width:0"></i></div>
       <div class="goalrow"><span>Plan roku szkolnego</span><span id="yearTxt">0 / 300 lekcji</span></div>
       <div class="bar" style="height:10px"><i id="yearBar" style="width:0;background:var(--blue)"></i></div>
-      <div class="row" style="margin-top:16px"><button class="big" id="dailyBtn">Dzień 1: zaczynamy</button><button class="big" id="quickBtn" style="background:none;box-shadow:none;color:var(--blue);padding:0 10px">Szybka powtórka</button><button class="big" id="blitzBtn" style="background:none;box-shadow:none;color:var(--blue);padding:0 10px">⚡ Błyskawica</button><button class="big" id="mistBtn" style="display:none;background:none;box-shadow:none;color:var(--bad);padding:0 10px"></button></div>
+      <div class="row" style="margin-top:16px"><button class="big" id="dailyBtn">Dzień 1: zaczynamy</button><button class="big" id="quickBtn" style="background:none;box-shadow:none;color:var(--blue);padding:0 10px">Szybka powtórka</button><button class="big" id="blitzBtn" style="background:none;box-shadow:none;color:var(--blue);padding:0 10px">⚡ Błyskawica</button><button class="big" id="mtBtn" style="background:none;box-shadow:none;color:var(--blue);padding:0 10px">✖️ Tabliczka</button><button class="big" id="mistBtn" style="display:none;background:none;box-shadow:none;color:var(--bad);padding:0 10px"></button></div>
     </div>
   </div></div>
   <div class="wrap">
@@ -359,7 +360,7 @@ input,select,textarea{font-size:max(16px,1em)}
       <div class="card"><h3 id="masTitle">Opanowanie działów</h3><div id="mastery"></div></div>
     </div>
     <div class="card" id="weakCard" style="margin-top:16px"><h3>Do poprawy</h3><div id="weak"></div></div>
-    <h2 class="s">Odznaki <span class="muted" id="bdgCnt" style="font-size:16px"></span></h2>
+    <h2 class="s">Odznaki <span class="muted" id="bdgCnt" style="font-size:16px"></span><button class="wdBtn" id="wdBtn2" type="button">🦊 Szafa liska</button></h2>
     <div class="card"><div class="badges" id="badges"></div></div>
     <h2 class="s">Ustawienia</h2>
     <div class="card">
@@ -1394,9 +1395,11 @@ const BDG=[
  ['acc','👁️','Celne oko','90% dobrych odpowiedzi (min. 200 zadań)',()=>[S.solved>=200?Math.floor(S.good/S.solved*100):0,90]],
  ['fix10','🩹','Pogromca błędów','Popraw 10 zadań z błędem',()=>[S.fixed||0,10]],
  ['blitz','⚡','Błyskawica','Zdobądź 20 punktów w Błyskawicy',()=>[Math.max(0,...Object.values(S.blitz||{})),20]],
- ['quiz','📝','Na szóstkę','Zdobądź ocenę celującą w quizie (min. 10 pytań)',()=>[S.q6||0,1]]];
+ ['quiz','📝','Na szóstkę','Zdobądź ocenę celującą w quizie (min. 10 pytań)',()=>[S.q6||0,1]],
+ ['mt','✖️','Tabliczka w małym palcu','Opanuj całą tabliczkę mnożenia w trenerze',()=>[mtFacts(10).filter(k=>mtOkF(k)).length,mtFacts(10).length]]];
 const bdgOk=b=>{const[v,m]=b[4]();return v>=m};
-function newBadges(){const had=new Set(S.bdg||[]),now=BDG.filter(bdgOk).map(b=>b[0]);S.bdg=now.filter(x=>had.has(x)).concat(now.filter(x=>!had.has(x)));return BDG.filter(b=>now.includes(b[0])&&!had.has(b[0]))}
+function newBadges(){const had=new Set(S.bdg||[]),now=BDG.filter(bdgOk).map(b=>b[0]);S.bdg=now.filter(x=>had.has(x)).concat(now.filter(x=>!had.has(x)));const out=BDG.filter(b=>now.includes(b[0])&&!had.has(b[0]));
+ const wNow=WEAR.filter(wearOk).map(w=>w[0]);if(!S.wd)S.wd=wNow;else{const wh=new Set(S.wd);WEAR.filter(w=>wNow.includes(w[0])&&!wh.has(w[0])).forEach(w=>{const b=['w_'+w[0],'🦊',w[2],'Kliknij liska na ekranie „Dziś”, żeby go przebrać.'];b.w=1;out.push(b)});S.wd=wNow}return out}
 function renderBadges(){const got=BDG.filter(bdgOk).length;$('bdgCnt').textContent=`${got} z ${BDG.length}`;
  $('badges').innerHTML=BDG.map(b=>{const[v,m]=b[4](),ok=v>=m;return`<div class="bdg${ok?' got':''}" title="${b[3]}"><i>${b[1]}</i><b>${b[2]}</b><small>${ok?b[3]:m>1?`${Math.min(v,m)} / ${m}`:b[3]}</small>${ok||m<=1?'':`<span class="bb"><span style="width:${Math.min(100,v/m*100)}%"></span></span>`}</div>`}).join('')}
 function renderWeak(){const g=S.grade||4,w=topicsOf(g).map(t=>({t,s:S.t[t.id]})).filter(x=>x.s&&x.s.n>=4&&x.s.ok/x.s.n<.75).sort((a,b)=>a.s.ok/a.s.n-b.s.ok/b.s.n).slice(0,5);
@@ -1414,10 +1417,36 @@ const realDone=(g,a=0,b=1e9)=>{const d=pdone(g);let c=0;for(let i=a;i<Math.min(d
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=()=>iso(new Date());
 const dayOff=k=>{const d=new Date();d.setDate(d.getDate()+k);return iso(d)};
-const liveStreak=()=>S.last===today()||S.last===dayOff(-1)?S.streak:0;
+const gapDays=()=>{if(!S.last)return 99;const a=new Date(S.last+'T12:00:00'),b=new Date(today()+'T12:00:00');return Math.round((b-a)/864e5)-1};
+const liveStreak=()=>S.last===today()||S.last===dayOff(-1)||(S.streak&&gapDays()<=(S.frz||0))?S.streak:0;
+let frzMsg='';
+function bumpStreak(){const t=today();if(S.last===t)return false;const gap=gapDays();frzMsg='';
+ if(S.last&&gap>=1&&gap<=(S.frz||0)&&S.streak){S.frz-=gap;frzMsg=`❄️ ${gap===1?'Zamrożenie uratowało':'Zamrożenia uratowały'} Twoją serię!`;S.streak++}
+ else S.streak=gap===0?S.streak+1:1;
+ S.last=t;if(S.streak%7===0&&(S.frz||0)<2){S.frz=(S.frz||0)+1;frzMsg+=(frzMsg?' ':'')+'Za 7 dni serii dostajesz ❄️ zamrożenie serii.'}S.best=Math.max(S.best||0,S.streak);return true}
 let dbDoc=null,remoteReady=false,saveT=0;
 const save=()=>{S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dbDoc&&remoteReady){clearTimeout(saveT);saveT=setTimeout(()=>dbDoc.set(JSON.parse(JSON.stringify(S))).catch(()=>{}),700)}};
 
+/* ---------- szafa liska ---------- */
+const WEAR=[
+ ['bow','neck','Muszka','Zdobądź 50 XP',()=>[S.xp,50],'<path d="M100 150L80 140V162z" fill="#e8455b"/><path d="M100 150L120 140V162z" fill="#e8455b"/><circle cx="100" cy="151" r="6" fill="#c22f45"/>'],
+ ['cap','hat','Czapka z daszkiem','Zdobądź 200 XP',()=>[S.xp,200],'<path d="M64 52Q64 14 100 12Q136 14 136 52Q100 44 64 52z" fill="#3b82f6"/><path d="M100 50Q144 42 170 54Q146 62 104 58z" fill="#1d4ed8"/><circle cx="100" cy="14" r="6" fill="#1d4ed8"/><path d="M82 20Q90 34 88 50M118 20Q110 34 112 50" stroke="#1d4ed8" stroke-width="3" fill="none"/>'],
+ ['party','hat','Czapeczka urodzinowa','Seria 3 dni z rzędu',()=>[S.best,3],'<path d="M78 52L100 4L122 52Q100 58 78 52z" fill="#ec4899"/><path d="M90 28L110 28M85 40L115 40" stroke="#ffd400" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="6" r="7" fill="#ffd400"/>'],
+ ['scarf','neck','Szalik','Seria 7 dni z rzędu',()=>[S.best,7],'<path d="M58 144Q100 166 142 144L144 158Q100 180 56 158z" fill="#22a06b"/><path d="M70 150l2 12M86 156l1 12M114 156l-1 12M130 150l-2 12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M118 160l4 30h16l-6-32z" fill="#1b8a5a"/><path d="M122 176h14" stroke="#fff" stroke-width="4"/>'],
+ ['wizard','hat','Kapelusz czarodzieja','Zdobądź 1000 XP',()=>[S.xp,1000],'<path d="M68 54Q100 62 132 54L108 0Q94 24 68 54z" fill="#6d4bd8"/><path d="M56 54Q100 68 144 54Q100 44 56 54z" fill="#5a3bc0"/><path d="M100 22l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#ffd400"/><circle cx="116" cy="40" r="2.5" fill="#ffd400"/><circle cx="86" cy="44" r="2" fill="#ffd400"/>'],
+ ['medal','neck','Złoty medal','Zdobądź 20 punktów w Błyskawicy',()=>[Math.max(0,...Object.values(S.blitz||{})),20],'<path d="M80 144L100 168L120 144" stroke="#e8455b" stroke-width="7" fill="none" stroke-linejoin="round"/><circle cx="100" cy="172" r="12" fill="#ffc93c" stroke="#d99a00" stroke-width="3"/><path d="M100 165l2 5 5 .5-4 3.5 1 5-4-3-4 3 1-5-4-3.5 5-.5z" fill="#fff6c8"/>'],
+ ['grad','hat','Biret absolwenta','Ukończ 30 dni planu roku',()=>[Math.max(0,...Object.values(S.plan||{})),30],'<path d="M74 38v14q26 10 52 0v-14z" fill="#273047"/><path d="M56 32L100 14L144 32L100 50z" fill="#1b2133"/><circle cx="100" cy="32" r="4" fill="#ffc93c"/><path d="M100 32L140 40v18" stroke="#ffc93c" stroke-width="3" fill="none"/><path d="M136 58h8l-1 10h-6z" fill="#ffc93c"/>'],
+ ['crown','hat','Korona','Zdobądź 3000 XP',()=>[S.xp,3000],'<path d="M66 52L60 14L82 32L100 6L118 32L140 14L134 52Q100 58 66 52z" fill="#ffc93c" stroke="#d99a00" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="38" r="5.5" fill="#e8455b"/><circle cx="80" cy="43" r="4" fill="#3b82f6"/><circle cx="120" cy="43" r="4" fill="#3b82f6"/>']];
+const wearOk=w=>{const[v,m]=w[4]();return v>=m};
+const wearSvg=()=>{const W=S.wear||{};return ['neck','hat'].map(sl=>{const w=WEAR.find(x=>x[0]===W[sl]&&x[1]===sl);return w&&wearOk(w)?w[5]:''}).join('')};
+function openWardrobe(){const W=S.wear||{};
+ const html=`<div style="max-width:150px;margin:auto" id="wdPrev">${mascot()}</div><h3 style="justify-content:center">Szafa liska</h3><p class="muted" style="text-align:center;margin:0 0 10px">Za naukę odblokowujesz nowe dodatki. Kliknij, żeby przebrać liska.</p>
+ <div class="wd">${WEAR.map(w=>{const[v,m]=w[4](),ok=v>=m,on=W[w[1]]===w[0];return`<button class="wdi${ok?'':' lk'}${on?' on':''}" data-w="${w[0]}" ${ok?'':'disabled'}><svg viewBox="${w[1]==='hat'?'50 0 100 70':'50 130 100 70'}">${w[5]}</svg><b>${w[2]}</b><small>${ok?(on?'Założone':'Załóż'):w[3]+(m>1?` (${Math.min(v,m)}/${m})`:'')}</small></button>`}).join('')}</div>
+ <div style="text-align:center;margin-top:14px"><button class="big" data-a="x">Gotowe</button></div>`;
+ modal(html,()=>{});const box=document.querySelector('#modal .wd');if(!box)return;
+ box.onclick=e=>{const b=e.target.closest('.wdi');if(!b||b.disabled)return;const w=WEAR.find(x=>x[0]===b.dataset.w);S.wear=S.wear||{};S.wear[w[1]]=S.wear[w[1]]===w[0]?null:w[0];save();
+  box.querySelectorAll('.wdi').forEach(x=>{const ww=WEAR.find(y=>y[0]===x.dataset.w),on=S.wear[ww[1]]===ww[0];x.classList.toggle('on',on);if(!x.disabled)x.querySelector('small').textContent=on?'Założone':'Załóż'});
+  $('wdPrev').innerHTML=mascot();if($('heroMascot'))$('heroMascot').innerHTML=mascot()}}
 /* ---------- mascot ---------- */
 const mascot=(mood='happy')=>{const sad=mood==='sad',px=sad?-2:3,py=sad?5:1;return `<svg class="mascot" viewBox="0 0 200 200" aria-hidden="true">
 <ellipse cx="100" cy="190" rx="62" ry="7" fill="rgba(0,0,0,.18)"/>
@@ -1437,7 +1466,7 @@ ${sad?'<path d="M56 74L86 64M144 74L114 64" stroke="#7a3b12" stroke-width="5" st
 <circle cx="50" cy="118" r="8" fill="#ff8a8a" opacity=".55"/><circle cx="150" cy="118" r="8" fill="#ff8a8a" opacity=".55"/>
 <ellipse cx="100" cy="122" rx="10" ry="7" fill="#1b2133"/><ellipse cx="97" cy="120" rx="3" ry="2" fill="#fff" opacity=".6"/>
 ${sad?'<path d="M88 142q12-9 24 0" stroke="#1b2133" stroke-width="4.5" fill="none" stroke-linecap="round"/>':'<path d="M86 132q14 16 28 0z" fill="#1b2133"/><path d="M94 138q6 4 12 0" fill="#ff6b6b"/>'}
-</svg>`};
+${wearSvg()}</svg>`};
 const icons={
 star:'<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="#fff"/></svg>',
 lock:'<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>',
@@ -1465,8 +1494,8 @@ function blocks(g){const L=plan(g),out=[];L.forEach((l,i)=>{let b=out[out.length
 function renderHome(){{const nm=mistOf(S.grade||4).length;$('mistBtn').style.display=nm?'':'none';$('mistBtn').textContent=`Popraw błędy (${nm})`}
  if(!$('deco').innerHTML)$('deco').innerHTML=deco();
  const g=pathGrade||S.grade||4,x=xpToday(),my=S.grade||4,L=plan(my),nd=pdone(my);
- $('heroMascot').innerHTML=mascot();
- $('greet').textContent=x>=S.goal?'Cel na dziś zrobiony!':liveStreak()?`Seria: ${liveStreak()} ${liveStreak()===1?'dzień':'dni'}. Nie przerywaj!`:'Cześć! Zaczynamy?';
+ $('heroMascot').innerHTML=mascot();$('heroMascot').onclick=openWardrobe;$('heroMascot').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openWardrobe()}};if($('wdBtn2'))$('wdBtn2').onclick=openWardrobe;
+ $('greet').textContent=x>=S.goal?'Cel na dziś zrobiony!':liveStreak()?(S.last!==today()&&gapDays()>=1?`Seria: ${liveStreak()} ${liveStreak()===1?'dzień':'dni'} – uratuje ją ❄️ zamrożenie. Zrób dziś lekcję!`:`Seria: ${liveStreak()} ${liveStreak()===1?'dzień':'dni'}. Nie przerywaj!`):'Cześć! Zaczynamy?';
  const nsk2=skips(my).length;
  $('greetSub').textContent=nd>=L.length?'Cały plan roku ukończony – gratulacje! Możesz powtarzać dowolne lekcje.':`Plan klasy ${my}: dzień ${nd+1} z ${L.length} – ${L[nd].name}.${nsk2?` Masz ${nsk2} ${pl(nsk2,'pominiętą lekcję','pominięte lekcje','pominiętych lekcji')} – są oznaczone na ścieżce.`:''}`;
  $('goalTxt').textContent=`${x} / ${S.goal} XP`;$('goalBar').style.width=Math.min(100,x/S.goal*100)+'%';
@@ -1557,7 +1586,7 @@ $('countSeg').onclick=e=>{const b=e.target.closest('button');if(b){count=+b.data
 $('units').onclick=e=>{if(prMode==='quiz')return;const b=e.target.closest('.topic');if(b)startTopic(b.dataset.id,count)};
 function renderStats(){renderOpts();renderBadges();renderWeak();
  const acc=S.solved?Math.round(S.good/S.solved*100):0;
- $('statBox').innerHTML=[['hot',liveStreak(),'dni serii'],['',S.best,'najdłuższa seria'],['',S.xp,'XP razem'],['',`${realDone(S.grade||4)} / ${plan(S.grade||4).length}`,`zaliczonych dni planu klasy ${S.grade||4}${skips(S.grade||4).length?` (pominięte: ${skips(S.grade||4).length})`:''}`],['',S.solved,'rozwiązanych zadań'],['',acc+'%','poprawnych odpowiedzi']].map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+ $('statBox').innerHTML=[['hot',liveStreak(),'dni serii'+(S.frz?` · ${'❄️'.repeat(S.frz)} zamrożeni${S.frz===1?'e':'a'}`:'')],['',S.best,'najdłuższa seria'],['',S.xp,'XP razem'],['',`${realDone(S.grade||4)} / ${plan(S.grade||4).length}`,`zaliczonych dni planu klasy ${S.grade||4}${skips(S.grade||4).length?` (pominięte: ${skips(S.grade||4).length})`:''}`],['',S.solved,'rozwiązanych zadań'],['',acc+'%','poprawnych odpowiedzi']].map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
  const wd=['nd','pn','wt','śr','cz','pt','sb'];const w=[];for(let i=-6;i<=0;i++){const d=dayOff(i);w.push([d,S.days[d]||0,wd[new Date(d+'T12:00').getDay()]])}
  const mx=Math.max(S.goal,...w.map(x=>x[1]));
  $('week').innerHTML=w.map(([d,v,n])=>`<div><span>${v||''}</span><i class="${v>=S.goal?'met':''}" style="height:${v/mx*100}%"></i>${n}</div>`).join('');
@@ -1621,7 +1650,7 @@ function startDaily(){
  const w=pool.map(t=>{const s=S.t[t.id];return 1+(s&&s.n?(1-s.ok/s.n)*3:1)});const tot=w.reduce((a,b)=>a+b,0);
  const items=[];for(let i=0;i<10;i++){let r=Math.random()*tot,j=0;while(r>w[j]&&j<w.length-1){r-=w[j];j++}items.push(mkItem(pool[j].id))}
  begin({kind:'daily',title:'Szybka powtórka',items})}
-function begin(o){if(!S.bdg)S.bdg=BDG.filter(bdgOk).map(b=>b[0]);$('lesson').classList.toggle('endless',!!o.endless);$('lesson').classList.toggle('nohearts',!!o.quiz);L={hearts:5,phase:'ask',...o,i:0,done:0,total:o.items.length,good:0,firstGood:0,xp:0,sel:'',t0:Date.now()};$('lesson').classList.add('on');document.body.style.overflow='hidden';L.phase==='intro'?renderIntro():renderQ();if(L.endless)toast('Ćwicz, ile chcesz – zadania się nie kończą. Gdy skończysz, kliknij „Zakończ”.')}
+function begin(o){if(!S.bdg)S.bdg=BDG.filter(bdgOk).map(b=>b[0]);if(!S.wd)S.wd=WEAR.filter(wearOk).map(w=>w[0]);$('lesson').classList.toggle('endless',!!o.endless);$('lesson').classList.toggle('nohearts',!!o.quiz);L={hearts:5,phase:'ask',...o,i:0,done:0,total:o.items.length,good:0,firstGood:0,xp:0,sel:'',t0:Date.now()};$('lesson').classList.add('on');document.body.style.overflow='hidden';L.phase==='intro'?renderIntro():renderQ();if(L.endless)toast('Ćwicz, ile chcesz – zadania się nie kończą. Gdy skończysz, kliknij „Zakończ”.')}
 const coarse=matchMedia('(pointer:coarse)').matches;
 const BL=/(^|[\s>(])\?(?=<\/(?:b|sup|span)>|\s?[=·:+−π√a-z;)])/g;
 let UI=null;
@@ -1748,7 +1777,10 @@ function renderQ(){
  if(!q.choices){document.querySelectorAll('#lMain .slot').forEach((e,i)=>e.value=L.sel[i]||'');setAct(L.act)}
  const ch=$('ch');if(ch)ch.onclick=e=>{const b=e.target.closest('button');if(!b||L.phase!=='ask')return;L.sel=q.choices[+b.dataset.c];ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()};
  const pd=$('pad');if(pd)pd.onclick=e=>{const b=e.target.closest('button');if(!b||L.phase!=='ask')return;key(b.dataset.k)};
+ fitQ();
 }
+function fitQ(){document.querySelectorAll('#lMain .q b').forEach(b=>{b.style.whiteSpace='';const q=b.closest('.q');if(q&&b.getBoundingClientRect().width>q.clientWidth-30)b.style.whiteSpace='normal'})}
+addEventListener('resize',()=>{if(L)fitQ()});
 const slots=()=>[...document.querySelectorAll('#lMain .slot')];
 function setAct(i,foc=true){const S2=slots();if(!S2.length)return;i=Math.max(0,Math.min(S2.length-1,i));L.act=i;S2.forEach((e,j)=>e.classList.toggle('act',j===i));if(foc&&!coarse)S2[i].focus({preventScroll:true})}
 function setVal(i,v){const e=slots()[i];if(!e)return;e.value=v;L.sel[i]=v;upd()}
@@ -1806,7 +1838,7 @@ function finish(dead){scrSet(false);
  if(pass){L.xp+=5;if(perfect)L.xp+=5}
  const before=liveStreak(),t=today();
  S.xp+=L.xp;S.days[t]=(S.days[t]||0)+L.xp;
- let streakUp=false;if(S.last!==t&&L.good>0){S.streak=S.last===dayOff(-1)?S.streak+1:1;S.last=t;streakUp=true}
+ let streakUp=false;frzMsg='';if(S.last!==t&&L.good>0){streakUp=bumpStreak()}
  S.best=Math.max(S.best,S.streak);
  let lvUp=false;const one=L.kind==='topic'?L.topic:L.kind==='plan'&&L.topics.length===1&&L.type!=='learn'?L.topics[0]:null;
  if(one&&pass){const s=S.t[one];if(s&&s.lv<5){s.lv++;lvUp=true}}
@@ -1820,9 +1852,9 @@ function finish(dead){scrSet(false);
  save();renderAll();if(pass)setTimeout(()=>snd('end'),150);
  const secs=Math.round((Date.now()-L.t0)/1000);
  $('lBar').style.width='100%';
- $('lMain').innerHTML=`${pass?confetti():''}<div class="end"><div style="max-width:170px;margin:auto">${mascot(dead?'sad':'happy')}</div><h1>${Q?(pass?'Quiz zaliczony!':'Quiz ukończony'):E?(pass?'Świetny trening!':'Trening zakończony'):L.kind==='jump'?(pass?'Przeskok udany!':'Jeszcze nie tym razem'):dead?'Koniec serduszek':!pass?'Prawie!':L.kind==='plan'?`Dzień ${L.idx+1} zaliczony!`:perfect?'Lekcja bez błędu!':'Lekcja ukończona!'}</h1>${Q?`<div class="qscore">${L.good} / ${uniq}</div>`:''}<p class="muted" style="font-size:17px">${Q?`Ocena orientacyjna: <b style="color:var(--ink)">${ocena(accuracy)}</b>. ${pass?(streakUp?`Seria rośnie: ${S.streak} ${S.streak===1?'dzień':'dni'} z rzędu!`:'Dobra robota!'):'Przejrzyj tematy z błędami i spróbuj jeszcze raz.'}`:E&&!pass?(uniq<10?`Rozwiązano ${uniq} ${pl(uniq,'zadanie','zadania','zadań')}. Żeby temat dostał gwiazdkę, rozwiąż w jednym treningu co najmniej 10 zadań, z czego 60% dobrze.`:'Żeby temat dostał gwiazdkę, potrzeba co najmniej 60% poprawnych odpowiedzi. Spróbuj jeszcze raz!'):E&&!lvUp&&!streakUp?`Rozwiązano ${uniq} ${pl(uniq,'zadanie','zadania','zadań')}. Dobra robota!`:L.kind==='jump'?(pass?`Odblokowano lekcje aż do dnia ${L.to+1}.`:'Test przeskoku wymaga 70% poprawnych odpowiedzi. Możesz spróbować ponownie albo przerobić te lekcje po kolei.'):dead?'Nic straconego – spróbuj jeszcze raz, tym razem pójdzie lepiej.':!pass?`${L.kind==='plan'?'Żeby zaliczyć ten dzień, potrzeba':'Żeby lekcja się liczyła, potrzeba'} co najmniej ${L.type==='test'?70:60}% poprawnych odpowiedzi. Spróbuj jeszcze raz!`:dayUp&&L.idx+1>=plan(L.g).length?'Cały plan roku ukończony. Jesteś mistrzem matematyki!':streakUp?`Seria rośnie: ${S.streak} ${S.streak===1?'dzień':'dni'} z rzędu!`:lvUp?`Temat „${T[one].name}” ma teraz ★ ${S.t[one].lv}.`:'Dobra robota, ćwiczenie czyni mistrza.'}</p>
+ $('lMain').innerHTML=`${pass?confetti():''}<div class="end"><div style="max-width:170px;margin:auto">${mascot(dead?'sad':'happy')}</div><h1>${Q?(pass?'Quiz zaliczony!':'Quiz ukończony'):E?(pass?'Świetny trening!':'Trening zakończony'):L.kind==='jump'?(pass?'Przeskok udany!':'Jeszcze nie tym razem'):dead?'Koniec serduszek':!pass?'Prawie!':L.kind==='plan'?`Dzień ${L.idx+1} zaliczony!`:perfect?'Lekcja bez błędu!':'Lekcja ukończona!'}</h1>${Q?`<div class="qscore">${L.good} / ${uniq}</div>`:''}<p class="muted" style="font-size:17px">${Q?`Ocena orientacyjna: <b style="color:var(--ink)">${ocena(accuracy)}</b>. ${pass?(streakUp?`Seria rośnie: ${S.streak} ${S.streak===1?'dzień':'dni'} z rzędu! ${frzMsg}`:'Dobra robota!'):'Przejrzyj tematy z błędami i spróbuj jeszcze raz.'}`:E&&!pass?(uniq<10?`Rozwiązano ${uniq} ${pl(uniq,'zadanie','zadania','zadań')}. Żeby temat dostał gwiazdkę, rozwiąż w jednym treningu co najmniej 10 zadań, z czego 60% dobrze.`:'Żeby temat dostał gwiazdkę, potrzeba co najmniej 60% poprawnych odpowiedzi. Spróbuj jeszcze raz!'):E&&!lvUp&&!streakUp?`Rozwiązano ${uniq} ${pl(uniq,'zadanie','zadania','zadań')}. Dobra robota!`:L.kind==='jump'?(pass?`Odblokowano lekcje aż do dnia ${L.to+1}.`:'Test przeskoku wymaga 70% poprawnych odpowiedzi. Możesz spróbować ponownie albo przerobić te lekcje po kolei.'):dead?'Nic straconego – spróbuj jeszcze raz, tym razem pójdzie lepiej.':!pass?`${L.kind==='plan'?'Żeby zaliczyć ten dzień, potrzeba':'Żeby lekcja się liczyła, potrzeba'} co najmniej ${L.type==='test'?70:60}% poprawnych odpowiedzi. Spróbuj jeszcze raz!`:dayUp&&L.idx+1>=plan(L.g).length?'Cały plan roku ukończony. Jesteś mistrzem matematyki!':streakUp?`Seria rośnie: ${S.streak} ${S.streak===1?'dzień':'dni'} z rzędu! ${frzMsg}`:lvUp?`Temat „${T[one].name}” ma teraz ★ ${S.t[one].lv}.`:'Dobra robota, ćwiczenie czyni mistrza.'}</p>
  <div class="stats"><div class="stat hot"><b>+${L.xp}</b><span>XP</span></div>${E?`<div class="stat"><b>${L.good}</b><span>${pl(L.good,'dobre rozwiązanie','dobre rozwiązania','dobrych rozwiązań')}</span></div>`:''}<div class="stat"><b>${accuracy}%</b><span>poprawnie</span></div>${L.unsolved?`<div class="stat"><b>${L.unsolved}</b><span>${pl(L.unsolved,'pominięte zadanie','pominięte zadania','pominiętych zadań')} – nie liczą się</span></div>`:''}<div class="stat"><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b><span>czas</span></div></div>
- ${nb.length?`<div class="newb">${nb.map(b=>`<div class="bdg got"><i>${b[1]}</i><span><b>Nowa odznaka: ${b[2]}</b><small>${b[3]}</small></span></div>`).join('')}</div>`:''}${Q?qResHTML():''}${xpToday()>=S.goal&&xpToday()-L.xp<S.goal?'<p style="font-weight:800;color:var(--ok)">Cel dzienny osiągnięty!</p>':''}</div>`;
+ ${nb.length?`<div class="newb">${nb.map(b=>`<div class="bdg got"><i>${b[1]}</i><span><b>${b.w?'Nowość w szafie liska':'Nowa odznaka'}: ${b[2]}</b><small>${b[3]}</small></span></div>`).join('')}</div>`:''}${Q?qResHTML():''}${xpToday()>=S.goal&&xpToday()-L.xp<S.goal?'<p style="font-weight:800;color:var(--ok)">Cel dzienny osiągnięty!</p>':''}</div>`;
  $('lFoot').className='lfoot';
  const ts=L.kind==='topic'?topicsOf(T[L.topic].g):[],nx=ts[ts.findIndex(t=>t.id===L.topic)+1];
  const mleft=L.kind==='mist'?mistOf(S.grade||4).length:0;
@@ -1844,6 +1876,7 @@ document.addEventListener('keydown',e=>{if(!L||$('modal').classList.contains('on
 $('dailyBtn').onclick=()=>{const g=S.grade||4,i=pdone(g);i>=plan(g).length?startDaily():startPlan(g,i)};$('quickBtn').onclick=startDaily;$('mistBtn').onclick=startMist;
 
 /* ---------- Błyskawica: 60 sekund liczenia w pamięci ---------- */
+const MT_N=20;
 const BZ={t:0,score:0,miss:0,q:null,v:'',end:0,timer:0,lock:false,g:4};
 function bzGen(g){const r=R,pk=P;let a,b,k=r(0,99);
  const tab=()=>{a=r(2,g>=4?10:9);b=r(2,10);return k%2?[`${a} · ${b}`,a*b]:[`${a*b} : ${a}`,b]};
@@ -1855,29 +1888,56 @@ function bzGen(g){const r=R,pk=P;let a,b,k=r(0,99);
  if(g===6){if(k<30)return tab();if(k<50){a=r(-12,12);b=r(-12,12);return[`${fmt(a)} + ${b<0?'('+fmt(b)+')':b}`,a+b]}if(k<70){a=r(1,9)*20;b=pk([10,25,50]);return[`${b}% z ${a}`,a*b/100]}if(k<85){a=r(1,9);b=r(2,9);return[`0,${a} · ${b}`,a*b/10]}a=r(2,12);return[`${a}²`,a*a]}
  if(k<25)return tab();if(k<45){a=r(-9,9);b=r(-9,9);return[`${fmt(a)} · ${b<0?'('+fmt(b)+')':b}`,a*b]}if(k<60){a=r(2,15);return[`√${a*a}`,a]}if(k<72){a=r(1,10);return[`2<sup>${a}</sup>`,2**a]}if(k<86){a=r(1,9)*20;b=pk([5,10,20,25,50,75]);return[`${b}% z ${a}`,a*b/100]}a=r(-20,20);b=r(-20,20);return[`${fmt(a)} − ${b<0?'('+fmt(b)+')':b}`,a-b]}
 const bzAns=x=>fmt(Math.round(x*1000)/1000);
-function bzNew(){let q;do q=bzGen(BZ.g);while(BZ.q&&q[0]===BZ.q[0]);BZ.q=q;BZ.v='';bzDraw()}
-function bzDraw(st){const left=Math.max(0,Math.ceil((BZ.end-Date.now())/1000));$('bzT').textContent=left;$('bzBar').style.width=Math.max(0,(BZ.end-Date.now())/600)+'%';$('bzS').textContent=BZ.score;
+function bzNew(){if(BZ.mode==='mt')return mtNew();let q;do q=bzGen(BZ.g);while(BZ.q&&q[0]===BZ.q[0]);BZ.q=q;BZ.v='';bzDraw()}
+function bzDraw(st){if(BZ.mode==='mt'){$('bzT').textContent=`${BZ.n+1>MT_N?MT_N:BZ.n+1}/${MT_N}`;$('bzBar').style.width=BZ.n/MT_N*100+'%';$('bzS').textContent=BZ.score}else{const left=Math.max(0,Math.ceil((BZ.end-Date.now())/1000));$('bzT').textContent=left;$('bzBar').style.width=Math.max(0,(BZ.end-Date.now())/600)+'%';$('bzS').textContent=BZ.score}
  $('bzQ').innerHTML=`${BZ.q[0]} = <span class="bzv${st?' '+st:''}">${BZ.v||'?'}</span>`;if(st==='bad')$('bzQ').insertAdjacentHTML('beforeend',`<div class="bzc">${bzAns(BZ.q[1])}</div>`)}
 function bzKey(k){if(BZ.lock||!BZ.q)return;if(k==='⌫')BZ.v=BZ.v.slice(0,-1);else if(k==='OK'){if(BZ.v)bzOk(BZ.v===bzAns(BZ.q[1]));return}else if(k==='−'){BZ.v=BZ.v.startsWith('−')?BZ.v.slice(1):'−'+BZ.v}else if(k===','){if(!BZ.v.includes(','))BZ.v=(BZ.v||'0')+','}else if(BZ.v.replace(/[−,]/g,'').length<6)BZ.v+=k;
  if(BZ.v===bzAns(BZ.q[1]))return bzOk(true);bzDraw()}
-function bzOk(ok){BZ.lock=true;if(ok){BZ.score++;snd('ok');bzDraw('ok');setTimeout(()=>{BZ.lock=false;if(Date.now()<BZ.end)bzNew()},180)}else{BZ.miss++;snd('bad');bzDraw('bad');setTimeout(()=>{BZ.lock=false;if(Date.now()<BZ.end)bzNew()},900)}}
-function startBlitz(){BZ.g=S.grade||4;if(!S.bdg)S.bdg=BDG.filter(bdgOk).map(b=>b[0]);const best=(S.blitz||{})[BZ.g]||0;
+function bzOk(ok){if(BZ.mode==='mt')return mtOk(ok);BZ.lock=true;if(ok){BZ.score++;snd('ok');bzDraw('ok');setTimeout(()=>{BZ.lock=false;if(Date.now()<BZ.end)bzNew()},180)}else{BZ.miss++;snd('bad');bzDraw('bad');setTimeout(()=>{BZ.lock=false;if(Date.now()<BZ.end)bzNew()},900)}}
+function startBlitz(){BZ.mode='bz';BZ.g=S.grade||4;if(!S.bdg)S.bdg=BDG.filter(bdgOk).map(b=>b[0]);if(!S.wd)S.wd=WEAR.filter(wearOk).map(w=>w[0]);const best=(S.blitz||{})[BZ.g]||0;
  $('bzIn').innerHTML=`<div class="bzh"><button class="x" id="bzX" aria-label="Zamknij">✕</button><div class="bar"><i id="bzBar"></i></div><b id="bzT">60</b></div>
  <div class="bzbody" id="bzBody"><div style="max-width:120px;margin:0 auto">${mascot('happy')}</div><h2>⚡ Błyskawica</h2><p>Masz 60 sekund. Rozwiąż w pamięci jak najwięcej działań z klasy ${BZ.g}.<br>Dobry wynik zalicza się sam – nie trzeba klikać OK.</p>${best?`<p class="muted">Twój rekord: <b>${best}</b></p>`:''}<button class="big ok" id="bzGo">Start!</button></div>`;
  $('blitz').classList.add('on');document.body.style.overflow='hidden';$('bzX').onclick=bzClose;$('bzGo').onclick=bzRun;$('bzGo').focus()}
-function bzRun(){BZ.score=0;BZ.miss=0;BZ.q=null;BZ.lock=false;BZ.end=Date.now()+60000;
+function bzRun(){if(BZ.mode==='mt')return mtRun();BZ.score=0;BZ.miss=0;BZ.q=null;BZ.lock=false;BZ.end=Date.now()+60000;
  $('bzBody').innerHTML=`<div class="bzsc">Punkty: <b id="bzS">0</b></div><div class="bzq" id="bzQ" aria-live="polite"></div><div class="pad" id="bzPad">${['7','8','9','⌫','4','5','6','−','1','2','3',',','','0','','OK'].map(k=>k?`<button data-k="${k}" ${k==='OK'?'style="background:var(--blue);color:#fff"':''}>${k}</button>`:'<span></span>').join('')}</div>`;
  $('bzPad').onclick=e=>{const b=e.target.closest('button');if(b)bzKey(b.dataset.k)};bzNew();
  clearInterval(BZ.timer);BZ.timer=setInterval(()=>{if(Date.now()>=BZ.end){clearInterval(BZ.timer);bzEnd()}else{$('bzT').textContent=Math.ceil((BZ.end-Date.now())/1000);$('bzBar').style.width=(BZ.end-Date.now())/600+'%'}},200)}
 function bzEnd(){BZ.q=null;$('bzT').textContent='0';$('bzBar').style.width='0';const g=BZ.g,b=S.blitz||(S.blitz={}),old=b[g]||0,rec=BZ.score>old;if(rec)b[g]=BZ.score;
- const xp=Math.ceil(BZ.score/2),t=today();S.xp+=xp;S.days[t]=(S.days[t]||0)+xp;if(BZ.score>0&&S.last!==t){S.streak=S.last===dayOff(-1)?S.streak+1:1;S.last=t}S.best=Math.max(S.best,S.streak);
+ const xp=Math.ceil(BZ.score/2),t=today();S.xp+=xp;S.days[t]=(S.days[t]||0)+xp;if(BZ.score>0&&S.last!==t){bumpStreak()}S.best=Math.max(S.best,S.streak);
  const nb=newBadges();save();renderAll();snd('end');
- $('bzBody').innerHTML=`${rec&&BZ.score?confetti():''}<div style="max-width:120px;margin:0 auto">${mascot('happy')}</div><h2>${rec&&old?'Nowy rekord!':'Koniec czasu!'}</h2><div class="qscore">${BZ.score} ${pl(BZ.score,'punkt','punkty','punktów')}</div><p class="muted">${BZ.miss?`Pomyłki: ${BZ.miss}. `:''}${old&&!rec?`Rekord: ${old}. `:''}+${xp} XP</p>${nb.length?`<div class="newb">${nb.map(b=>`<div class="bdg got"><i>${b[1]}</i><span><b>Nowa odznaka: ${b[2]}</b><small>${b[3]}</small></span></div>`).join('')}</div>`:''}<div class="row" style="justify-content:center;margin-top:12px"><button class="big blue" id="bzAgain">Jeszcze raz</button><button class="big ok" id="bzFin">Gotowe</button></div>`;
+ $('bzBody').innerHTML=`${rec&&BZ.score?confetti():''}<div style="max-width:120px;margin:0 auto">${mascot('happy')}</div><h2>${rec&&old?'Nowy rekord!':'Koniec czasu!'}</h2><div class="qscore">${BZ.score} ${pl(BZ.score,'punkt','punkty','punktów')}</div><p class="muted">${BZ.miss?`Pomyłki: ${BZ.miss}. `:''}${old&&!rec?`Rekord: ${old}. `:''}+${xp} XP</p>${nb.length?`<div class="newb">${nb.map(b=>`<div class="bdg got"><i>${b[1]}</i><span><b>${b.w?'Nowość w szafie liska':'Nowa odznaka'}: ${b[2]}</b><small>${b[3]}</small></span></div>`).join('')}</div>`:''}<div class="row" style="justify-content:center;margin-top:12px"><button class="big blue" id="bzAgain">Jeszcze raz</button><button class="big ok" id="bzFin">Gotowe</button></div>`;
  $('bzAgain').onclick=bzRun;$('bzFin').onclick=bzClose;$('bzFin').focus()}
 function bzClose(){clearInterval(BZ.timer);BZ.q=null;$('blitz').classList.remove('on');document.body.style.overflow='';renderAll()}
 document.addEventListener('keydown',e=>{if(!$('blitz').classList.contains('on'))return;if(e.key==='Escape'){bzClose();return}if(!BZ.q)return;
  if(/^\d$/.test(e.key))bzKey(e.key);else if(e.key==='Backspace')bzKey('⌫');else if(e.key==='Enter'){e.preventDefault();bzKey('OK')}else if(e.key==='-')bzKey('−');else if(e.key===','||e.key==='.')bzKey(',');else return;e.preventDefault()});
 $('blitzBtn').onclick=startBlitz;
+
+/* ---------- trener tabliczki mnożenia ---------- */
+function mtFacts(g){const o=[];for(let a=2;a<=10;a++)for(let b=a;b<=10;b++)if(g>2||a*b<=50)o.push(a+'×'+b);return o}
+function mtOkF(k){return((S.mt||{})[k]||[0,0,0])[2]>=3}
+function mtPick(){const fs=mtFacts(S.grade||4),m=S.mt||{};const w=fs.map(k=>{const r=m[k];if(!r)return 3;if(r[2]>=3)return .35;return 2+Math.min(3,r[1]-r[0])});
+ let t=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<fs.length;i++){t-=w[i];if(t<=0)return fs[i]}return fs[fs.length-1]}
+function mtNew(){let k,c=0;do k=mtPick();while(BZ.q&&k===BZ.q[2]&&++c<20);const[x,y]=k.split('×').map(Number),[a,b]=Math.random()<.5?[x,y]:[y,x];
+ BZ.q=Math.random()<.65?[`${a} · ${b}`,a*b,k]:[`${a*b} : ${a}`,b,k];BZ.v='';bzDraw()}
+function mtOk(ok){BZ.lock=true;const m=S.mt||(S.mt={}),k=BZ.q[2],r=m[k]||(m[k]=[0,0,0]);r[1]++;if(ok){r[0]++;r[2]++;BZ.score++}else{r[2]=0;BZ.miss++;BZ.bad.push(BZ.q)}
+ if(ok&&r[2]===3)BZ.nm++;BZ.n++;snd(ok?'ok':'bad');bzDraw(ok?'ok':'bad');setTimeout(()=>{BZ.lock=false;if(BZ.n>=MT_N)mtEnd();else mtNew()},ok?220:1300)}
+function mtGrid(){const g=S.grade||4,m=S.mt||{};let h='<table class="mtg" aria-label="Siatka tabliczki mnożenia"><tr><th>·</th>';for(let b=2;b<=10;b++)h+=`<th>${b}</th>`;h+='</tr>';
+ for(let a=2;a<=10;a++){h+=`<tr><th>${a}</th>`;for(let b=2;b<=10;b++){const k=Math.min(a,b)+'×'+Math.max(a,b),r=m[k],off=g<=2&&a*b>50;
+  h+=`<td class="${off?'off':!r?'':r[2]>=3?'g':'y'}" title="${a} · ${b} = ${a*b}">${a*b}</td>`}h+='</tr>'}
+ return h+'</table><div class="mtl"><span><i class="g"></i>opanowane</span><span><i class="y"></i>ćwiczone</span><span><i></i>jeszcze nie</span></div>'}
+function mtStat(){const fs=mtFacts(S.grade||4);return[fs.filter(mtOkF).length,fs.length]}
+function startMT(){BZ.mode='mt';if(!S.bdg)S.bdg=BDG.filter(bdgOk).map(b=>b[0]);if(!S.wd)S.wd=WEAR.filter(wearOk).map(w=>w[0]);const[d,all]=mtStat();
+ $('bzIn').innerHTML=`<div class="bzh"><button class="x" id="bzX" aria-label="Zamknij">✕</button><div class="bar"><i id="bzBar" style="width:0"></i></div><b id="bzT">0/${MT_N}</b></div>
+ <div class="bzbody" id="bzBody"><h2>✖️ Tabliczka mnożenia</h2><p>${MT_N} działań. Liczę każde osobno – częściej pytam o te, które sprawiają kłopot.<br>Działanie jest <b>opanowane</b>, gdy odpowiesz dobrze 3 razy z rzędu.</p>${mtGrid()}<p class="muted">Opanowane: <b>${d}</b> z ${all}${S.grade<=2?' (w klasie 2 – iloczyny do 50)':''}</p><button class="big ok" id="bzGo">Start!</button></div>`;
+ $('blitz').classList.add('on');document.body.style.overflow='hidden';$('bzX').onclick=bzClose;$('bzGo').onclick=mtRun;$('bzGo').focus()}
+function mtRun(){BZ.mode='mt';BZ.score=0;BZ.miss=0;BZ.n=0;BZ.nm=0;BZ.bad=[];BZ.q=null;BZ.lock=false;clearInterval(BZ.timer);
+ $('bzBody').innerHTML=`<div class="bzsc">Dobrze: <b id="bzS">0</b></div><div class="bzq" id="bzQ" aria-live="polite"></div><div class="pad" id="bzPad">${['7','8','9','⌫','4','5','6','','1','2','3','','','0','','OK'].map(k=>k?`<button data-k="${k}" ${k==='OK'?'style="background:var(--blue);color:#fff"':''}>${k}</button>`:'<span></span>').join('')}</div>`;
+ $('bzPad').onclick=e=>{const b=e.target.closest('button');if(b)bzKey(b.dataset.k)};mtNew()}
+function mtEnd(){BZ.q=null;$('bzBar').style.width='100%';const xp=Math.ceil(BZ.score/2),t=today();S.xp+=xp;S.days[t]=(S.days[t]||0)+xp;if(BZ.score>0&&S.last!==t)bumpStreak();S.best=Math.max(S.best,S.streak);
+ const nb=newBadges();save();renderAll();snd('end');const[d,all]=mtStat(),seen=new Set(),bad=BZ.bad.filter(q=>!seen.has(q[0])&&seen.add(q[0]));
+ $('bzBody').innerHTML=`${BZ.score===MT_N?confetti():''}<div style="max-width:110px;margin:0 auto">${mascot(BZ.score>=MT_N*.5?'happy':'sad')}</div><h2>${BZ.score===MT_N?'Bezbłędnie!':BZ.score>=MT_N*.7?'Dobra robota!':'Ćwicz dalej!'}</h2><div class="qscore">${BZ.score} / ${MT_N}</div><p class="muted">${BZ.nm?`Nowe opanowane: ${BZ.nm}. `:''}Opanowane: ${d} z ${all}. +${xp} XP</p>${bad.length?`<p class="mtbad">Do powtórki: ${bad.map(q=>`<b>${q[0]} = ${q[1]}</b>`).join(', ')}</p>`:''}${mtGrid()}${nb.length?`<div class="newb">${nb.map(b=>`<div class="bdg got"><i>${b[1]}</i><span><b>${b.w?'Nowość w szafie liska':'Nowa odznaka'}: ${b[2]}</b><small>${b[3]}</small></span></div>`).join('')}</div>`:''}<div class="row" style="justify-content:center;margin-top:12px"><button class="big blue" id="bzAgain">Jeszcze raz</button><button class="big ok" id="bzFin">Gotowe</button></div>`;
+ $('bzAgain').onclick=mtRun;$('bzFin').onclick=bzClose;$('bzFin').focus()}
+$('mtBtn').onclick=startMT;
 
 /* ---------- first run ---------- */
 function askGrade(){modal(`<div style="max-width:130px;margin:auto">${mascot()}</div><h3 style="justify-content:center;font-size:28px">Cześć, jestem lisek Matix!</h3><p>Do której klasy chodzisz? Ułożę Ci plan na cały rok, zadania i postępy tylko dla tej klasy.</p><div class="grades">${GR.map(g=>`<button data-a="${g}">${g}</button>`).join('')}</div>${window.MATIX_FIREBASE?`<button class="big" data-a="login" style="background:none;box-shadow:none;color:var(--blue,#2f6bff);margin-top:10px;font-size:16px">Mam już konto – zaloguj się</button>`:''}`,a=>{if(a==='login'){window.__mxLogin&&window.__mxLogin();return}S.grade=+a;save();renderAll()})}
@@ -1887,6 +1947,7 @@ function askGrade(){modal(`<div style="max-width:130px;margin:auto">${mascot()}<
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 /* ---------- hot reload ---------- */
 const start=d=>{if(d&&d.view)view=d.view;show(view);if(d&&d.L){L=d.L;$('lesson').classList.add('on');$('lesson').classList.toggle('endless',!!L.endless);$('lesson').classList.toggle('nohearts',!!L.quiz);document.body.style.overflow='hidden';if(L.phase==='end')close();else if(L.phase==='intro')renderIntro();else{L.phase='ask';renderQ()}}if(!S.grade)askGrade()};
+try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
 start({});
 
 
