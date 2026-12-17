@@ -262,7 +262,7 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 /* ---------- ścieżka v2 ---------- */
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 input,select,textarea{font-size:max(16px,1em)}
-.path{position:relative;gap:30px;padding:26px 0 22px}
+.path{position:relative;gap:56px;padding:30px 0 26px}
 .trail{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
 .trail .rd{fill:none;stroke:light-dark(#efe3cc,#252a37);stroke-width:26;stroke-linecap:round}
 .trail .dn{fill:none;stroke:light-dark(#ffd66b,#8a6a12);stroke-width:26;stroke-linecap:round}
@@ -278,6 +278,7 @@ input,select,textarea{font-size:max(16px,1em)}
 .node .n small{display:block;font-weight:700;color:var(--soft);font-size:12.5px}
 .node .n small.nm{white-space:normal;max-width:min(130px,29vw);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);opacity:.8}
 #path .path{overflow-x:clip}
+:root{--trailOff:light-dark(#e3d7c1,#2e3444)}
 .node.cur .n{border-color:var(--sun);box-shadow:0 3px 0 var(--sunD)}
 .node.done .n b:after{content:" ✓";color:var(--ok)}
 .node.skipd .n small{color:var(--blue)}
@@ -1034,13 +1035,25 @@ function jumpModal(g,i){const L2=plan(g),cur=pdone(g);let tp=[...new Set(L2.slic
 $('path').onclick=e=>{const u=e.target.closest('.unit');if(u){const k=u.dataset.b;openB.has(k)?openB.delete(k):openB.add(k);renderHome();return}
  const b=e.target.closest('.node');if(!b)return;if(b.classList.contains('lock')){jumpModal(pathGrade||S.grade||4,+b.dataset.i);return}startPlan(pathGrade||S.grade||4,+b.dataset.i)};
 const FOX=(()=>{const e=document.querySelector('.logo svg');return e?e.outerHTML.replace(/width="\d+" height="\d+"/,''):''})();
-function drawTrail(){document.querySelectorAll('#path .path').forEach(pa=>{const old=pa.querySelector('.trail');if(old)old.remove();
+function drawTrail(){const st=S.trail||'paws';document.querySelectorAll('#path .path').forEach(pa=>{const old=pa.querySelector('.trail');if(old)old.remove();
  const ns=[...pa.querySelectorAll('.node')];if(ns.length<2)return;const r0=pa.getBoundingClientRect();if(!r0.width)return;
  const pts=ns.map(n=>{const r=n.querySelector('.c').getBoundingClientRect();return[Math.round(r.left+r.width/2-r0.left),Math.round(r.top+r.height/2-r0.top)]});
  const seg=z=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<=z;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(y0+y1)/2;d+=` C${x0} ${m} ${x1} ${m} ${x1} ${y1}`}return d};
  let k=ns.findIndex(n=>n.classList.contains('cur')||n.classList.contains('lock'));if(k<0)k=ns.length-1;
- const c=getComputedStyle(pa).getPropertyValue('--c')||'var(--sun)';
- pa.insertAdjacentHTML('afterbegin',`<svg class="trail" width="${r0.width}" height="${pa.scrollHeight}" aria-hidden="true"><path class="rd" d="${seg(ns.length-1)}"/>${k>0?`<path class="dn" d="${seg(k)}"/>`:''}<path class="dash" d="${seg(ns.length-1)}"/></svg>`)})}
+ const col=getComputedStyle(ns[0].querySelector('.c')).getPropertyValue('--c').trim()||'#2f6bff';
+ const W=r0.width,H=pa.scrollHeight,full=seg(ns.length-1);let body='';
+ if(st==='road')body=`<path class="rd" d="${full}"/>${k>0?`<path class="dn" d="${seg(k)}"/>`:''}<path class="dash" d="${full}"/>`;
+ else if(st==='line')body=`<path d="${full}" fill="none" stroke="var(--trailOff)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 16"/>${k>0?`<path d="${seg(k)}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`:''}`;
+ else{const ns2='http://www.w3.org/2000/svg',tmp=document.createElementNS(ns2,'svg'),pe=document.createElementNS(ns2,'path');tmp.style.cssText='position:absolute;width:0;height:0';tmp.append(pe);document.body.append(tmp);
+  pe.setAttribute('d',full);const tot=pe.getTotalLength();pe.setAttribute('d',seg(k));const lim=k>0?pe.getTotalLength():0;pe.setAttribute('d',full);
+  const rad=ns.map(n=>n.classList.contains('cur')?60:n.classList.contains('test')?54:46),near=(x,y)=>pts.some(([a,b],i)=>Math.hypot(a-x,b-y)<rad[i]);
+  const step=st==='paws'?20:17;let j=0;
+  for(let t=step/2;t<tot;t+=step){const P1=pe.getPointAtLength(t);if(near(P1.x,P1.y))continue;const P2=pe.getPointAtLength(Math.min(tot,t+1)),ang=Math.atan2(P2.y-P1.y,P2.x-P1.x),on=t<=lim;
+   if(st==='dots')body+=`<circle cx="${P1.x.toFixed(1)}" cy="${P1.y.toFixed(1)}" r="${on?6:5}" fill="${on?col:'var(--trailOff)'}"/>`;
+   else{const sd=(j++%2?1:-1)*8,x=P1.x+Math.cos(ang+Math.PI/2)*sd,y=P1.y+Math.sin(ang+Math.PI/2)*sd,deg=ang*180/Math.PI+90;
+    body+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(0)}) scale(1.25)" fill="${on?'#ff8a2a':'var(--trailOff)'}"><ellipse cx="0" cy="2.5" rx="5" ry="4.3"/><circle cx="-5.2" cy="-3.6" r="2.1"/><circle cx="-1.8" cy="-6.6" r="2.1"/><circle cx="1.8" cy="-6.6" r="2.1"/><circle cx="5.2" cy="-3.6" r="2.1"/></g>`}}
+  tmp.remove()}
+ pa.insertAdjacentHTML('afterbegin',`<svg class="trail" width="${W}" height="${H}" aria-hidden="true">${body}</svg>`)})}
 addEventListener('resize',()=>{clearTimeout(window.__tr);window.__tr=setTimeout(drawTrail,120)});
 if(document.fonts)document.fonts.ready.then(drawTrail);
 const toCur=()=>{const n=document.querySelector('.node.cur');if(n)n.scrollIntoView({block:'center',behavior:'instant'})};
