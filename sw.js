@@ -1,5 +1,5 @@
 // Matix – działanie offline. Przy każdej zmianie aplikacji podbij numer wersji.
-const V = 'matix-v3';
+const V = 'matix-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
