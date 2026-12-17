@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="Matix – nauka matematyki dla szkoły podstawowej, klasy 1–8. Codzienne lekcje na cały rok szkolny.">
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.webmanifest">
@@ -258,6 +258,38 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 .tip.sk{background:light-dark(#d9e3f7,#2a3550);color:var(--ink);box-shadow:none;animation:none}
 @media(max-width:560px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .mascot{max-width:120px}.bubble:before{display:none}.pill .t{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- ścieżka v2 ---------- */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+input,select,textarea{font-size:max(16px,1em)}
+.path{position:relative;gap:30px;padding:26px 0 22px}
+.trail{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.trail .rd{fill:none;stroke:light-dark(#efe3cc,#252a37);stroke-width:26;stroke-linecap:round}
+.trail .dn{fill:none;stroke:light-dark(#ffd66b,#8a6a12);stroke-width:26;stroke-linecap:round}
+.trail .dash{fill:none;stroke:light-dark(#fffaf0,#3a4152);stroke-width:3;stroke-dasharray:1 12;stroke-linecap:round}
+.node{position:relative;z-index:1;width:92px;height:86px;display:grid;place-items:center;gap:0;transform:translateX(calc(var(--s,0) * min(78px,17vw)))}
+.node .c{width:76px;height:70px}
+.node.cur .c{width:88px;height:80px}
+.node.test .c{width:94px;height:84px;border-radius:30px}
+.node.test .c svg{width:42px;height:42px}
+.node .n{position:absolute;top:50%;left:calc(100% + 4px);transform:translateY(-50%);margin:0;text-align:left;white-space:nowrap;line-height:1.15;font-size:15px;padding:5px 10px;border-radius:12px;box-shadow:0 3px 0 var(--line)}
+.node.l .n{left:auto;right:calc(100% + 4px);text-align:right}
+.node .n b{display:block;font-weight:800}
+.node .n small{display:block;font-weight:700;color:var(--soft);font-size:12.5px}
+.node .n small.nm{white-space:normal;max-width:min(130px,29vw);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);opacity:.8}
+#path .path{overflow-x:clip}
+.node.cur .n{border-color:var(--sun);box-shadow:0 3px 0 var(--sunD)}
+.node.done .n b:after{content:" ✓";color:var(--ok)}
+.node.skipd .n small{color:var(--blue)}
+.here{position:absolute;top:50%;right:calc(100% + 2px);transform:translateY(-58%);display:flex;flex-direction:column;align-items:center;gap:2px;animation:bob 1.4s ease-in-out infinite;pointer-events:none}
+.node.l .here{right:auto;left:calc(100% + 2px)}
+.here svg{width:48px;height:48px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.15))}
+.here span{background:var(--sun);color:#1b2133;font-weight:800;font-size:12px;border-radius:8px;padding:1px 7px;box-shadow:0 2px 0 var(--sunD);white-space:nowrap}
+.tdiv{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;background:var(--card);border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:16px;padding:7px 18px 8px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 30%,var(--line));max-width:86%;text-align:center;margin:6px 0 -4px}
+.tdiv span{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
+.tdiv b{font:800 18px/1.2 'Baloo 2',sans-serif}
+.ut small{display:block;font-size:12.5px;line-height:1.35}
+@media(prefers-reduced-motion:reduce){.here{animation:none}}
 </style>
 </head>
 <body>
@@ -980,9 +1012,11 @@ function renderHome(){
   html+=`<button class="unit" data-b="${b.key}" aria-expanded="${op}" style="--c:${b.col}"><span class="uic">${icons[b.key[0]==='u'?'book':b.key==='f'?'trophy':'loop']}</span><div class="ut"><small>${b.sub} · dzień ${b.from+1}–${b.to+1} · ${month(b.from)}${month(b.to)!==month(b.from)?'–'+month(b.to):''}</small><h3>${b.name}</h3><span class="ubar"><i style="width:${done/tot*100}%"></i></span></div><small class="ucount">${done} / ${tot}<span class="chev${op?' up':''}">▾</span></small></button>`;
   if(!op)continue;html+='<div class="path">';
   for(let i=b.from;i<=b.to;i++){const sk=isSkip(g,i),l=P2[i],ok=i<dn&&!sk,c=i===dn,lock=i>dn,off=Math.round(Math.sin(i*1.1)*70);
-   html+=`<button class="node${lock?' lock':''}${c?' cur':''}${ok?' done':''}${sk?' skipd':''}" data-i="${i}" style="transform:translateX(${off}px)" aria-label="Dzień ${i+1}: ${l.name}${lock?' (zablokowane)':ok?' (ukończone)':sk?' (pominięte)':''}">${sk?'<span class="tip sk">POMINIĘTE</span>':''}${c?'<span class="tip">START</span>':''}<span class="c" style="--c:${b.col}">${ok?icons.check:icons[TY[l.type][1]]}</span><span class="n">Dzień ${i+1} · ${TY[l.type][0]}<br><span class="muted">${l.name}</span></span></button>`}
+   const sv=Math.sin((i-b.from)*0.8),uB=b.key[0]==='u';
+   if(uB&&l.type==='learn')html+=`<div class="tdiv" style="--c:${b.col}"><span>Nowy temat</span><b>${l.name}</b></div>`;
+   html+=`<button class="node${lock?' lock':''}${c?' cur':''}${ok?' done':''}${sk?' skipd':''}${sv>=0?' l':''}${l.type==='test'?' test':''}" data-i="${i}" style="--s:${sv.toFixed(3)}" aria-label="Dzień ${i+1}: ${l.name}${lock?' (zablokowane)':ok?' (ukończone)':sk?' (pominięte)':''}">${c?`<span class="here">${FOX}<span>Tu jesteś!</span></span>`:''}<span class="c" style="--c:${b.col}">${ok?icons.check:icons[TY[l.type][1]]}</span><span class="n"><b>Dzień ${i+1}</b><small>${TY[l.type][0]}${sk?' · pominięte':''}</small>${uB&&l.type!=='test'?'':`<small class="nm">${l.type==='test'&&uB?'Cały dział':l.name.replace(/^Utrwalanie: /,'')}</small>`}</span></button>`}
   html+='</div>'}
- $('path').innerHTML=html;
+ $('path').innerHTML=html;requestAnimationFrame(drawTrail);
  let o='<option value="">Przejdź do tematu…</option>',cu=null;
  P2.forEach((l,i)=>{if(l.type==='learn'){const t=T[l.topics[0]];if(t.u!==cu){if(cu!==null)o+='</optgroup>';cu=t.u;o+=`<optgroup label="Dział ${t.u+1}: ${t.un}">`}o+=`<option value="${i}">${t.name} · dzień ${i+1}${isSkip(g,i)?' · pominięte':i<dn?' ✓':i===dn?' ← teraz':''}</option>`}});
  o+='</optgroup><optgroup label="Koniec roku">';bs.filter(b=>b.key[0]!=='u').forEach(b=>{if(b.key==='b0'||b.key==='f')o+=`<option value="${b.from}">${b.key==='f'?'Finał roku':'Utrwalanie'} · dzień ${b.from+1}</option>`});
@@ -999,6 +1033,16 @@ function jumpModal(g,i){const L2=plan(g),cur=pdone(g);let tp=[...new Set(L2.slic
   if(a==='skip'){const sk=new Set(skips(g));for(let j=cur;j<i;j++)sk.add(j);S.skip[g]=[...sk].sort((x,y)=>x-y);S.plan[g]=i;save();renderAll();toCur();toast(`Jesteś na dniu ${i+1}`)}})}
 $('path').onclick=e=>{const u=e.target.closest('.unit');if(u){const k=u.dataset.b;openB.has(k)?openB.delete(k):openB.add(k);renderHome();return}
  const b=e.target.closest('.node');if(!b)return;if(b.classList.contains('lock')){jumpModal(pathGrade||S.grade||4,+b.dataset.i);return}startPlan(pathGrade||S.grade||4,+b.dataset.i)};
+const FOX=(()=>{const e=document.querySelector('.logo svg');return e?e.outerHTML.replace(/width="\d+" height="\d+"/,''):''})();
+function drawTrail(){document.querySelectorAll('#path .path').forEach(pa=>{const old=pa.querySelector('.trail');if(old)old.remove();
+ const ns=[...pa.querySelectorAll('.node')];if(ns.length<2)return;const r0=pa.getBoundingClientRect();if(!r0.width)return;
+ const pts=ns.map(n=>{const r=n.querySelector('.c').getBoundingClientRect();return[Math.round(r.left+r.width/2-r0.left),Math.round(r.top+r.height/2-r0.top)]});
+ const seg=z=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<=z;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(y0+y1)/2;d+=` C${x0} ${m} ${x1} ${m} ${x1} ${y1}`}return d};
+ let k=ns.findIndex(n=>n.classList.contains('cur')||n.classList.contains('lock'));if(k<0)k=ns.length-1;
+ const c=getComputedStyle(pa).getPropertyValue('--c')||'var(--sun)';
+ pa.insertAdjacentHTML('afterbegin',`<svg class="trail" width="${r0.width}" height="${pa.scrollHeight}" aria-hidden="true"><path class="rd" d="${seg(ns.length-1)}"/>${k>0?`<path class="dn" d="${seg(k)}"/>`:''}<path class="dash" d="${seg(ns.length-1)}"/></svg>`)})}
+addEventListener('resize',()=>{clearTimeout(window.__tr);window.__tr=setTimeout(drawTrail,120)});
+if(document.fonts)document.fonts.ready.then(drawTrail);
 const toCur=()=>{const n=document.querySelector('.node.cur');if(n)n.scrollIntoView({block:'center',behavior:'instant'})};
 function renderPractice(){
  const g=prGrade||S.grade||4;
@@ -1247,6 +1291,9 @@ $('dailyBtn').onclick=()=>{const g=S.grade||4,i=pdone(g);i>=plan(g).length?start
 /* ---------- first run ---------- */
 function askGrade(){modal(`<div style="max-width:130px;margin:auto">${mascot()}</div><h3 style="justify-content:center;font-size:28px">Cześć, jestem lisek Matix!</h3><p>Do której klasy chodzisz? Ułożę Ci plan na cały rok, zadania i postępy tylko dla tej klasy.</p><div class="grades">${GR.map(g=>`<button data-a="${g}">${g}</button>`).join('')}</div>`,a=>{S.grade=+a;save();renderAll()})}
 
+/* ---------- bez przybliżania ---------- */
+['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 /* ---------- hot reload ---------- */
 const start=d=>{if(d&&d.view)view=d.view;show(view);if(d&&d.L){L=d.L;$('lesson').classList.add('on');$('lesson').classList.toggle('endless',!!L.endless);$('lesson').classList.toggle('nohearts',!!L.quiz);document.body.style.overflow='hidden';if(L.phase==='end')close();else if(L.phase==='intro')renderIntro();else{L.phase='ask';renderQ()}}if(!S.grade)askGrade()};
 start({});
