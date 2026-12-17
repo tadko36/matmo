@@ -6,6 +6,7 @@
 <meta name="description" content="Matix – nauka matematyki dla szkoły podstawowej, klasy 1–8. Codzienne lekcje na cały rok szkolny.">
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="firebase-config.js"></script>
 <style>.trqr{background:#fff;border-radius:14px;padding:8px;margin:8px auto;width:min(300px,78vw)}.trqr svg{display:block;width:100%;height:auto}</style>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -359,6 +360,7 @@ input,select,textarea{font-size:max(16px,1em)}
       <p class="muted" style="margin:6px 0 0" id="ppInfo"></p><p class="muted" style="margin:6px 0 0" id="dbInfo"></p>
       <p style="margin:10px 0 6px;font-weight:800">Cel dzienny</p>
       <div class="seg" id="goalSeg"></div>
+      <div id="acct" hidden style="margin:16px 0 4px;padding:14px;border-radius:16px;background:light-dark(#eef3ff,#262b38)"></div>
       <p class="muted" id="syncInfo" style="margin:16px 0 10px">Postępy zapisują się na tym urządzeniu. Żeby uczyć się dalej na innym telefonie, tablecie albo komputerze, przenieś je tam kodem QR lub linkiem.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="big blue" id="trOut" type="button" style="font-size:15px;min-height:44px;padding:0 18px">📲 Przenieś na inne urządzenie</button><button class="big" id="bkSave" type="button" style="font-size:15px;min-height:44px;padding:0 18px">Zapisz kopię do pliku</button><button class="big" id="bkLoad" type="button" style="font-size:15px;min-height:44px;padding:0 18px">Wczytaj kopię z pliku</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <button class="big bad" id="resetBtn" style="font-size:15px;min-height:44px">Wyzeruj postępy</button>
@@ -1742,7 +1744,7 @@ document.addEventListener('keydown',e=>{if(!L||$('modal').classList.contains('on
 $('dailyBtn').onclick=()=>{const g=S.grade||4,i=pdone(g);i>=plan(g).length?startDaily():startPlan(g,i)};$('quickBtn').onclick=startDaily;
 
 /* ---------- first run ---------- */
-function askGrade(){modal(`<div style="max-width:130px;margin:auto">${mascot()}</div><h3 style="justify-content:center;font-size:28px">Cześć, jestem lisek Matix!</h3><p>Do której klasy chodzisz? Ułożę Ci plan na cały rok, zadania i postępy tylko dla tej klasy.</p><div class="grades">${GR.map(g=>`<button data-a="${g}">${g}</button>`).join('')}</div>`,a=>{S.grade=+a;save();renderAll()})}
+function askGrade(){modal(`<div style="max-width:130px;margin:auto">${mascot()}</div><h3 style="justify-content:center;font-size:28px">Cześć, jestem lisek Matix!</h3><p>Do której klasy chodzisz? Ułożę Ci plan na cały rok, zadania i postępy tylko dla tej klasy.</p><div class="grades">${GR.map(g=>`<button data-a="${g}">${g}</button>`).join('')}</div>${window.MATIX_FIREBASE?`<button class="big" data-a="login" style="background:none;box-shadow:none;color:var(--blue,#2f6bff);margin-top:10px;font-size:16px">Mam już konto – zaloguj się</button>`:''}`,a=>{if(a==='login'){window.__mxLogin&&window.__mxLogin();return}S.grade=+a;save();renderAll()})}
 
 /* ---------- bez przybliżania ---------- */
 ['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
@@ -1781,6 +1783,64 @@ async function trIn(){const h=location.hash;if(!h.startsWith('#p='))return;histo
  modal(`<h3 style="justify-content:center">Wczytać postępy z innego urządzenia?</h3><p>W linku: <b>klasa ${r.grade||'–'}</b>, <b>${r.xp||0} XP</b>.<br>Na tym urządzeniu: <b>klasa ${S.grade||'–'}</b>, <b>${S.xp||0} XP</b>.</p>${older?'<p style="color:var(--bad,#d33);font-weight:700">Postępy na tym urządzeniu są nowsze niż w linku.</p>':''}<p>Postępy z linku zastąpią te zapisane tutaj.</p><button class="big blue" data-a="yes">Wczytaj</button><button class="big" data-a="no" style="background:none;box-shadow:none;color:var(--soft);margin-top:8px">Zostaw obecne</button>`,a=>{if(a==='yes')apply()});
 }
 addEventListener('hashchange',trIn);setTimeout(trIn,0);
+/* ---------- konto Matix (Firebase): te same postępy na wielu urządzeniach ---------- */
+{
+const FBC=window.MATIX_FIREBASE,UIDK='matix-fb-uid';
+let fbP=null,fbU=null,fbUnsub=null,fbPend=null,fbBusy=false;
+const lsrc=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(Error('load '+src));document.head.append(s)});
+const fbLoad=()=>fbP||(fbP=(async()=>{await lsrc('fb/firebase-app-compat.js');await lsrc('fb/firebase-auth-compat.js');await lsrc('fb/firebase-firestore-compat.js');firebase.initializeApp(FBC);firebase.auth().onAuthStateChanged(onUser);return firebase})().catch(e=>{fbP=null;throw e}));
+const ERR={'auth/invalid-credential':'Zły e-mail lub hasło.','auth/wrong-password':'Złe hasło.','auth/user-not-found':'Nie ma konta z tym adresem e-mail.','auth/invalid-email':'To nie wygląda na poprawny adres e-mail.','auth/email-already-in-use':'Konto z tym adresem już istnieje – zaloguj się.','auth/weak-password':'Hasło musi mieć co najmniej 6 znaków.','auth/missing-password':'Wpisz hasło.','auth/too-many-requests':'Za dużo prób. Spróbuj za kilka minut.','auth/network-request-failed':'Brak internetu. Spróbuj ponownie.','auth/popup-blocked':'Przeglądarka zablokowała okno logowania. Zaloguj się e-mailem.','auth/popup-closed-by-user':'Okno logowania zostało zamknięte.','auth/cancelled-popup-request':'Okno logowania zostało zamknięte.','auth/operation-not-supported-in-this-environment':'Tu logowanie przez Google nie działa. Zaloguj się e-mailem.','auth/unauthorized-domain':'Ta strona nie jest dodana w ustawieniach Firebase (Authorized domains).','auth/operation-not-allowed':'Ten sposób logowania nie jest włączony w Firebase.'};
+const errTxt=e=>ERR[e&&e.code]||('Nie udało się: '+((e&&(e.code||e.message))||'nieznany błąd'));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const lessonOn=()=>$('lesson').classList.contains('on');
+const hasProg=o=>!!(o&&((o.xp||0)>0||o.grade));
+const btn='font-size:15px;min-height:44px;padding:0 18px';
+function apply(r){S={...blank(),...r};migrate();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}renderAll();if(S.grade&&$('modalIn').querySelector('.grades'))$('modal').classList.remove('on')}
+function renderAcct(st){const el=$('acct');if(!el)return;if(!FBC){el.hidden=true;return}el.hidden=false;
+ if(fbU){el.innerHTML=`<p style="margin:0 0 6px;font-weight:800">Konto Matix ✓</p><p class="muted" style="margin:0 0 10px">Zalogowano jako <b>${esc(fbU.email||fbU.displayName||'użytkownik')}</b>. ${st==='err'?'Nie udało się połączyć – postępy zapiszą się na koncie, gdy wróci internet.':st==='wait'?'Łączę z kontem…':'Postępy zapisują się na koncie – zaloguj się na innym urządzeniu, żeby ćwiczyć dalej.'}</p><button class="big" id="fbOut" type="button" style="${btn}">Wyloguj</button>`;
+  $('fbOut').onclick=()=>modal(`<h3 style="justify-content:center">Wylogować?</h3><p>Postępy zostaną na koncie i na tym urządzeniu, ale przestaną się synchronizować, dopóki znów się nie zalogujesz.</p><button class="big blue" data-a="yes">Wyloguj</button><button class="big" data-a="no" style="background:none;box-shadow:none;color:var(--soft);margin-top:8px">Anuluj</button>`,a=>{if(a==='yes')firebase.auth().signOut()});
+ }else{el.innerHTML=`<p style="margin:0 0 6px;font-weight:800">Konto Matix</p><p class="muted" style="margin:0 0 10px">Zaloguj się, żeby mieć te same postępy na telefonie, tablecie i komputerze. Zmiany przenoszą się same.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="big blue" id="fbG" type="button" style="${btn}">Zaloguj przez Google</button><button class="big" id="fbE" type="button" style="${btn}">Zaloguj e-mailem</button></div>${st&&st!=='wait'?`<p style="color:#d33;font-weight:700;margin:8px 0 0">${esc(st==='err'?'Nie udało się połączyć z kontem. Sprawdź internet.':st)}</p>`:''}`;
+  $('fbG').onclick=async()=>{try{await fbLoad();await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){if(e&&e.code==='auth/popup-closed-by-user')return;renderAcct(errTxt(e))}};
+  $('fbE').onclick=emailBox}}
+function emailBox(){modal(`<h3 style="justify-content:center">Konto Matix</h3><p class="muted" style="margin:0 0 10px">Jedno konto dla wszystkich urządzeń. Dziecku konto najlepiej założy rodzic.</p>
+ <button class="big blue" id="fbG2" type="button" style="${btn};width:100%;margin-bottom:10px">Zaloguj przez Google</button>
+ <p class="muted" style="margin:0 0 8px;text-align:center">albo e-mailem:</p>
+ <input id="fbMail" type="email" autocomplete="username" placeholder="Adres e-mail" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px solid #cdd6ea;background:var(--card);color:var(--ink);margin-bottom:8px">
+ <input id="fbPass" type="password" autocomplete="current-password" placeholder="Hasło (min. 6 znaków)" style="width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px solid #cdd6ea;background:var(--card);color:var(--ink)">
+ <p id="fbMsg" style="min-height:1.2em;margin:8px 0;font-weight:700;color:#d33"></p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="big" id="fbIn" type="button" style="${btn}">Zaloguj</button><button class="big" id="fbNew" type="button" style="${btn}">Załóż konto</button></div>
+ <button class="big" id="fbReset" type="button" style="background:none;box-shadow:none;color:var(--soft);font-size:14px;margin-top:6px">Nie pamiętam hasła</button>
+ <button class="big" data-a="no" style="background:none;box-shadow:none;color:var(--soft);margin-top:2px">Anuluj</button>`,()=>{if(!S.grade)askGrade()});
+ const msg=(t,ok)=>{$('fbMsg').textContent=t;$('fbMsg').style.color=ok?'#1a9b55':'#d33'};
+ const run=async f=>{if(fbBusy)return;fbBusy=true;msg('Chwileczkę…',1);try{await fbLoad();await f(firebase.auth(),$('fbMail').value.trim(),$('fbPass').value);}catch(e){if(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'))msg('');else msg(errTxt(e))}fbBusy=false};
+ $('fbIn').onclick=()=>run(async(a,m,p)=>{await a.signInWithEmailAndPassword(m,p);$('modal').classList.remove('on')});
+ $('fbNew').onclick=()=>run(async(a,m,p)=>{await a.createUserWithEmailAndPassword(m,p);$('modal').classList.remove('on');toast('Konto założone – postępy są teraz na koncie')});
+ $('fbG2').onclick=()=>run(async a=>{await a.signInWithPopup(new firebase.auth.GoogleAuthProvider());$('modal').classList.remove('on')});
+ $('fbReset').onclick=()=>run(async(a,m)=>{if(!m)throw{code:'auth/invalid-email'};await a.sendPasswordResetEmail(m);msg('Wysłaliśmy e-mail do ustawienia nowego hasła.',1)});
+ setTimeout(()=>$('fbMail').focus(),50)}
+async function onUser(u){fbU=u;if(fbUnsub){fbUnsub();fbUnsub=null}dbDoc=null;remoteReady=false;fbPend=null;
+ if(!u){try{localStorage.removeItem(UIDK)}catch(e){}renderAcct();return}
+ renderAcct('wait');
+ const doc=firebase.firestore().collection('users').doc(u.uid);
+ const put=o=>doc.set({json:JSON.stringify(o),upd:o.upd||0,grade:o.grade||null,xp:o.xp||0});
+ let snap;try{snap=await doc.get()}catch(e){renderAcct('err');setTimeout(()=>{if(fbU===u)onUser(u)},15000);return}
+ if(fbU!==u)return;
+ const r=snap.exists?JSON.parse(snap.data().json||'{}'):null,same=localStorage.getItem(UIDK)===u.uid;
+ const go=w=>{if(w==='acct'&&r)apply(r);else if(hasProg(S)){if(!S.upd)S.upd=Date.now();put(JSON.parse(JSON.stringify(S))).catch(()=>{})}
+  try{localStorage.setItem(UIDK,u.uid)}catch(e){}
+  dbDoc={set:put};remoteReady=true;renderAcct();if(!S.grade&&!$('modal').classList.contains('on'))askGrade();
+  fbUnsub=doc.onSnapshot(s=>{if(!s.exists||s.metadata.hasPendingWrites)return;const d=s.data();if((d.upd||0)<=(S.upd||0))return;const x=JSON.parse(d.json||'{}');if(lessonOn())fbPend=x;else{apply(x);toast('Postępy zaktualizowane z innego urządzenia')}},()=>{})};
+ if(!r||!hasProg(r))return go('dev');
+ if(!hasProg(S))return go('acct');
+ if(same)return go((r.upd||0)>(S.upd||0)?'acct':'dev');
+ if((r.upd||0)===(S.upd||0))return go('acct');
+ modal(`<h3 style="justify-content:center">Które postępy zachować?</h3><p>Na koncie: <b>klasa ${r.grade||'–'}</b>, <b>${r.xp||0} XP</b>.<br>Na tym urządzeniu: <b>klasa ${S.grade||'–'}</b>, <b>${S.xp||0} XP</b>.</p><p class="muted">Drugie zostaną zastąpione.</p><button class="big blue" data-a="acct">Z konta</button><button class="big" data-a="dev" style="margin-top:8px">Z tego urządzenia</button>`,go)}
+setInterval(()=>{if(fbPend&&!lessonOn()){const x=fbPend;fbPend=null;if((x.upd||0)>(S.upd||0)){apply(x);toast('Postępy zaktualizowane z innego urządzenia')}}},2000);
+window.__mxLogin=emailBox;
+renderAcct();
+if(FBC&&localStorage.getItem(UIDK))fbLoad().catch(()=>renderAcct('err'));
+}
+
 
 $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const r=JSON.parse(await f.text());if(!r||typeof r!=='object'||!('xp' in r))throw 0;S={...blank(),...r,upd:Date.now()};migrate();save();renderAll();$('modal').classList.remove('on');alert('Wczytano postępy.')}catch(err){alert('To nie jest plik z postępami Matix.')}};
 }
