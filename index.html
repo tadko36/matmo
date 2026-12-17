@@ -127,6 +127,7 @@ h2.s{font-size:26px;margin:30px 0 12px}
 .q{font-size:clamp(21px,3.6vw,28px);font-weight:800;line-height:1.35}
 .q b{font-weight:800;white-space:nowrap}
 .q svg.v{display:block;margin:14px auto 0;max-width:100%;height:auto}
+.dt{border-collapse:collapse;margin:12px 0;font-size:16px}.dt th,.dt td{border:2px solid var(--line);padding:6px 10px;text-align:center}.dt th{background:color-mix(in srgb,var(--blue) 10%,transparent)}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 3px}
 .fr span:first-child{border-bottom:2.5px solid currentColor;padding:0 3px}
 .ans{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -312,6 +313,7 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
     <div class="card">
       <div class="row" style="justify-content:space-between"><p style="margin:0;font-weight:800">Moja klasa: <span id="myGrade">–</span></p><button class="big blue" id="chgGrade" style="font-size:15px;min-height:44px;padding:0 18px">Zmień klasę</button></div>
       <p class="muted" style="margin:6px 0 0">Cała nauka – plan roku, zadania i postępy – dotyczy tylko wybranej klasy.</p>
+      <p class="muted" style="margin:6px 0 0" id="ppInfo"></p>
       <p style="margin:10px 0 6px;font-weight:800">Cel dzienny</p>
       <div class="seg" id="goalSeg"></div>
       <p class="muted" id="syncInfo" style="margin:16px 0 10px">Postępy zapisują się na tym urządzeniu. Żeby przenieść je na inne, zapisz kopię i wczytaj ją tam.</p>
@@ -414,7 +416,7 @@ const G={
  ["Brakujący czynnik",()=>{const a=R(2,10),b=R(2,10);return N(`<b>${a} · ? = ${a*b}</b>`,b,{hint:`Podziel: ${a*b} : ${a}.`})}]]],
  ["Miary","#14a3a3",[
  ["Jednostki długości",()=>{const[A,B,f]=P([['m','cm',100],['cm','mm',10],['km','m',1000],['dm','cm',10],['m','dm',10]]);const x=R(1,9);return R(0,1)?N(`<b>${x} ${A} = ? ${B}</b>`,x*f,{hint:`1 ${A} = ${f} ${B}`}):N(`<b>${big(x*f)} ${B} = ? ${A}</b>`,x,{hint:`1 ${A} = ${f} ${B}`})}],
- ["Masa i pieniądze",()=>{const[A,B,f]=P([['kg','dag',100],['dag','g',10],['kg','g',1000],['zł','gr',100],['t','kg',1000]]);const x=R(1,9);return R(0,1)?N(`<b>${x} ${A} = ? ${B}</b>`,x*f,{hint:`1 ${A} = ${f} ${B}`}):N(`<b>${big(x*f)} ${B} = ? ${A}</b>`,x,{hint:`1 ${A} = ${f} ${B}`})}],
+ ["Masa i pieniądze",()=>{const[A,B,f]=P([['kg','dag',100],['dag','g',10],['kg','g',1000],['zł','gr',100]]);const x=R(1,9);return R(0,1)?N(`<b>${x} ${A} = ? ${B}</b>`,x*f,{hint:`1 ${A} = ${f} ${B}`}):N(`<b>${big(x*f)} ${B} = ? ${A}</b>`,x,{hint:`1 ${A} = ${f} ${B}`})}],
  ["Zegar co 5 minut",()=>{const h=R(1,12),m=R(0,11)*5;const s=`${h}:${String(m).padStart(2,'0')}`;return{q:`Która godzina?${clock(h,m)}`,a:s,show:s,time:1,hint:'Czerwona wskazówka pokazuje minuty: każda cyfra to 5 minut.'}}],
  ["Cyfry rzymskie do XII",()=>{const n=R(1,12);return R(0,1)?N(`Jaką liczbę zapisano: <b>${rom(n)}</b>?`,n):C(`Jak zapisać <b>${n}</b> cyframi rzymskimi?`,rom(n),nearNums(n,3,3).filter(v=>v>0).map(rom).concat(['IIII','VX']))}]]],
  ["Geometria","#8a5cf6",[
@@ -423,7 +425,7 @@ const G={
  ["Dodawanie i odejmowanie pisemne",()=>{if(R(0,1)){const a=R(1000,8999),b=R(100,9999-a);return colQ(a,'+',b,a+b,{hint:'Dodawaj od prawej: jedności, dziesiątki, setki… i pamiętaj o przeniesieniu.'})}const a=R(1500,9999),b=R(100,a-1);return colQ(a,'−',b,a-b,{hint:'Odejmuj od prawej; gdy brakuje, pożycz od sąsiada.'})}],
  ["Mnożenie pisemne",()=>{const a=R(12,999),b=R(2,9);return colQ(a,'·',b,a*b,{hint:`Mnóż każdą cyfrę liczby ${a} przez ${b}, zaczynając od jedności.`})}],
  ["Dzielenie z resztą",()=>{const b=R(2,9),q=R(3,20),r=R(1,b-1);return Mq(`Podziel z resztą: <b>${b*q+r} : ${b} = ? r. ?</b>`,[q,r],`${q} r. ${r}`,{hint:`${b} · ${q} = ${b*q}, zostaje ${r}`})}],
- ["Kolejność działań",()=>{const a=R(3,12),b=R(2,9),c=R(2,9);const k=R(0,3);if(k===0)return N(`<b>${a} + ${b} · ${c} = ?</b>`,a+b*c,{hint:'Mnożenie wykonujemy przed dodawaniem.'});if(k===1)return N(`<b>(${a} + ${b}) · ${c} = ?</b>`,(a+b)*c,{hint:'Najpierw działanie w nawiasie.'});if(k===2)return N(`<b>${b*c} : ${c} + ${a} = ?</b>`,b+a);return N(`<b>${a} · ${b} − ${c} = ?</b>`,a*b-c)}],
+ ["Kolejność działań",()=>{const a=R(3,12),b=R(2,9),c=R(2,9);const k=R(0,3);if(k===0)return N(`<b>${a} + ${b} · ${c} = ?</b>`,a+b*c,{hint:'Mnożenie wykonujemy przed dodawaniem.'});if(k===1)return N(`<b>(${a} + ${b}) · ${c} = ?</b>`,(a+b)*c,{hint:'Najpierw działanie w nawiasie.'});if(k===2)return N(`<b>${b*c} : ${c} + ${a} = ?</b>`,b+a);const e=Math.min(c,a*b-1);return N(`<b>${a} · ${b} − ${e} = ?</b>`,a*b-e,{hint:'Mnożenie wykonujemy przed odejmowaniem.'})}],
  ["Kwadraty i sześciany",()=>{if(R(0,2)){const n=R(1,12);return N(`<b>${n}<sup>2</sup> = ?</b>`,n*n,{hint:`${n}² = ${n} · ${n}`})}const n=R(1,5);return N(`<b>${n}<sup>3</sup> = ?</b>`,n**3,{hint:`${n}³ = ${n} · ${n} · ${n}`})}],
  ["Cyfry rzymskie",()=>{const n=P([R(13,99),R(100,999),R(1000,3000),R(1990,2030)]);return R(0,1)?N(`Jaką liczbę zapisano: <b>${rom(n)}</b>?`,n):C(`Jak zapisać <b>${n}</b> cyframi rzymskimi?`,rom(n),[rom(n+1),rom(n+10),rom(Math.max(1,n-9)),rom(n+5)])}]]],
  ["Ułamki zwykłe","#ff7a3d",[
@@ -618,7 +620,7 @@ add(7,3,[
  ["Równania w zadaniach",d=>{const x=R(3,30),a=R(2,5),b=R(1,20),k=R(0,2);if(k===0)return N(`Liczba pomnożona przez ${a} i powiększona o ${b} daje ${a*x+b}. Jaka to liczba?`,x,{hint:`${a}x + ${b} = ${a*x+b}`});if(k===1)return N(`Suma trzech kolejnych liczb naturalnych wynosi ${3*x+3}. Jaka jest najmniejsza z nich?`,x,{hint:'x + (x + 1) + (x + 2)'});return N(`${P(names)} ma ${a} razy więcej naklejek niż brat. Razem mają ${(a+1)*x}. Ile naklejek ma brat?`,x,{hint:`x + ${a}x = ${(a+1)*x}`})}],
  ["Proporcjonalność prosta",d=>{const k=R(2,9),a=R(2,6);let b=R(2,9);if(b===a)b++;return R(0,1)?N(`${a} kg jabłek kosztuje ${a*k} zł. Ile kosztuje ${b} kg (zł)?`,b*k,{hint:`1 kg kosztuje ${k} zł.`}):N(`Samochód zużywa ${k} l paliwa na 100 km. Ile litrów zużyje na ${b*100} km?`,b*k)}]]);
 add(7,4,[
- ["Pole rombu i deltoidu",d=>{let e=R(2,16),f=R(2,14);if(e*f%2)e++;return N(`Przekątne ${P(['rombu','deltoidu'])} mają ${e} cm i ${f} cm. Oblicz pole (cm²).`,e*f/2,{hint:'P = e · f : 2'})}],
+ ["Pole rombu",d=>{let e=R(2,16),f=R(2,14);if(e*f%2)e++;return N(`Przekątne rombu mają ${e} cm i ${f} cm. Oblicz pole (cm²).`,e*f/2,{hint:'P = e · f : 2'})}],
  ["Kąty w wielokątach",d=>{const n=R(3,10);return N(`Ile stopni wynosi suma kątów wewnętrznych ${n}-kąta?`,(n-2)*180,{show:`${(n-2)*180}°`,hint:'(n − 2) · 180°'})}],
  ["Pitagoras w zadaniach",d=>{const[a,b,c]=P(triples);return R(0,1)?N(`Drabina o długości ${c} dm stoi dolnym końcem ${a} dm od ściany. Na jakiej wysokości opiera się o ścianę (dm)?`,b,{hint:`${c}² − ${a}²`}):N(`Prostokąt ma boki ${a} cm i ${b} cm. Oblicz długość jego przekątnej (cm).`,c,{hint:`${a}² + ${b}²`})}]]);
 add(8,0,[
@@ -796,7 +798,7 @@ const METH={
 'Proporcjonalność prosta':'Ile razy więcej jednej wielkości, tyle razy więcej drugiej. Najpierw policz, ile przypada na 1.',
 'Twierdzenie Pitagorasa':'W trójkącie prostokątnym a² + b² = c², gdzie c to przeciwprostokątna (najdłuższy bok).',
 'Kąty przyległe i wierzchołkowe':'Kąty przyległe razem mają 180°, kąty wierzchołkowe są równe.',
-'Pole rombu i deltoidu':'Pole rombu i deltoidu = iloczyn przekątnych : 2.',
+'Pole rombu':'Pole rombu = iloczyn przekątnych : 2 (albo bok · wysokość).',
 'Kąty w wielokątach':'Suma kątów wewnętrznych n-kąta = (n − 2) · 180°.',
 'Pitagoras w zadaniach':'Znajdź w zadaniu trójkąt prostokątny i zastosuj a² + b² = c².',
 'Średnia arytmetyczna':'Średnia = suma wszystkich danych : liczba danych.',
@@ -819,6 +821,60 @@ const METH={
 'Krawędź z objętości i pola':'Objętość sześcianu to a³, więc krawędź to pierwiastek sześcienny z objętości. Pole to 6a²: dzielimy przez 6 i liczymy pierwiastek kwadratowy.'};
 
 /* flatten topics */
+/* ---------- zgodność z podstawą programową ---------- */
+const zl=x=>(Math.round(x*100)/100).toFixed(2).replace('.',',')+' zł';
+const table=(h,rows)=>`<table class="dt"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+add(3,2,[
+ ["Litry i pojemność",d=>{const k=R(1,d?6:3),t=R(0,3);
+  if(t===0)return N(`Ile szklanek po ćwierć litra napełnisz z ${k} l soku?`,4*k,{hint:'1 l = 4 ćwierci litra.'});
+  if(t===1)return N(`Butelka ma pół litra. Ile litrów mają razem ${2*k} takie butelki?`,k,{show:`${k} l`,hint:'2 butelki po pół litra to 1 litr.'});
+  if(t===2){const a=R(2,9),b=R(1,9);return N(`W garnku było ${a} l wody. Dolano ${b} l. Ile litrów wody jest teraz w garnku?`,a+b,{show:`${a+b} l`})}
+  return N(`Ile butelek półlitrowych trzeba, żeby zmieścić ${k} l wody?`,2*k,{hint:'W 1 litrze mieszczą się 2 półlitrowe butelki.'})}]]);
+add(4,0,[
+ ["Sprytne liczenie",d=>{const t=R(0,3),k=R(2,d?19:9);
+  if(t===0)return N(`Policz sprytnie: <b>25 · ${k} · 4 = ?</b>`,100*k,{hint:'Zamień kolejność: 25 · 4 = 100, potem 100 · '+k+'.'});
+  if(t===1){const a=R(11,89),b=R(12,95);return N(`Policz sprytnie: <b>${a} + ${b} + ${100-a} = ?</b>`,100+b,{hint:`Najpierw ${a} + ${100-a} = 100.`})}
+  if(t===2)return N(`Policz sprytnie: <b>99 · ${k} = ?</b>`,99*k,{hint:`99 · ${k} = 100 · ${k} − ${k}.`});
+  const a=R(11,89),m=R(3,9);return N(`Policz sprytnie: <b>${m} · ${a} + ${m} · ${100-a} = ?</b>`,m*100,{hint:`Wyłącz ${m}: ${m} · (${a} + ${100-a}) = ${m} · 100.`})}],
+ ["Szacowanie wyników",d=>{const a=R(21,89),b=R(3,9),e=Math.round(a/10)*10*b;return C(`Który wynik jest najbliższy wartości <b>${a} · ${b}</b>? Oszacuj bez liczenia dokładnie.`,e,[e*10,Math.round(e/10),e+(R(0,1)?300:-150)].filter(x=>x>0),{hint:`${a} to około ${Math.round(a/10)*10}, a ${Math.round(a/10)*10} · ${b} = ${e}.`})}]]);
+add(4,3,[
+ ["Koło i okrąg",d=>{const r=R(2,d?40:15),t=R(0,2);
+  if(t===0)return N(`Promień okręgu ma ${r} cm. Ile centymetrów ma jego średnica?`,2*r,{show:`${2*r} cm`,hint:'Średnica to dwa promienie.'});
+  if(t===1)return N(`Średnica koła ma ${2*r} cm. Ile centymetrów ma jego promień?`,r,{show:`${r} cm`,hint:'Promień to połowa średnicy.'});
+  const[q,a,w]=P([['Odcinek łączący środek okręgu z punktem na okręgu to…','promień',['średnica','cięciwa','oś']],['Najdłuższa cięciwa okręgu to…','średnica',['promień','obwód','bok']],['Odcinek łączący dwa punkty okręgu to…','cięciwa',['promień','środek','kąt']]]);return C(q,a,w)}],
+ ["Prostopadłościan i sześcian",d=>{const t=R(0,3);
+  if(t===0){const[x,v]=P([['krawędzi',12],['ścian',6],['wierzchołków',8]]);return N(`Ile ${x} ma prostopadłościan?`,v,{hint:'Prostopadłościan: 6 ścian, 12 krawędzi, 8 wierzchołków.'})}
+  if(t===1){const a=R(2,d?15:9);return N(`Sześcian ma krawędź długości ${a} cm. Ile wynosi suma długości wszystkich jego krawędzi (cm)?`,12*a,{hint:`Sześcian ma 12 równych krawędzi: 12 · ${a}.`})}
+  if(t===2){const a=R(2,9),b=R(2,9),c=R(2,9);return N(`Prostopadłościan ma krawędzie ${a} cm, ${b} cm i ${c} cm. Ile wynosi suma długości wszystkich krawędzi (cm)?`,4*(a+b+c),{hint:`Każda długość występuje 4 razy: 4 · (${a} + ${b} + ${c}).`})}
+  return C('Jakie figury są ścianami sześcianu?','kwadraty',['trójkąty','koła','trapezy'],{hint:'Wszystkie 6 ścian sześcianu to jednakowe kwadraty.'})}]]);
+G[4].push(["Miary, dane i zakupy","#e0559b",[
+ ["Jednostki masy",d=>{const[A,B,f]=P([['kg','dag',100],['dag','g',10],['kg','g',1000],['t','kg',1000]]),t=R(0,2);
+  if(t<2){const x=R(2,d?40:9);return t?N(`<b>${x} ${A} = ? ${B}</b>`,x*f,{show:`${big(x*f)} ${B}`,hint:`1 ${A} = ${big(f)} ${B}`}):N(`<b>${big(x*f)} ${B} = ? ${A}</b>`,x,{show:`${x} ${A}`,hint:`1 ${A} = ${big(f)} ${B}`})}
+  const a=R(2,9)*10,b=R(1,9)*10;return N(`Jabłka ważą ${a} dag, a gruszki ${b} dag. Ile ważą razem? Podaj w gramach.`,(a+b)*10,{show:`${(a+b)*10} g`,hint:'1 dag = 10 g.'})}],
+ ["Jednostki długości",d=>{const[A,B,f]=P([['km','m',1000],['m','cm',100],['m','dm',10],['dm','cm',10],['cm','mm',10]]),x=R(2,d?60:9);
+  return R(0,1)?N(`<b>${x} ${A} = ? ${B}</b>`,x*f,{show:`${big(x*f)} ${B}`,hint:`1 ${A} = ${big(f)} ${B}`}):N(`<b>${big(x*f)} ${B} = ? ${A}</b>`,x,{show:`${x} ${A}`,hint:`1 ${A} = ${big(f)} ${B}`})}],
+ ["Ceny i zakupy",d=>{const t=R(0,4),k=R(2,d?9:5),c=R(3,d?39:19)*0.5,nm=P(['zeszyt','długopis','baton','sok','bułka']);
+  if(t===0)return N(`Jeden ${nm} kosztuje ${zl(c)}. Ile zapłacisz za ${k} sztuk?`,c*k,{show:zl(c*k),hint:`${zl(c)} · ${k}`});
+  if(t===1)return N(`Za ${k} sztuk zapłacono ${zl(c*k)}. Ile kosztuje jedna sztuka (cena jednostkowa)?`,c,{show:zl(c),hint:`${zl(c*k)} : ${k}`});
+  if(t===2){const m=Math.ceil(c*k/10)*10+P([0,10,20]);return N(`Masz ${m} zł. Kupujesz ${k} sztuk po ${zl(c)}. Ile reszty dostaniesz?`,m-c*k,{show:zl(m-c*k),hint:`Najpierw koszt: ${zl(c)} · ${k} = ${zl(c*k)}, potem ${m} zł − koszt.`})}
+  if(t===3){const p=R(4,30)*10,r=R(1,p/20)*10;return N(`Kurtka kosztowała ${p} zł. W promocji jest o ${r} zł tańsza. Ile kosztuje teraz?`,p-r,{show:`${p-r} zł`})}
+  const one=R(4,12)*0.5,n=P([3,4,6]),pack=one*n+P([-1,-1.5,-2,1,1.5,2]),ok=pack<one*n;
+  return C(`Jeden jogurt kosztuje ${zl(one)}, a paczka ${n} jogurtów ${zl(pack)}. Co bardziej się opłaca, gdy chcesz kupić ${n} ${pl(n,'jogurt','jogurty','jogurtów')}?`,ok?'paczka':'pojedyncze jogurty',[ok?'pojedyncze jogurty':'paczka'],{hint:`${n} ${pl(n,'pojedynczy','pojedyncze','pojedynczych')}: ${zl(one)} · ${n} = ${zl(one*n)}. Porównaj z ceną paczki: ${zl(pack)}.`})}],
+ ["Dane w tabeli",d=>{const ds=['pn','wt','śr','cz','pt'],v=ds.map(()=>R(2,d?40:15)),t=R(0,3),tb=table(['Dzień',...ds],[['Sprzedane lody',...v]]);
+  if(t===0){const i0=v.indexOf(Math.max(...v));v[i0]+=1;const m=v[i0],tb=table(['Dzień',...ds],[['Sprzedane lody',...v]]);return C(`${tb}W którym dniu sprzedano najwięcej lodów?`,ds[v.indexOf(m)],ds.filter((_,i)=>v[i]!==m),{hint:'Znajdź największą liczbę w tabeli.'})}
+  if(t===1)return N(`${tb}Ile lodów sprzedano łącznie od poniedziałku do piątku?`,v.reduce((a,b)=>a+b,0),{hint:'Dodaj wszystkie liczby z tabeli.'});
+  if(t===2){const i=R(0,4);let j=R(0,4);if(j===i)j=(i+1)%5;return N(`${tb}O ile więcej lodów sprzedano w ${['poniedziałek','wtorek','środę','czwartek','piątek'][Math.max(v[i],v[j])===v[i]?i:j]} niż w ${['poniedziałek','wtorek','środę','czwartek','piątek'][Math.max(v[i],v[j])===v[i]?j:i]}?`,Math.abs(v[i]-v[j]),{hint:'Odejmij mniejszą liczbę od większej.'})}
+  const s=v.reduce((a,b)=>a+b,0),fix=(5-s%5)%5;v[4]+=fix;const tb2=table(['Dzień',...ds],[['Sprzedane lody',...v]]);return N(`${tb2}Ile lodów sprzedawano średnio dziennie?`,(s+fix)/5,{hint:'Średnia = suma : liczba dni (5).'})}]]]);
+Object.assign(METH,{
+ 'Litry i pojemność':'1 litr = 2 pół litra = 4 ćwierci litra. Pojemność mierzymy w litrach (l).',
+ 'Sprytne liczenie':'Zmieniaj kolejność i łącz liczby tak, żeby wyszło 10 albo 100. Przydaje się: 25 · 4 = 100, 99 · a = 100 · a − a, a · b + a · c = a · (b + c).',
+ 'Szacowanie wyników':'Zaokrąglij liczby do pełnych dziesiątek i policz w pamięci – wynik dokładny będzie blisko.',
+ 'Koło i okrąg':'Promień łączy środek z punktem okręgu. Średnica = 2 · promień i jest najdłuższą cięciwą.',
+ 'Prostopadłościan i sześcian':'Prostopadłościan ma 6 ścian, 12 krawędzi i 8 wierzchołków. Sześcian ma wszystkie krawędzie równe.',
+ 'Jednostki masy':'1 t = 1000 kg, 1 kg = 100 dag = 1000 g, 1 dag = 10 g. Z większej jednostki na mniejszą – mnożymy.',
+ 'Jednostki długości':'1 km = 1000 m, 1 m = 10 dm = 100 cm, 1 dm = 10 cm, 1 cm = 10 mm.',
+ 'Ceny i zakupy':'Koszt = cena jednej sztuki · liczba sztuk. Cena jednostkowa = koszt : liczba sztuk. Żeby porównać opłacalność, policz, ile kosztuje ta sama liczba sztuk w obu wariantach.',
+ 'Dane w tabeli':'Czytaj tabelę wierszami i kolumnami. Średnia = suma wszystkich wartości : ich liczba.'});
 const T={};const GR=[1,2,3,4,5,6,7,8];
 for(const g of GR)G[g].forEach(([un,col,ts],u)=>ts.forEach(([name,gen],j)=>{T[`${g}.${u}.${j}`]={id:`${g}.${u}.${j}`,g,u,un,col,name,gen}}));
 const topicsOf=g=>Object.values(T).filter(t=>t.g===g);
@@ -984,7 +1040,7 @@ function renderStats(){
  cal+=['pn','wt','śr','cz','pt','sb','nd'].map(x=>`<i style="background:none">${x}</i>`).join('');
  for(let d=new Date(start);iso(d)<=today();d.setDate(d.getDate()+1)){const k=iso(d),v=S.days[k]||0;cal+=`<i class="${v>=S.goal?'g':v?'p':''}${k===today()?' t':''}" title="${k}: ${v} XP">${d.getDate()}</i>`}
  $('cal').innerHTML=cal;
- const mg=S.grade||4;$('masTitle').textContent=`Opanowanie działów · klasa ${mg}`;$('myGrade').textContent=mg;
+ const mg=S.grade||4;$('masTitle').textContent=`Opanowanie działów · klasa ${mg}`;$('myGrade').textContent=mg;$('ppInfo').textContent=`Tematy klasy ${mg} są zgodne z podstawą programową ${mg===1||mg===4?'z 2026 r. (obowiązuje w klasach 1 i 4 od roku szkolnego 2026/2027)':'z 2017 r. ze zmianami z 2024 r. (obowiązuje w tej klasie w roku 2026/2027)'}.`;
  $('mastery').innerHTML=G[mg].map(([un],u)=>{const ts=topicsOf(mg).filter(t=>t.u===u),p=ts.reduce((s,t)=>s+Math.min(lv(t.id),5),0)/(ts.length*5);return`<div style="margin:8px 0"><b style="display:block;font-size:15px">${un}</b><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1;background:var(--line)"><i style="width:${p*100}%"></i></div><span class="muted" style="width:40px;text-align:right;flex:none">${Math.round(p*100)}%</span></div></div>`}).join('');
  $('goalSeg').innerHTML=[[10,'Luźno'],[20,'Spokojnie'],[30,'Solidnie'],[50,'Ambitnie']].map(([n,l])=>`<button aria-pressed="${n===S.goal}" data-n="${n}">${l} · ${n}</button>`).join('');
 }
