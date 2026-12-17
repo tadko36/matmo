@@ -6,6 +6,7 @@
 <meta name="description" content="Matix – nauka matematyki dla szkoły podstawowej, klasy 1–8. Codzienne lekcje na cały rok szkolny.">
 <meta name="theme-color" content="#2f6bff">
 <link rel="manifest" href="manifest.webmanifest">
+<style>.trqr{background:#fff;border-radius:14px;padding:8px;margin:8px auto;width:min(300px,78vw)}.trqr svg{display:block;width:100%;height:auto}</style>
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -358,8 +359,8 @@ input,select,textarea{font-size:max(16px,1em)}
       <p class="muted" style="margin:6px 0 0" id="ppInfo"></p><p class="muted" style="margin:6px 0 0" id="dbInfo"></p>
       <p style="margin:10px 0 6px;font-weight:800">Cel dzienny</p>
       <div class="seg" id="goalSeg"></div>
-      <p class="muted" id="syncInfo" style="margin:16px 0 10px">Postępy zapisują się na tym urządzeniu. Żeby przenieść je na inne, zapisz kopię i wczytaj ją tam.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="big blue" id="bkSave" type="button" style="font-size:15px;min-height:44px;padding:0 18px">Zapisz kopię postępów</button><button class="big" id="bkLoad" type="button" style="font-size:15px;min-height:44px;padding:0 18px">Wczytaj kopię</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+      <p class="muted" id="syncInfo" style="margin:16px 0 10px">Postępy zapisują się na tym urządzeniu. Żeby uczyć się dalej na innym telefonie, tablecie albo komputerze, przenieś je tam kodem QR lub linkiem.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="big blue" id="trOut" type="button" style="font-size:15px;min-height:44px;padding:0 18px">📲 Przenieś na inne urządzenie</button><button class="big" id="bkSave" type="button" style="font-size:15px;min-height:44px;padding:0 18px">Zapisz kopię do pliku</button><button class="big" id="bkLoad" type="button" style="font-size:15px;min-height:44px;padding:0 18px">Wczytaj kopię z pliku</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
       <button class="big bad" id="resetBtn" style="font-size:15px;min-height:44px">Wyzeruj postępy</button>
     </div>
   </div>
@@ -1754,6 +1755,33 @@ start({});
 /* ---------- kopia postępów ---------- */
 $('bkSave').onclick=()=>{const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`matix-postepy-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('bkLoad').onclick=()=>$('bkFile').click();
+/* ---------- przenoszenie postępów linkiem / kodem QR ---------- */
+const b64e=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=t=>{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))};
+const zip=async(u,dir)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(dir?new CompressionStream('deflate-raw'):new DecompressionStream('deflate-raw'))).arrayBuffer());
+async function packS(){const c={...S,days:{}},od=dayOff(-35);for(const k in S.days)if(k>=od)c.days[k]=S.days[k];const j=new TextEncoder().encode(JSON.stringify(c));if(window.CompressionStream){try{return 'z'+b64e(await zip(j,1))}catch(e){}}return 'j'+b64e(j)}
+async function unpackS(t){let u=b64d(t.slice(1));if(t[0]==='z')u=await zip(u,0);return JSON.parse(new TextDecoder().decode(u))}
+const loadQR=()=>window.qrcode?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='qr.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)});
+$('trOut').onclick=async()=>{S.upd=S.upd||Date.now();const code=await packS();const link=location.origin+location.pathname+'#p='+code;
+ let qr='';try{await loadQR();const q=qrcode(0,'L');q.addData(link);q.make();qr=q.createSvgTag({cellSize:4,margin:4,scalable:true})}catch(e){}
+ modal(`<h3 style="justify-content:center">Przenieś postępy</h3>
+ ${qr?`<p>Na drugim urządzeniu otwórz aparat i zeskanuj kod:</p><div class="trqr">${qr}</div><p class="muted" style="margin:6px 0 12px">Albo wyślij sobie link (np. SMS-em lub mailem) i otwórz go na drugim urządzeniu.</p>`:`<p>Wyślij sobie ten link (np. SMS-em lub mailem) i otwórz go na drugim urządzeniu.</p>`}
+ <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">${navigator.share?`<button class="big blue" id="trShare" type="button" style="font-size:15px;min-height:44px;padding:0 18px">Wyślij link</button>`:''}<button class="big${navigator.share?'':' blue'}" id="trCopy" type="button" style="font-size:15px;min-height:44px;padding:0 18px">Kopiuj link</button></div>
+ <p class="muted" style="margin:12px 0 0">Link przenosi postępy z tej chwili. Jeśli potem będziesz ćwiczyć na obu urządzeniach, przenieś je ponownie z tego, na którym ćwiczysz.</p>
+ <button class="big" data-a="no" style="background:none;box-shadow:none;color:var(--soft);margin-top:8px">Zamknij</button>`);
+ $('trCopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('trCopy').textContent='Skopiowano ✓'}catch(e){prompt('Skopiuj link:',link)}};
+ if($('trShare'))$('trShare').onclick=()=>navigator.share({title:'Moje postępy w Matix',url:link}).catch(()=>{});
+};
+async function trIn(){const h=location.hash;if(!h.startsWith('#p='))return;history.replaceState(null,'',location.pathname+location.search);
+ let r;try{r=await unpackS(h.slice(3));if(!r||typeof r!=='object'||!('xp' in r))throw 0}catch(e){alert('Ten link do postępów jest uszkodzony. Skopiuj go jeszcze raz w całości.');return}
+ const fresh=!S.upd&&!S.xp&&!S.grade;
+ const apply=()=>{S={...blank(),...r,days:{...S.days,...(r.days||{})},upd:Date.now()};migrate();save();renderAll();$('modal').classList.remove('on');toast('Wczytano postępy z innego urządzenia')};
+ if(fresh)return apply();
+ const older=(r.upd||0)<(S.upd||0);
+ modal(`<h3 style="justify-content:center">Wczytać postępy z innego urządzenia?</h3><p>W linku: <b>klasa ${r.grade||'–'}</b>, <b>${r.xp||0} XP</b>.<br>Na tym urządzeniu: <b>klasa ${S.grade||'–'}</b>, <b>${S.xp||0} XP</b>.</p>${older?'<p style="color:var(--bad,#d33);font-weight:700">Postępy na tym urządzeniu są nowsze niż w linku.</p>':''}<p>Postępy z linku zastąpią te zapisane tutaj.</p><button class="big blue" data-a="yes">Wczytaj</button><button class="big" data-a="no" style="background:none;box-shadow:none;color:var(--soft);margin-top:8px">Zostaw obecne</button>`,a=>{if(a==='yes')apply()});
+}
+addEventListener('hashchange',trIn);setTimeout(trIn,0);
+
 $('bkFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const r=JSON.parse(await f.text());if(!r||typeof r!=='object'||!('xp' in r))throw 0;S={...blank(),...r,upd:Date.now()};migrate();save();renderAll();$('modal').classList.remove('on');alert('Wczytano postępy.')}catch(err){alert('To nie jest plik z postępami Matix.')}};
 }
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
