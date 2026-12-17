@@ -1,0 +1,318 @@
+# 5
+# Tematy o tej samej nazwie co w klasie 4 (np. „Zadania tekstowe”) korzystają też z zadań klasy 4.
+
+## Zapisywanie i porównywanie liczb
+a:2-9;b:100-999;c:100-999 | Zapisz cyframi: <b>{a} mln {b} tys. {c}</b>. | a*1000000+b*1000+c | Milion ma 6 zer: {a} 000 000. | | 1
+a:10-99;b:1-9 | Zapisz cyframi: <b>{a} tysięcy {b} jedności</b>. | a*1000+b | Puste rzędy uzupełnij zerami. | | 0
+n:100000-999999 | Ile pełnych tysięcy jest w liczbie {n}? | Math.floor(n/1000) | | | 1
+a:1000000-9999999;k@1|10|100|1000 | Wstaw znak:<br><b>{a} … {a-k}</b> | #> ~ < ~ = | | | 1
+a:100-999 | Liczba {a} tysięcy to ile jedności? | a*1000 | | | 0
+p:20-60;q:20-60 | Ludność dwóch miast to {p*1000+137} i {q*1000+86} mieszkańców. Ilu mieszkańców ma większe miasto? | Math.max(p*1000+137,q*1000+86) | | p!=q | 0
+a:1-9;b:0-9;c:0-9;d:0-9 | Z cyfr {a}, {b}, {c}, {d} ułóż najmniejszą liczbę czterocyfrową (każdą cyfrę raz). | +(()=>{const x=[a,b,c,d].sort((u,v)=>u-v);const i=x.findIndex(v=>v>0);const f=x.splice(i,1)[0];return f+x.join('')})() | Pierwsza cyfra nie może być zerem. | new Set([a,b,c,d]).size==4 | 2
+
+## Rachunki pamięciowe – dodawanie i odejmowanie
+a:250-890;b:150-480 | <b>{a} + {b} = ?</b> | a+b | Dodaj setki, dziesiątki, jedności. | | 1
+a:1200-4800:10;b:350-950:10 | <b>{a} − {b} = ?</b> | a-b | | | 2
+a:2-9;b:91-99 | Oblicz sprytnie: <b>{a*100+b} + {100-b} = ?</b> | a*100+100 | | | 2
+p:120-380;q:90-290 | Kino sprzedało w piątek {p} biletów, a w sobotę o {q} więcej. Ile biletów sprzedało w oba dni razem? | 2*p+q | Najpierw policz bilety w sobotę. | g5(p) | 2
+
+## Rachunki pamięciowe – mnożenie i dzielenie
+a:11-19;b:11-19 | <b>{a} · {b} = ?</b> | a*b | Rozbij: {a} · 10 + {a} · {b-10}. | | 2
+a:21-49;b:3-6 | <b>{a} · {b} = ?</b> | a*b | | | 1
+k:3-9;q:21-60 | <b>{k*q} : {k} = ?</b> | q | | | 1
+a:25-25;b:4-36:4 | Oblicz sprytnie: <b>25 · {b} = ?</b> | 25*b | 25 · 4 = 100. | | 2
+
+## Kwadraty i sześciany liczb
+a:11-20 | Oblicz: <b>{a}<sup>2</sup> = ?</b> | a*a | | | 1
+a:2-6 | Oblicz: <b>{a}<sup>3</sup> = ?</b> | a**3 | | | 1
+a:2-9 | Ile wynosi {a*10}<sup>2</sup>? | a*a*100 | {a}² = {a*a}, dopisz dwa zera. | | 2
+a:2-5;b:2-5 | <b>{a}<sup>2</sup> · {b}<sup>2</sup> = ?</b> | a*a*b*b | | | 2
+a:2-10 | Działka ma kształt kwadratu o boku {a*10} m. Jakie ma pole (m²)? | a*a*100 | | | 1
+
+## Kolejność działań
+a:2-9;b:2-5;c:2-9 | <b>{c} + {a}<sup>2</sup> · {b} = ?</b> | c+a*a*b | Potęga, mnożenie, dodawanie. | | 0
+a:2-6;b:2-6 | <b>({a} + {b})<sup>2</sup> = ?</b> | (a+b)**2 | Najpierw nawias. | | 1
+a:2-6;b:2-6 | <b>{a}<sup>2</sup> + {b}<sup>2</sup> = ?</b> | a*a+b*b | | | 0
+a:20-90;b:2-9;c:2-5 | <b>{a} − {b} · {c} + {c}<sup>2</sup> = ?</b> | a-b*c+c*c | | a>b*c | 2
+k:2-9;q:2-9;r:2-9 | <b>[{k*q} : {k} + {r}] · 2 = ?</b> | (q+r)*2 | | | 1
+a:3-9;b:2-4 | <b>{a*b*10} : ({a} · {b}) − {b}<sup>2</sup> = ?</b> | 10-b*b | | 10>b*b | 2
+
+## Szacowanie
+a:120-480;b:120-480 | Oszacuj sumę {a} + {b}, zaokrąglając obie liczby do setek. | Math.round(a/100)*100+Math.round(b/100)*100 | | a%100!=50&&b%100!=50 | 1
+c:18-49;k:3-9 | Bluza kosztuje {c} zł. Czy {k*50} zł wystarczy na {k} takie bluzy? | Y:c*k<=k*50 | Zaokrąglij cenę w górę do pełnych dziesiątek. | | 1
+a:28-72;b:3-9 | Oszacuj iloczyn {a} · {b}, zaokrąglając {a} do dziesiątek. | Math.round(a/10)*10*b | | a%10!=5 | 0
+a:410-890;b:380-790 | Wybierz najlepsze oszacowanie różnicy {a} − {b}. | #{Math.round(a/100)*100-Math.round(b/100)*100} ~ {Math.round(a/100)*100+Math.round(b/100)*100} ~ {Math.round(a/100)*100} | | a>b+100&&a%100!=50&&b%100!=50 | 2
+
+## Działania pisemne
+a:2500-9800;b:1500-9800 | Oblicz pisemnie. | C:a,'+',b | | | 0
+a:5000-19999;b:1000-4999 | Oblicz pisemnie. | C:a,'−',b | | | 1
+a:125-899;b:12-89 | Oblicz pisemnie. | C:a,'·',b | | | 2
+k:3-9;q:205-999 | Oblicz pisemnie. | C:k*q,':',k | | | 1
+c:125-450;n:12-28 | Wycieczka do Krakowa kosztuje {c} zł od osoby. Ile zapłaci klasa licząca {n} uczniów? Oblicz pisemnie. | C:c,'·',n | | | 2
+
+## Zadania tekstowe
+c:12-28;k:3-7;z@100|200 | Książka kosztuje {c} zł. Kupiono {k} takich książek i zapłacono banknotem {z} zł. Ile wynosi reszta (zł)? | z-c*k | | z>c*k&&k>4 | 1
+a:120-280;b:2-4 | Rowerzysta jechał {b} dni po {a} km dziennie, a ostatniego dnia o 30 km mniej. Ile kilometrów przejechał przez {b+1} dni? | a*b+a-30 | | | 2
+n:24-32;k:3-4 | W klasie jest {n} uczniów. {F(1,k)} z nich ma psa… Ilu uczniów ma psa? | n/k | | n%k==0 | 1
+
+## Wielokrotności i dzielniki
+a:3-15;m:20-100 | Podaj najmniejszą wielokrotność liczby {a} większą od {m}. | (Math.floor(m/a)+1)*a | | | 0
+a:2-12;k:2-12 | Czy {a} jest dzielnikiem liczby {a*k}? | Y:1 | | | 0
+a:3-9;k:2-12;r:1-8 | Czy {a} jest dzielnikiem liczby {a*k+r}? | Y:0 | | r<a | 0
+n@6|8|10|12|15|16|18|20|24|28|30|36 | Ile dzielników ma liczba {n}? | [...Array(n)].filter((_,i)=>n%(i+1)==0).length | Wypisz dzielniki parami. | | 1
+a:3-9;m:30-90 | Ile jest wielokrotności liczby {a} mniejszych od {m} (większych od zera)? | Math.floor((m-1)/a) | | | 2
+n:20-40 | Uczniów {n}-osobowej klasy można ustawić w równe rzędy. Ile jest możliwości liczby uczniów w rzędzie (od 1 do {n})? | [...Array(n)].filter((_,i)=>n%(i+1)==0).length | Szukasz dzielników liczby {n}. | | 2
+a:4-9;b:4-9 | Autobus A odjeżdża co {a} minut, a autobus B co {b} minut. Oba odjechały teraz. Po ilu minutach znów odjadą razem? | lcm(a,b) |  | (a!=b)&&g5(a)&&g5(b) | 2
+
+## Cechy podzielności
+n:100-999 | Czy liczba {n} jest podzielna przez 3? | Y:n%3==0 | Suma cyfr musi dzielić się przez 3. | | 0
+n:100-999 | Czy liczba {n} jest podzielna przez 9? | Y:n%9==0 | Suma cyfr musi dzielić się przez 9. | | 1
+n:100-9999 | Czy liczba {n} jest podzielna przez 4? | Y:n%4==0 | Liczba z dwóch ostatnich cyfr musi dzielić się przez 4. | | 1
+n:10-9999 | Czy liczba {n} jest podzielna przez 5? | Y:n%5==0 | Ostatnia cyfra: 0 lub 5. | | 0
+a:1-9;b:1-9 | Jaką cyfrę wpisać w miejsce kratki, żeby liczba {a}□{b} była podzielna przez 3? Podaj najmniejszą możliwość. | (3-(a+b)%3)%3 | Suma cyfr ma dzielić się przez 3. | | 2
+a:10-99 | Jaka jest najmniejsza liczba większa od {a*10}, podzielna przez 4? | Math.floor(a*10/4)*4+4 | | | 2
+
+## Liczby pierwsze i złożone
+n@2|3|5|7|11|13|17|19|23|29|31|37|41|43|47 | Czy liczba {n} jest pierwsza? | Y:1 | Liczba pierwsza ma dokładnie dwa dzielniki. | | 0
+n@4|6|9|15|21|25|27|33|35|39|49|51|57|91 | Czy liczba {n} jest pierwsza? | Y:0 | Spróbuj podzielić przez 2, 3, 5, 7. | | 1
+a:10-40 | Podaj najmniejszą liczbę pierwszą większą od {a}. | (()=>{let x=a+1;for(;;x++){let p=x>1;for(let i=2;i*i<=x;i++)if(x%i==0)p=false;if(p)return x}})() | | | 1
+a:2-20 | Ile jest liczb pierwszych mniejszych od {a*5}? | [...Array(a*5)].filter((_,x)=>{if(x<2)return false;for(let i=2;i*i<=x;i++)if(x%i==0)return false;return true}).length | | | 2
+- | Czy 1 jest liczbą pierwszą? | Y:0 | 1 ma tylko jeden dzielnik. | | 1
+
+## Rozkład na czynniki pierwsze
+p@2|3|5;q@2|3|5|7;r@2|3|5|7 | Rozłóż na czynniki pierwsze: <b>{p*q*r} = {Math.min(p,q,r)} · ? · …</b> Podaj największy czynnik. | Math.max(p,q,r) | | | 1
+p@2|3;q@2|3|5;r@5|7|11 | Ile czynników pierwszych (licząc powtórzenia) ma liczba {p*q*r}? | 3 | | | 2
+k:2-6 | Rozłóż {2**k} na czynniki pierwsze. Ile razy występuje czynnik 2? | k | | | 0
+a@12|18|20|28|30|45|50|63|75 | Jaki jest najmniejszy czynnik pierwszy liczby {a}? | [2,3,5,7].find(x=>a%x==0) | | | 0
+
+## NWD i NWW
+a:2-9;b:2-9;k:2-6 | Oblicz NWD({a*k}, {b*k}). | k*gcd(a,b) | | gcd(a,b)==1 | 1
+a:2-12;b:2-12 | Oblicz NWW({a}, {b}). | lcm(a,b) | | a!=b | 1
+k:3-9;a:2-5;b:2-5 | Z {a*k} czerwonych i {b*k} białych róż chcemy zrobić jak najwięcej jednakowych bukietów (z wszystkich róż). Ile bukietów powstanie? | k | | gcd(a,b)==1&&a!=b | 2
+a@4|6|8|10|12;b@6|9|10|15 | Kubeczki sprzedaje się po {a}, a talerzyki po {b} sztuk. Ile najmniej sztuk każdego trzeba kupić, żeby było ich tyle samo? | lcm(a,b) |  | (a!=b)&&g5(b) | 2
+
+## Ułamki i liczby mieszane
+w:1-5;d:2-9;n:1-8 | Zamień {M(w,n,d)} na ułamek niewłaściwy. | F:w*d+n,d | | n<d | 0
+d:2-9;n:10-50 | Zamień {F(n,d)} na liczbę mieszaną. | F:n,d | | n%d>0 | 1
+w:1-4;d@2|4;n:1-3 | Ile ćwierćlitrowych kubków napełnimy {M(w,n,d)} l soku? | (w*d+n)*4/d | | n<d | 2
+
+## Ułamek jako iloraz
+a:1-9;b:2-9 | Zapisz iloraz {a} : {b} w postaci ułamka. | F:a,b | | | 0
+k:2-9;n:1-12 | {n} pizz podzielono po równo na {k} osób… Jaką część pizzy dostała każda osoba? | F:n,k |  | (n%k>0)&&g5(k) | 1
+k:3-8;n:2-9 | {n} m taśmy pocięto na {k} równych części. Ile metrów ma każda część? | F:n,k | | n%k>0 | 1
+
+## Skracanie i rozszerzanie ułamków
+d:2-9;n:1-8;k:2-6 | Skróć ułamek {F(n*k,d*k)} jak najbardziej. | F:n,d | | n<d&&gcd(n,d)==1 | 0
+d:2-9;n:1-8;k:2-6 | Rozszerz ułamek {F(n,d)} do mianownika {d*k}. Podaj licznik. | n*k | | n<d | 0
+m@20|24|30|36|40|60;n:1-59 | Skróć ułamek {F(n,m)} jak najbardziej. | F:n,m | | n<m&&gcd(n,m)>1 | 1
+k@15|20|30|45 | Jaką częścią godziny jest {k} {pl(k,'minuta','minuty','minut')}? Podaj ułamek nieskracalny. | F:k,60 |  |  | 2
+
+## Porównywanie ułamków
+a:1-8;b:2-9;c:1-8;e:2-9 | Wstaw znak:<br><b>{F(a,b)} … {F(c,e)}</b> | #{a*e<c*b?'<':a*e>c*b?'>':'='} ~ {a*e<c*b?'>':'<'} ~ {a*e==c*b?'<':'='} | Sprowadź do wspólnego mianownika. | a<b&&c<e&&b!=e | 1
+
+## Dodawanie i odejmowanie ułamków
+d:3-12;a:1-11;b:1-11 | <b>{F(a,d)} + {F(b,d)} = ?</b> | F:a+b,d | | a<d&&b<d | 0
+d:3-9;w:2-5;v:1-3;a:1-8;b:1-8 | <b>{M(w,a,d)} − {M(v,b,d)} = ?</b> | F:(w-v)*d+a-b,d | | a<d&&b<d&&w>v | 2
+d:3-9;w:2-5;a:1-8 | <b>{w} − {F(a,d)} = ?</b> | F:w*d-a,d | | a<d | 1
+
+## Dodawanie i odejmowanie (różne mianowniki)
+a:1-4;b@2|3|4|5;c:1-4;e@2|3|4|6|8 | <b>{F(a,b)} + {F(c,e)} = ?</b> | F:a*e+c*b,b*e | Wspólny mianownik: {lcm(b,e)}. | a<b&&c<e&&b!=e | 1
+a:1-4;b@2|3|4|5;c:1-4;e@2|3|4|6|8 | <b>{F(a,b)} − {F(c,e)} = ?</b> | F:a*e-c*b,b*e | | a<b&&c<e&&b!=e&&a*e>c*b | 1
+a:1-3;b@4|5|6|8 | Ola przeczytała w poniedziałek {F(1,2)} książki, a we wtorek {F(a,b)}. Jaką część książki przeczytała w te dwa dni? | F:b+2*a,2*b | | 2*a<b | 2
+a:1-3;b@4|6|8 | Z całego tortu zjedzono {F(1,3)} i {F(a,b)}. Jaka część tortu została? | F:3*b-b-3*a,3*b | | 3*a+b<3*b | 2
+
+## Mnożenie ułamków przez liczby naturalne
+d:3-12;n:1-11;m:2-9 | <b>{F(n,d)} · {m} = ?</b> | F:n*m,d | | n<d | 0
+d@4|5|8|10;n:1-9;m:3-8 | Jedna szklanka mieści {F(n,d)} l. Ile litrów mieści {m} takich szklanek? | F:n*m,d | | n<d&&m>4 | 1
+w:1-3;d:3-6;n:1-5;m:2-5 | <b>{M(w,n,d)} · {m} = ?</b> | F:(w*d+n)*m,d | | n<d | 2
+
+## Ułamek liczby
+k@2|3|4|5|6|8|10;x:2-12;n:1-9 | Oblicz {F(n,k)} liczby {x*k}. | n*x | {x*k} : {k} · {n} | n<k | 0
+k@3|4|5;x:5-12;n:1-4 | W klasie jest {x*k} uczniów. {F(n,k)} z nich dojeżdża autobusem. Ilu uczniów dojeżdża autobusem? | n*x | | n<k | 1
+k@2|3|4;z:4-20 | Kurtka kosztowała {k*z*10} zł. Cenę obniżono o {F(1,k)}. Ile kosztuje teraz (zł)? | k*z*10-z*10 | Obniżka to {F(1,k)} z {k*z*10}. | | 2
+h@2|3|4|6 | Ile minut to {F(1,h)} godziny? | 60/h | | | 1
+
+## Mnożenie ułamków
+a:1-8;b:2-9;c:1-8;e:2-9 | <b>{F(a,b)} · {F(c,e)} = ?</b> | F:a*c,b*e | Licznik razy licznik, mianownik razy mianownik. | a<b&&c<e | 0
+a:1-4;b@2|3|4|5 | Działka ma wymiary {F(a,b)} km na {F(1,2)} km. Jakie ma pole (km²)? | F:a,2*b | | a<b | 1
+w:1-3;d:2-5;n:1-4;e:2-5 | <b>{M(w,n,d)} · {F(1,e)} = ?</b> | F:w*d+n,d*e | | n<d | 2
+
+## Dzielenie ułamków przez liczby naturalne
+d:2-9;n:1-8;m:2-6 | <b>{F(n,d)} : {m} = ?</b> | F:n,d*m | | n<d | 0
+d@2|3|4;n:1-3;m:2-4 | {F(n,d)} kg cukierków rozdzielono równo na {m} torebki. Ile kg jest w jednej torebce? | F:n,d*m | | n<d | 1
+w:1-4;d:2-5;n:1-4;m:2-5 | <b>{M(w,n,d)} : {m} = ?</b> | F:w*d+n,d*m | | n<d | 2
+
+## Dzielenie ułamków
+a:1-8;b:2-9;c:1-8;e:2-9 | <b>{F(a,b)} : {F(c,e)} = ?</b> | F:a*e,b*c | Pomnóż przez odwrotność dzielnika. | a<b&&c<e | 0
+d@2|3|4|5|8;n:2-9 | Ile kawałków długości {F(1,d)} m można odciąć od taśmy długości {n} m? | n*d | {n} : {F(1,d)} = {n} · {d} | | 1
+w:1-3;d:2-4;n:1-3;e@2|3|4 | <b>{M(w,n,d)} : {F(1,e)} = ?</b> | F:(w*d+n)*e,d | | n<d | 2
+
+## Ułamki w zadaniach
+k@3|4|5;x:4-10 | Mama upiekła {k*x} pierogów. {F(1,k)} z nich zjedzono na obiad. Ile pierogów zostało? | k*x-x | | | 0
+k@2|3|4;x:3-9 | Wycieczka ma {k*x} km. Pierwszego dnia przejechano {F(1,k)} trasy. Ile kilometrów zostało? | k*x-x | | | 1
+a:1-3;b@4|5|6 | Kasia wydała {F(a,b)} kieszonkowego na książkę i {F(1,b)} na lody. Jaka część kieszonkowego jej została? | F:b-a-1,b | | a+1<b | 1
+k@3|4;x:5-12 | Na parkingu stoi {k*x} samochodów, z czego {F(1,k)} to samochody czerwone, a połowa pozostałych – białe. Ile jest białych samochodów? | (k*x-x)/2 |  | ((k*x-x)%2==0)&&g5(k*x) | 2
+
+## Kąty i ich rodzaje
+a:5-85 | Kąt ma {a}°. Jaki to kąt? | #ostry ~ prosty ~ rozwarty ~ półpełny | | | 0
+a:91-179 | Kąt ma {a}°. Jaki to kąt? | #rozwarty ~ ostry ~ prosty ~ półpełny | | | 0
+a:181-359 | Kąt ma {a}°. Jaki to kąt? | #wklęsły ~ rozwarty ~ półpełny ~ pełny | Kąt wklęsły jest większy od 180°. | | 2
+a:10-80;b:10-80 | Suma dwóch kątów ostrych {a}° i {b}°. Czy powstały kąt jest rozwarty? | Y:a+b>90&&a+b<180 | | a+b!=90 | 1
+
+## Kąty przyległe i wierzchołkowe
+a:15-165 | Jeden z kątów przyległych ma {a}°. Ile stopni ma drugi? | 180-a | Kąty przyległe dają razem 180°. | | 0
+a:15-165 | Kąty wierzchołkowe: jeden ma {a}°. Ile stopni ma drugi? | a | Kąty wierzchołkowe są równe. | | 0
+a:20-80 | Dwie proste przecinają się. Jeden z kątów ma {a}°. Ile stopni ma kąt do niego przyległy? | 180-a | | | 1
+k:2-5;x:10-35 | Jeden z kątów przyległych jest {k} razy większy od drugiego. Ile stopni ma mniejszy? | 180/(k+1) | Razem {k+1} równe części dają 180°. | 180%(k+1)==0 | 2
+
+## Rodzaje trójkątów
+a:50-85;b:50-85 | Trójkąt ma kąty {a}°, {b}° i {180-a-b}°. Jaki to trójkąt? | #ostrokątny ~ prostokątny ~ rozwartokątny | | 180-a-b<90&&180-a-b>0 | 0
+a:20-70 | Trójkąt ma kąty 90°, {a}° i {90-a}°. Jaki to trójkąt? | #prostokątny ~ ostrokątny ~ rozwartokątny | | | 0
+a:100-150;b:5-30 | Trójkąt ma kąty {a}°, {b}° i {180-a-b}°. Jaki to trójkąt? | #rozwartokątny ~ ostrokątny ~ prostokątny | | 180-a-b>0 | 0
+a:3-12 | Trójkąt ma wszystkie boki po {a} cm. Jaki to trójkąt? | #równoboczny ~ różnoboczny ~ prostokątny | | | 0
+a:3-12;b:3-12 | Trójkąt ma boki {a} cm, {a} cm i {b} cm. Ile centymetrów ma obwód? | 2*a+b | | b<2*a&&a!=b | 1
+
+## Kąty w trójkącie
+a:30-80;b:30-80 | Dwa kąty trójkąta mają {a}° i {b}°. Ile stopni ma trzeci kąt? | 180-a-b | Suma kątów trójkąta to 180°. | | 0
+a:20-70 | W trójkącie prostokątnym jeden z kątów ostrych ma {a}°. Ile stopni ma drugi? | 90-a | | | 1
+a:30-80:2 | Trójkąt równoramienny ma kąt między ramionami {a}°. Ile stopni ma każdy kąt przy podstawie? | (180-a)/2 | | | 2
+a:20-80 | Trójkąt równoramienny ma kąt przy podstawie {a}°. Ile stopni ma kąt między ramionami? | 180-2*a | | | 2
+- | Ile stopni ma każdy kąt trójkąta równobocznego? | 60 | | | 0
+
+## Czworokąty
+a:40-85 | W równoległoboku jeden kąt ma {a}°. Ile stopni ma kąt sąsiedni? | 180-a | | | 1
+a:40-85 | W rombie jeden kąt ma {a}°. Ile stopni ma kąt do niego przeciwległy? | a | | | 1
+a:3-12 | Romb ma bok {a} cm. Ile centymetrów ma jego obwód? | 4*a | | | 0
+- | Czy każdy kwadrat jest rombem? | Y:1 | | | 0
+- | Czy każdy romb jest kwadratem? | Y:0 | | | 0
+- | Czy przekątne rombu są prostopadłe? | Y:1 | | | 1
+a:3-12;b:3-12 | Trapez równoramienny ma podstawy {a+b} cm i {a} cm oraz ramiona po {b} cm. Ile cm ma obwód? | 2*a+3*b | | | 2
+
+## Kąty w czworokącie
+a:60-120;b:60-120;c:60-120 | Trzy kąty czworokąta mają {a}°, {b}° i {c}°. Ile stopni ma czwarty? | 360-a-b-c | Suma kątów czworokąta to 360°. | 360-a-b-c>20&&360-a-b-c<170 | 0
+a:40-80 | W trapezie kąty przy jednym ramieniu: jeden ma {a}°. Ile stopni ma drugi? | 180-a | | | 2
+a:50-80 | W deltoidzie dwa równe kąty mają po {a}°, a trzeci 90°. Ile stopni ma czwarty? | 270-2*a | | | 2
+
+## Oś symetrii
+f@kwadrat|prostokąt|trójkąt równoboczny|romb|koło|odcinek | Ile osi symetrii ma {f}? | #{({'kwadrat':'4','prostokąt':'2','trójkąt równoboczny':'3','romb':'2','koło':'nieskończenie wiele','odcinek':'2'})[f]} ~ 1 ~ {f=='kwadrat'?'2':'4'} ~ 0 | | | 1
+- | Ile osi symetrii ma trójkąt równoramienny (nie równoboczny)? | 1 | | | 0
+- | Ile osi symetrii ma litera H? | 2 | | | 1
+- | Ile osi symetrii ma litera A? | 1 | | | 0
+- | Ile osi symetrii ma litera F? | 0 | | | 1
+k:5-8 | Ile osi symetrii ma {['','','','','','pięciokąt','sześciokąt','siedmiokąt','ośmiokąt'][k]} foremny? | k | | | 2
+
+## Zapisywanie ułamków dziesiętnych
+n:1-99 | Zapisz {F(n,100)} w postaci ułamka dziesiętnego. | n/100 | | | 0
+w:1-9;n:1-999 | Zapisz {M(w,n,1000)} w postaci ułamka dziesiętnego. | w+n/1000 | | | 1
+c:1-9;d:1-9 | Zapisz liczbę: <b>{c} całe i {d} setnych</b>. | c+d/100 | | | 1
+n:1001-9999 | Jaka cyfra stoi na miejscu tysięcznych w liczbie {fmt(n/1000)}? | n%10 | | n%10>0 | 2
+
+## Dodawanie i odejmowanie dziesiętnych
+a:105-995;b:105-995 | <b>{fmt(a/100)} + {fmt(b/100)} = ?</b> | (a+b)/100 | | | 0
+a:5-9;b:105-495 | <b>{a} − {fmt(b/100)} = ?</b> | a-b/100 | | | 1
+a:1050-4990:5;b:250-990:5 | Ola miała {zl(a/100)}. Kupiła słodycze za {zl(b/100)}. Ile złotych jej zostało? | (a-b)/100 | | | 1
+a:1200-9999;b:120-999 | Oblicz pisemnie. | C:a/100,'+',b/1000 | | | 2
+a:3000-9999;b:1200-2999 | Oblicz pisemnie. | C:a/100,'−',b/100 | | | 2
+
+## Mnożenie i dzielenie przez 10, 100, 1000
+a:11-999;k@10|100|1000 | <b>{fmt(a/100)} · {k} = ?</b> | a*k/100 | Przesuń przecinek w prawo o tyle miejsc, ile zer ma mnożnik. | | 0
+a:11-999;k@10|100 | <b>{fmt(a/10)} : {k} = ?</b> | a/10/k | Przesuń przecinek w lewo. | | 1
+a:15-95 | Jeden długopis kosztuje {zl(a/10)}. Ile kosztuje 100 takich długopisów (zł)? | a*10 | | | 1
+a:12-95 | 1000 jednakowych gwoździ waży {a} kg. Ile kilogramów waży jeden gwóźdź? | a/1000 | | | 2
+
+## Mnożenie dziesiętnych
+a:11-99;b:2-9 | <b>{fmt(a/10)} · {b} = ?</b> | a*b/10 | | | 0
+a:2-9;b:2-9 | <b>0,{a} · 0,{b} = ?</b> | a*b/100 | Ile cyfr po przecinku razem? | | 1
+a:15-95:5;b:2-8 | Kilogram jabłek kosztuje {zl(a/10)}. Ile kosztuje {b} kg (zł)? | a*b/10 | | | 1
+a:11-49;b:11-49 | <b>{fmt(a/10)} · {fmt(b/10)} = ?</b> | a*b/100 | | | 2
+a:12-45;b:12-45 | Pokój ma wymiary {fmt(a/10)} m × {fmt(b/10)} m. Jakie ma pole (m²)? | a*b/100 | | | 2
+
+## Dzielenie dziesiętnych
+b:2-9;q:11-99 | <b>{fmt(b*q/10)} : {b} = ?</b> | q/10 | | | 0
+b:2-9;q:2-30 | <b>{fmt(b*q/10)} : 0,{b} = ?</b> | q | Pomnóż obie liczby przez 10. | | 1
+k:3-8;c:105-495:5 | Za {k} {pl(k,'zeszyt','jednakowe zeszyty','jednakowych zeszytów')} zapłacono {zl(k*c/100)}. Ile kosztuje jeden zeszyt (zł)? | c/100 | | | 1
+b:2-9;q:2-20 | Ile butelek po 0,{b} l napełnimy {fmt(b*q/10)} l soku? | q | | | 2
+
+## Zaokrąglanie dziesiętnych
+x:1001-9999 | Zaokrąglij {fmt(x/1000)} do części setnych. | Math.round(x/10)/100 | | x%10!=5 | 0
+x:101-999 | Zaokrąglij {fmt(x/100)} do całości. | Math.round(x/100) | | x%100!=50 | 0
+x:1001-9999 | Zaokrąglij {fmt(x/1000)} do części dziesiątych. | Math.round(x/100)/10 | | x%100!=50 | 1
+a:205-995:5;k:3-7 | Za {k} batony zapłacono {zl(a/100)}. Ile kosztuje jeden baton? Wynik zaokrąglij do groszy (zł). | Math.round(a/k)/100 | | a%k!=0 | 2
+
+## Zamiana na ułamek dziesiętny
+d@2|4|5|20|25|50;n:1-9 | Zamień {F(n,d)} na ułamek dziesiętny. | n/d | Rozszerz do mianownika 10, 100 lub 1000. | n<d | 0
+n:1-7 | Zamień {F(n,8)} na ułamek dziesiętny. | n/8 | | n%2==1 | 2
+w:1-5;d@2|4|5 | Zamień {M(w,1,d)} na ułamek dziesiętny. | w+1/d | | | 1
+
+## Procenty a ułamki
+p@10|20|25|50|75|5 | Zapisz {p}% w postaci ułamka nieskracalnego. | F:p,100 | Procent to setna część. | | 0
+p:1-99 | Zapisz {p}% jako ułamek dziesiętny. | p/100 | | | 0
+n:1-9 | Zapisz {fmt(n/10)} w procentach (podaj liczbę). | n*10 | | | 1
+d@2|4|5|10|20|25;n:1-3 | Jakim procentem jest {F(n,d)}? (podaj liczbę) | n*100/d | | n<d | 1
+k:3-9;n@20|40|60|80 | W klasie jest {k*5} uczniów, z czego {n}% to dziewczynki. Ile jest dziewczynek? | k*5*n/100 | | | 2
+
+## Dziesiętne w zadaniach
+c:25-99;k:2-5 | Bilet kosztuje {zl(c/10)}. Ile kosztują {k} bilety (zł)? | c*k/10 | | | 0
+z@20|50;a:115-890:5;b:115-890:5 | Kupiono chleb za {zl(a/100)} i masło za {zl(b/100)}. Ile reszty wydano z banknotu {z} zł? | z-(a+b)/100 | | (a+b)<z*100 | 1
+s:115-485:5;d:3-6 | Ewa codziennie przebiega {fmt(s/100)} km. Ile kilometrów przebiegnie w ciągu {d} dni? | s*d/100 | | | 1
+a:105-495:5;k:2-4 | Wstążkę długości {fmt(a*k/100)} m podzielono na {k} równe części. Ile metrów ma każda? | a/100 | | | 2
+
+## Pole prostokąta i kwadratu
+a:3-25;b:3-25 | Oblicz pole prostokąta o bokach {a} cm i {b} cm (cm²). | a*b | | | 0
+a:3-9;b:3-9 | Prostokąt o bokach {a} dm i {b*10} cm. Oblicz jego pole w cm². | a*10*b*10 | Zamień jednostki na te same. | | 2
+a:4-12;b:4-12 | Pole prostokąta to {a*b} m², a jeden bok ma {a} m. Ile metrów ma obwód? | 2*(a+b) | | | 2
+
+## Jednostki pola
+x:2-9 | <b>{x} cm² = ? mm²</b> | x*100 | 1 cm² = 100 mm². | | 0
+x:2-9 | <b>{x} m² = ? dm²</b> | x*100 | | | 0
+x:2-9 | <b>{x} ha = ? a</b> | x*100 | 1 ha = 100 a. | | 1
+x:2-9 | <b>{x} a = ? m²</b> | x*100 | | | 1
+x:2-9 | <b>{x} m² = ? cm²</b> | x*10000 | 1 m² = 10 000 cm². | | 2
+a:100-500:50;b:100-400:50 | Działka ma wymiary {a} m × {b} m. Ile to hektarów? | a*b/10000 | 1 ha = 10 000 m². | | 2
+
+## Pole równoległoboku i trapezu
+a:3-15;h:2-12 | Równoległobok ma bok {a} cm i wysokość na ten bok {h} cm. Oblicz pole (cm²). | a*h | P = a · h | | 0
+a:4-16;b:2-12;h:2-10 | Trapez ma podstawy {a} cm i {b} cm oraz wysokość {h} cm. Oblicz pole (cm²). | (a+b)*h/2 | P = (a + b) · h : 2 | (a+b)*h%2==0 | 1
+a:4-16;b:2-12;h:2-10 | Działka ma kształt trapezu o podstawach {a} m i {b} m i wysokości {h} m. Ile m² ma działka? | (a+b)*h/2 | | (a+b)*h%2==0 | 1
+a:3-12;h:2-12 | Pole równoległoboku wynosi {a*h} cm², a bok {a} cm. Ile wynosi wysokość opuszczona na ten bok (cm)? | h | | | 2
+
+## Pole rombu
+e:2-16;f:2-16 | Przekątne rombu mają {e} cm i {f} cm. Oblicz pole (cm²). | e*f/2 | P = e · f : 2 | e*f%2==0 | 0
+a:3-12;h:2-10 | Romb ma bok {a} cm i wysokość {h} cm. Oblicz pole (cm²). | a*h | | h<a | 1
+e:4-16:2 | Latawiec ma kształt rombu o przekątnych {e} dm i {e+4} dm. Ile dm² papieru potrzeba? | e*(e+4)/2 | | | 2
+
+## Pole trójkąta
+a:2-16;h:2-12 | Trójkąt ma podstawę {a} cm i wysokość {h} cm. Oblicz pole (cm²). | a*h/2 | P = a · h : 2 | a*h%2==0 | 0
+a:3-12;b:3-12 | Trójkąt prostokątny ma przyprostokątne {a} cm i {b} cm. Oblicz pole (cm²). | a*b/2 | | a*b%2==0 | 1
+a:2-12;h:2-12 | Pole trójkąta wynosi {a*h/2} cm², a podstawa {a} cm. Jaka jest wysokość (cm)? | h | | a*h%2==0 | 2
+a:3-9 | Kwadrat o boku {a*2} cm przecięto przekątną. Jakie pole ma każdy z trójkątów (cm²)? | 2*a*a | | | 1
+
+## Liczby ujemne
+t:1-15 | Termometr pokazuje {t} stopni poniżej zera. Zapisz tę temperaturę liczbą. | -t |  | g5(t) | 0
+a:-15--1;k:2-9 | Jaka liczba leży na osi o {k} jednostek na prawo od {a}? | a+k | | | 1
+a:1-20 | Jaka liczba jest przeciwna do {a}? | -a | | | 0
+a:-20--1 | Jaka liczba jest przeciwna do {a}? | -a | | | 0
+t:2-9;k:3-12 | Rano było −{t}°C, a w południe temperatura wzrosła o {k} stopni. Ile stopni było w południe? | k-t |  | g5(k) | 2
+
+## Porównywanie liczb całkowitych
+a:-20-20;b:-20-20 | Wstaw znak:<br><b>{a} … {b}</b> | #{a<b?'<':'>'} ~ {a<b?'>':'<'} ~ = | Większa liczba leży na osi bardziej na prawo. | a!=b | 0
+a:-15--1;b:-15--1;c:-15--1 | Która z liczb {a}, {b}, {c} jest największa? | Math.max(a,b,c) | | a!=b&&b!=c&&a!=c | 1
+a:1-9 | Ile liczb całkowitych leży między −{a} a {a} (bez tych liczb)? | 2*a-1 | | | 2
+
+## Dodawanie i odejmowanie całkowitych
+a:-15-15;b:-15-15 | <b>{a} + {b<0?'('+fmt(b)+')':b} = ?</b> | a+b | | b!=0 | 0
+a:-15-15;b:-15-15 | <b>{a} − {b<0?'('+fmt(b)+')':b} = ?</b> | a-b | Odjąć liczbę to dodać przeciwną. | b!=0 | 1
+t:-10--1;k:2-12 | W nocy było {t}°C, a w dzień o {k} stopni cieplej. Ile stopni było w dzień? | t+k |  | g5(k) | 1
+a:2-9;b:10-25 | Winda jechała z {a}. piętra w dół o {b} pięter. Na które piętro dojechała (parter = 0)? | a-b |  | g5(b) | 2
+
+## Mnożenie i dzielenie całkowitych
+a:-9-9;b:-9-9 | <b>{a} · {b<0?'('+fmt(b)+')':b} = ?</b> | a*b | | a!=0&&b!=0 | 0
+k:-9--2;q:-9-9 | <b>{k*q} : ({k}) = ?</b> | q | | q!=0 | 1
+a:-5--2 | <b>({a})<sup>2</sup> = ?</b> | a*a | | | 1
+a:-5--2;b:2-5;c:-4--1 | <b>{a} · {b} · ({c}) = ?</b> | a*b*c | | | 2
+
+## Prostopadłościan
+a:2-9;b:2-9;c:2-9 | Prostopadłościan ma wymiary {a} cm, {b} cm i {c} cm. Oblicz objętość (cm³). | a*b*c | | | 0
+a:2-9;b:2-9;c:2-9 | Ile centymetrów drutu potrzeba na szkielet prostopadłościanu {a} cm × {b} cm × {c} cm? | 4*(a+b+c) | | | 1
+a:2-6;b:2-6;c:2-6 | Ile dm² tektury potrzeba na pudełko {a} dm × {b} dm × {c} dm (z pokrywą)? | 2*(a*b+b*c+a*c) | | | 2
+a:2-5 | Ile sześcianów o krawędzi 1 cm zmieści się w sześcianie o krawędzi {a*2} cm? | 8*a**3 | | | 2

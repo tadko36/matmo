@@ -1,0 +1,282 @@
+# 7
+
+## Działania na ułamkach
+a:1-4;b@3|5|6|8;c:1-4;e@2|4|9|10 | <b>{F(a,b)} + {F(c,e)} = ?</b> | F:a*e+c*b,b*e | | a<b&&c<e&&b!=e | 0
+w:1-3;a:1-3;b@3|4|5;c:1-3;e@2|3|4 | <b>{M(w,a,b)} − {F(c,e)} = ?</b> | F:(w*b+a)*e-c*b,b*e | | a<b&&c<e | 1
+a:1-5;b@2|3|4|6;c:2-9 | <b>{F(a,b)} · {c} − {F(a,b)} = ?</b> | F:a*(c-1),b | Wyłącz {F(a,b)} przed nawias. | a<b | 1
+w:1-3;a:1-3;b@2|3|4;x:2-9 | <b>{M(w,a,b)} · 0,{x} = ?</b> | F:(w*b+a)*x,b*10 | 0,{x} = {F(x,10)} | a<b | 2
+a:1-3;b@2|4|5 | <b>({F(a,b)} − 0,1) : {F(1,2)} = ?</b> | F:2*(10*a-b),10*b | | a<b | 2
+
+## Ułamki zwykłe i dziesiętne
+n:1-19;d@2|4|5|20|25 | Zamień {F(n,d)} na ułamek dziesiętny. | n/d | | n<d&&gcd(n,d)==1 | 0
+x:1-99 | Zamień {fmt(x/100)} na ułamek nieskracalny. | F:x,100 | | x%10!=0 | 0
+w:1-5;n:1-7;d@8|4|5 | Zamień {M(w,n,d)} na ułamek dziesiętny. | w+n/d | | n<d | 1
+x:1-9;y:1-9 | <b>{fmt(x/10)} + {F(y,4)} = ?</b> (podaj ułamek dziesiętny) | x/10+y/4 | {F(y,4)} = {fmt(y/4)} | y<4 | 1
+x:1-99;n:1-3;d@4|5|8 | <b>{fmt(x/100)} · {F(n,d)} = ?</b> (ułamek dziesiętny) | x*n/d/100 | | n<d&&(x*n*1000/d/100)%1==0 | 2
+
+## Rozwinięcia dziesiętne
+n:1-8;d@3|9|11|6 | Jakie rozwinięcie dziesiętne ma {F(n,d)}? | #nieskończone okresowe ~ skończone ~ nie ma rozwinięcia | | n<d&&gcd(n,d)==1 | 0
+n:1-19;d@2|4|5|8|20|25 | Jakie rozwinięcie dziesiętne ma {F(n,d)}? | #skończone ~ nieskończone okresowe ~ nie ma rozwinięcia | Mianownik ma tylko dzielniki 2 i 5. | n<d&&gcd(n,d)==1 | 1
+n:1-8 | Zapisz {F(n,9)} jako ułamek okresowy. | #0,({n}) ~ 0,{n} ~ 0,0({n}) ~ {n},9 | | | 1
+k:1-30 | Jaka cyfra stoi na {k}. miejscu po przecinku w rozwinięciu 0,(36)? | k%2?3:6 | | | 2
+a:1-9 | Zapisz 0,({a}) w postaci ułamka zwykłego. | F:a,9 | | a!=3&&a!=6 | 2
+
+## Przybliżenia
+x:1001-9999 | Zaokrąglij {fmt(x/1000)} do części setnych. | Math.round(x/10)/100 | | x%10!=5 | 0
+n:1-8;d@3|6|7|9|11 | Zaokrąglij {F(n,d)} do części dziesiątych. | Math.round(n/d*10)/10 | | n<d&&gcd(n,d)==1 | 1
+n:1-8;d@3|7|9|11 | Zaokrąglij {F(n,d)} do części setnych. | Math.round(n/d*100)/100 | | n<d&&gcd(n,d)==1 | 2
+a:12-99;b:12-99 | Oszacuj (zaokrąglając do dziesiątek): <b>{a*10+5-1} · {b}</b> ≈ ? | Math.round((a*10+4)/10)*10*Math.round(b/10)*10 | | b%10!=5 | 2
+
+## Procent liczby
+p@10|20|25|50|5;x:2-20 | Oblicz {p}% liczby {x*20}. | x*20*p/100 | | | 0
+p@12|15|35|45|80;x:2-10 | Oblicz {p}% liczby {x*20}. | x*20*p/100 | | | 1
+p@120|150|200|250;x:2-9 | Oblicz {p}% liczby {x*10}. | x*10*p/100 | | | 2
+p@0.5|1.5|2.5;x:2-9 | Oblicz {fmt(p)}% liczby {x*200}. | x*2*p | | | 2
+
+## Liczba z jej procentu
+p@10|20|25|50;x:2-20 | {p}% pewnej liczby to {x*p/5}. Jaka to liczba? | x*20 | | | 0
+p@40|60|75|30;x:2-10 | {p}% pewnej liczby to {x*p/5}. Jaka to liczba? | x*20 | | | 1
+p@20|25|40;z:2-20 | Ola wydała {z*p} zł, co stanowiło {p}% jej oszczędności. Ile miała oszczędności (zł)? | z*100 | | | 1
+p@110|120|150;x:2-9 | {p}% liczby to {x*p/10}. Jaka to liczba? | x*10 | | | 2
+
+## Jakim procentem jest…
+b@20|25|40|50|200;a:1-39 | Jakim procentem liczby {b} jest liczba {a}? (podaj liczbę) | a*100/b | | a<b&&(a*100/b)%1==0 | 0
+n:20-40;k:2-9 | W szkole jest {n*5} uczniów, a {n} z nich dojeżdża autobusem. Jaki to procent? (podaj liczbę) | 20 | | | 1
+a:2-9;b:2-9 | Jakim procentem liczby {a} jest liczba {a*b}? (podaj liczbę) | b*100 | | | 2
+
+## Podwyżki i obniżki
+p@10|20|25|30|40;z:2-20 | Cenę {z*10} zł obniżono o {p}%. Jaka jest nowa cena (zł)? | z*(100-p)/10 | | | 0
+p@5|10|15|20;z:2-20 | Cenę {z*20} zł podniesiono o {p}%. Jaka jest nowa cena (zł)? | z*(100+p)/5 | | | 0
+p@10|20|25|50;z:2-9 | Po obniżce o {p}% kurtka kosztuje {z*(100-p)} zł. Ile kosztowała przed obniżką (zł)? | z*100 | | | 2
+p@10|20|25;z:2-9 | Po podwyżce o {p}% bilet kosztuje {z*(100+p)/10} zł. Ile kosztował przed podwyżką (zł)? | z*10 | | | 2
+a:2-9;p@10|20 | Cena wzrosła z {a*100} zł do {a*(100+p)} zł. O ile procent wzrosła? (podaj liczbę) | p | | | 1
+
+## Procenty w praktyce
+k:2-9;p@2|3|4|5 | Wpłacono {k*1000} zł na lokatę oprocentowaną {p}% w skali roku. Ile wynoszą odsetki po roku (zł)? | k*10*p | | | 1
+n:5-20;p@23|8 | Cena netto towaru to {n*100} zł, VAT wynosi {p}%. Ile wynosi cena brutto (zł)? | n*(100+p) | | | 2
+m:20-80;p@5|10|15 | Wynagrodzenie {m*100} zł wzrosło o {p}%. O ile złotych wzrosło? | m*p | | | 0
+n:20-40;p@50|25|75 | Pojemnik mieści {n*4} l. Jest zapełniony w {p}%. Ile litrów w nim jest? | n*4*p/100 | | | 0
+
+## Kąty przyległe i wierzchołkowe
+a:10-170 | Kąt ma {a}°. Ile stopni ma kąt do niego przyległy? | 180-a | | | 0
+a:10-170 | Kąt ma {a}°. Ile stopni ma kąt do niego wierzchołkowy? | a | | | 0
+k:2-5 | Jeden z kątów przyległych jest {k} razy większy od drugiego. Ile stopni ma mniejszy? | 180/(k+1) | | 180%(k+1)==0 | 1
+d:10-80:10 | Jeden z kątów przyległych jest o {d}° większy od drugiego. Ile stopni ma większy? | (180+d)/2 | | | 2
+
+## Proste równoległe przecięte trzecią prostą
+a:20-160 | Proste równoległe przecięto trzecią prostą. Jeden z kątów ma {a}°. Ile stopni ma kąt odpowiadający mu? | a | | | 0
+a:20-160 | Proste równoległe przecięto trzecią prostą. Kąt ma {a}°. Ile stopni ma kąt naprzemianległy do niego? | a | | | 0
+a:20-160 | Proste równoległe przecięto trzecią prostą. Kąt ma {a}°. Ile ma kąt jednostronny (wewnętrzny, po tej samej stronie)? | 180-a | | | 1
+a:20-160 | Proste równoległe przecięte trzecią prostą tworzą 8 kątów. Jeden z nich ma {a}°. Ile wynosi suma wszystkich ośmiu? | 720 | | | 2
+
+## Kąty w trójkącie
+a:20-80;b:20-80 | Dwa kąty trójkąta mają {a}° i {b}°. Ile ma trzeci? | 180-a-b | | | 0
+a:30-80:2 | W trójkącie równoramiennym kąt przy podstawie ma {a}°. Ile ma kąt przy wierzchołku? | 180-2*a | | | 1
+a:20-80;b:20-80 | Kąty wewnętrzne trójkąta: {a}° i {b}°. Ile stopni ma kąt zewnętrzny przy trzecim wierzchołku? | a+b | Kąt zewnętrzny = suma dwóch pozostałych wewnętrznych. | a+b<170 | 2
+k:2-4 | Kąty trójkąta mają się jak 1 : {k} : {k+1}. Ile stopni ma największy kąt? | 180*(k+1)/(2*k+2) | | | 2
+
+## Nierówność trójkąta
+a:2-12;b:2-12;c:2-20 | Czy istnieje trójkąt o bokach {a}, {b}, {c}? | Y:a+b>c&&a+c>b&&b+c>a | Najdłuższy bok musi być krótszy od sumy dwóch pozostałych. | | 0
+a:3-9;b:3-9 | Trójkąt ma boki {a} cm i {b} cm. Ile wynosi największa możliwa długość trzeciego boku, jeśli jest liczbą całkowitą (cm)? | a+b-1 | | | 1
+a:3-9;b:3-9 | Trójkąt ma boki {a} cm i {b} cm. Ile wynosi najmniejsza możliwa długość trzeciego boku, jeśli jest liczbą całkowitą (cm)? | Math.abs(a-b)+1 | | | 2
+a:2-9 | Ile jest trójkątów równoramiennych o ramieniu {a} cm i podstawie będącej liczbą całkowitą (cm)? | 2*a-1 | | | 2
+
+## Przystawanie trójkątów
+- | Który zestaw danych na pewno wyznacza trójkąty przystające? | #trzy boki (bbb) ~ trzy kąty (kkk) ~ dwa boki i dowolny kąt ~ jeden bok | | | 0
+a:3-9;b:3-9;c:3-9 | Trójkąty ABC i KLM są przystające. |AB| = {a}, |BC| = {b}, |CA| = {c}. Jaki jest obwód KLM? | a+b+c | | a<b+c&&b<a+c&&c<a+b | 0
+a:20-80;b:20-80 | Trójkąt ABC ≅ KLM. ∢A = {a}°, ∢B = {b}°. Ile stopni ma ∢M? | 180-a-b | | | 1
+- | Czy dwa trójkąty o równych kątach zawsze są przystające? | Y:0 | | | 1
+
+## Jednostki pola
+a:2-9 | <b>{a} m² = ? cm²</b> | a*10000 | | | 0
+a:2-9 | <b>{a} ha = ? m²</b> | a*10000 | | | 0
+a:2-90 | <b>{a} a = ? m²</b> | a*100 | | | 1
+a:2-9 | <b>{a} km² = ? ha</b> | a*100 | | | 1
+a:5-95:5 | <b>{a} dm² = ? m²</b> | a/100 | | | 2
+
+## Pole trójkąta
+a:3-16;h:2-12 | Trójkąt ma podstawę {a} cm i wysokość {h} cm. Oblicz pole (cm²). | a*h/2 | | a*h%2==0 | 0
+a:3-12;b:3-12 | Trójkąt prostokątny ma przyprostokątne {a} cm i {b} cm. Oblicz pole (cm²). | a*b/2 | | a*b%2==0 | 0
+a:3-12;h:2-9 | Pole trójkąta to {a*h} cm², podstawa {2*a} cm. Oblicz wysokość (cm). | h | | | 1
+t:0-3;k:1-3;a=[3,5,6,8][t]*k;b=[4,12,8,15][t]*k;c=[5,13,10,17][t]*k | Trójkąt prostokątny ma boki {a}, {b}, {c} cm. Ile wynosi wysokość opuszczona na przeciwprostokątną (cm)? | a*b/c | h = a·b : c | (a*b*100/c)%1==0 | 2
+
+## Pola czworokątów
+a:3-15;h:2-12 | Równoległobok: podstawa {a} cm, wysokość {h} cm. Pole (cm²)? | a*h | | | 0
+e:2-14;f:2-14 | Romb ma przekątne {e} cm i {f} cm. Pole (cm²)? | e*f/2 | | e*f%2==0 | 0
+a:4-16;b:2-12;h:2-10 | Trapez: podstawy {a} cm i {b} cm, wysokość {h} cm. Pole (cm²)? | (a+b)*h/2 | | (a+b)*h%2==0&&a>b | 1
+a:5-12;b:2-8;h:2-10 | Pole trapezu to {(a+b)*h/2} cm², a podstawy mają {a} cm i {b} cm. Wysokość (cm)? | h | | (a+b)*h%2==0&&a>b | 2
+d:2-12 | Kwadrat ma przekątną {d} cm. Oblicz jego pole (cm²). | d*d/2 | Kwadrat to też romb. | d%2==0 | 2
+
+## Kąty w wielokątach
+n:4-10 | Ile wynosi suma kątów wewnętrznych {n}-kąta (w stopniach)? | (n-2)*180 | (n − 2) · 180° | | 0
+n@5|6|8|9|10|12 | Ile stopni ma kąt wewnętrzny {n}-kąta foremnego? | (n-2)*180/n | | | 1
+n@5|6|8|9|10|12 | Ile stopni ma kąt zewnętrzny {n}-kąta foremnego? | 360/n | | | 2
+s@720|900|1080|1440 | Suma kątów wielokąta wynosi {s}°. Ile ma boków? | s/180+2 | | | 2
+
+## Porównywanie liczb wymiernych
+a:-30-30;b:-30-30 | Wstaw znak:<br><b>{fmt(a/10)} … {fmt(b/10)}</b> | #{a<b?'<':'>'} ~ {a<b?'>':'<'} ~ = | | a!=b | 0
+n:1-5;d@3|4|6|7 | Wstaw znak:<br><b>−{F(n,d)} … −{F(n,d+1)}</b> | #< ~ > ~ = | Która liczba jest dalej od zera? | n<d | 1
+a:-9--1;b:-9--1 | Która liczba jest większa: {fmt(a/10)} czy {fmt(b/100)}? | #{a/10>b/100?fmt(a/10):fmt(b/100)} ~ {a/10>b/100?fmt(b/100):fmt(a/10)} | | | 1
+a:-20--1;b:1-20 | Ile liczb całkowitych leży między {a} a {b}? | b-a-1 | | | 2
+
+## Działania na liczbach wymiernych
+a:-20-20;b:-20-20 | <b>{fmt(a/10)} + ({fmt(b/10)}) = ?</b> | (a+b)/10 | | b<0 | 0
+a:-9-9;b:-9-9 | <b>{fmt(a/10)} · ({fmt(b)}) = ?</b> | a*b/10 | | b<0&&a!=0 | 0
+a:1-5;b@3|4|5 | <b>−{F(a,b)} − {F(1,2)} = ?</b> | F:-(2*a+b),2*b | | a<b | 1
+a:-9--1;b:2-5 | <b>({fmt(a/10)})<sup>2</sup> · {b*100} = ?</b> | a*a*b | | | 2
+a:-9-9;b:-9-9;c:2-6 | <b>({a} − {b<0?'('+fmt(b)+')':b}) : (−{c}) = ?</b> | (a-b)/-c | | (a-b)%c==0&&a!=b | 1
+
+## Potęgi o wykładniku naturalnym
+a:2-12 | <b>{a}<sup>2</sup> = ?</b> | a*a | | | 0
+a:2-6 | <b>{a}<sup>3</sup> = ?</b> | a**3 | | | 0
+a:-5--2;n:2-4 | <b>({a})<sup>{n}</sup> = ?</b> | a**n | | | 1
+n:1-5;d:2-5 | <b>({F(n,d)})<sup>2</sup> = ?</b> | F:n*n,d*d | | n<d&&gcd(n,d)==1 | 1
+n:5-10 | <b>2<sup>{n}</sup> = ?</b> | 2**n | | | 1
+x:1-9 | <b>(0,{x})<sup>2</sup> = ?</b> | x*x/100 | | | 2
+
+## Wykładnik zero i jeden
+a:2-99 | <b>{a}<sup>0</sup> = ?</b> | 1 | Każda liczba różna od zera do potęgi 0 to 1. | | 0
+a:2-99 | <b>{a}<sup>1</sup> = ?</b> | a | | | 0
+a:-9--2 | <b>({a})<sup>0</sup> + ({a})<sup>1</sup> = ?</b> | 1+a | | | 1
+a:2-9;b:2-9 | <b>{a}<sup>0</sup> · {b}<sup>2</sup> + {a}<sup>1</sup> = ?</b> | b*b+a | | | 2
+
+## Pierwiastki
+a:2-15 | <b>√{a*a} = ?</b> | a | | | 0
+a:2-6 | <b>∛{a**3} = ?</b> | a | | | 0
+a:2-9;b:2-9 | <b>√{a*a} + ∛{b**3} = ?</b> | a+b | | b<6 | 1
+a:1-9 | <b>√0,{p2(a*a)} = ?</b> | a/10 | | | 2
+a:2-12;b:2-9 | <b>√{F(a*a,b*b)} = ?</b> | F:a,b | | gcd(a,b)==1 | 2
+
+## Wartość wyrażenia
+a:2-9;b:1-9;x:-5-5 | Oblicz wartość <b>{a}x − {b}</b> dla x = {x}. | a*x-b | | x!=0 | 0
+x:-4-4;y:-4-4 | Oblicz wartość <b>x<sup>2</sup> − 2y</b> dla x = {x}, y = {y}. | x*x-2*y | | x!=0&&y!=0 | 1
+x:-3-3;a:2-5 | Oblicz wartość <b>{a}x<sup>2</sup> − x</b> dla x = {x}. | a*x*x-x | | x!=0 | 1
+x:1-9 | Oblicz wartość <b>2x − 0,5</b> dla x = {F(x,4)}. | x/2-0.5 | | x%4!=0 | 2
+
+## Suma algebraiczna
+a:2-9;b:2-9;c:2-9 | Uprość: <b>{a}x + {b} − {c}x</b> | #{cf(a-c,'x')} + {b} ~ {a+c}x + {b} ~ {a-c+b}x ~ {cf(a-c,'x')} − {b} | | a!=c | 0
+a:2-9;b:2-9 | Ile wyrazów ma suma algebraiczna <b>{a}x<sup>2</sup> − {b}x + 1</b>? | 3 | | | 0
+a:2-9;b:2-9;c:2-9 | Uprość: <b>{a}a − {b}b + {c}a + b</b> | #{a+c}a{b>1?' − '+(b-1)+'b':''} ~ {a+c}a + {b+1}b ~ {a+c-b+1}ab ~ {a+c}a − {b+1}b | | b>2 | 1
+a:2-9;b:2-9 | Uprość: <b>{a}x<sup>2</sup> + {b}x − x<sup>2</sup> + x</b> | #{cf(a-1,'x<sup>2</sup>')} + {b+1}x ~ {a+b}x<sup>2</sup> ~ {a}x<sup>2</sup> + {b+1}x ~ {a+b}x<sup>3</sup> | | a>2 | 2
+
+## Upraszczanie z nawiasami
+a:2-9;b:2-9 | Uprość: <b>{a}x − (x − {b})</b> | #{cf(a-1,'x')} + {b} ~ {cf(a-1,'x')} − {b} ~ {a+1}x + {b} ~ {a}x − x − {b} | Minus przed nawiasem zmienia znaki. | a>2 | 0
+a:2-9;b:2-9;c:2-9 | Uprość: <b>({a}x + {b}) − ({c}x − {b})</b> | #{cf(a-c,'x')} + {2*b} ~ {cf(a-c,'x')} ~ {a+c}x + {2*b} ~ {cf(a-c,'x')} − {2*b} | | a>c+1 | 1
+a:2-9;b:2-9;x:-3-3 | Uprość <b>{a}x − ({b} − x)</b> i oblicz dla x = {x}. | (a+1)*x-b | | x!=0 | 2
+
+## Mnożenie sumy przez liczbę
+a:2-9;b:2-9;k:2-6 | <b>{k}({a}x + {b}) = ?</b> | #{k*a}x + {k*b} ~ {k*a}x + {b} ~ {a}x + {k*b} ~ {k+a}x + {k+b} | | | 0
+a:2-9;b:2-9;k:2-6 | <b>−{k}({a}x − {b}) = ?</b> | #−{k*a}x + {k*b} ~ −{k*a}x − {k*b} ~ {k*a}x − {k*b} ~ −{k*a}x − {b} | | | 1
+a:2-9;b:2-9;k:2-5 | Uprość: <b>{k}(x + {a}) − {b}(x − 1)</b> | #{cf(k-b,'x')} + {k*a+b} ~ {cf(k-b,'x')} + {k*a-b} ~ {k+b}x + {k*a+b} ~ {cf(k-b,'x')} − {k*a+b} | | k!=b&&k-b!=1&&k-b!=-1 | 2
+
+## Wyłączanie wspólnego czynnika przed nawias
+k:2-9;a:1-9;b:1-9 | Wyłącz wspólny czynnik: <b>{k*a}x + {k*b}</b> | #{k}({cf(a,'x')} + {b}) ~ {k}({a*k}x + {b}) ~ x({k*a} + {k*b}) ~ {k*a}(x + {b}) | | gcd(a,b)==1&&a!=b | 0
+a:2-9 | Wyłącz x przed nawias: <b>x<sup>2</sup> + {a}x</b> | #x(x + {a}) ~ x(x<sup>2</sup> + {a}) ~ {a}(x<sup>2</sup> + x) ~ x({a}x) | | | 1
+k:2-9;a:2-9 | Wyłącz {k}x przed nawias: <b>{k}x<sup>2</sup> − {k*a}x</b> | #{k}x(x − {a}) ~ {k}x(x − {k*a}) ~ {k}(x<sup>2</sup> − {a}x) ~ x({k}x − {a}) | | | 2
+
+## Niewiadoma po obu stronach
+x:1-12;a:3-9;b:1-8;c:1-30 | Rozwiąż: <b>{a}x + {c} = {b}x + {c+(a-b)*x}</b>. x = ? | x | Przenieś x na jedną stronę. | a>b | 0
+x:-6--1;a:3-9;b:1-8;c:1-20 | Rozwiąż: <b>{a}x + {c} = {b}x {c+(a-b)*x<0?'− '+(-(c+(a-b)*x)):'+ '+(c+(a-b)*x)}</b>. x = ? | x | | a>b&&c+(a-b)*x!=0 | 1
+x:1-9;a:2-5 | Rozwiąż: <b>{a}x − {a*x} = x − {x}</b>. x = ? | x | | a>1 | 1
+n:1-9;a:2-5 | Rozwiąż: <b>{a+1}x = x + {n*a}</b>. x = ? | n | | | 2
+
+## Równania z nawiasami
+x:1-10;a:2-6;b:1-9 | Rozwiąż: <b>{a}(x + {b}) = {a*(x+b)}</b>. x = ? | x | | | 0
+x:1-10;a:2-6;b:1-9 | Rozwiąż: <b>{a}(x − {b}) = {a*(x-b)}</b>. x = ? | x | | x!=b | 1
+x:-6-9;a:2-5;b:2-5;c:1-9 | Rozwiąż: <b>{a}(x + {c}) = {b}x + {a*c+(a-b)*x}</b>. x = ? | x | | a>b&&x!=0&&a*c+(a-b)*x>0 | 2
+x:1-10;a:2-5 | Rozwiąż: <b>x − (x − {a})·2 = {a*2-x}</b>. x = ? | x | | a*2-x>=0 | 2
+
+## Równania w zadaniach
+x:5-20 | Suma trzech kolejnych liczb naturalnych wynosi {3*x+3}. Jaka jest najmniejsza z nich? | x | x + (x+1) + (x+2) = {3*x+3} | | 1
+x:4-15;d:2-9 | Jeden bok prostokąta jest o {d} cm dłuższy od drugiego. Obwód to {4*x+2*d} cm. Ile cm ma krótszy bok? | x | | | 1
+x:8-14;k:2-4 | Mama jest {k} razy starsza od syna, a razem mają {x*(k+1)} lat. Ile lat ma syn? | x |  | g5(x*(k+1)) | 0
+x:3-9;a:2-5;b:2-9 | Za 3 długopisy i 2 zeszyty zapłacono {3*x+2*(x+b)} zł. Zeszyt jest o {b} zł droższy od długopisu. Ile kosztuje długopis (zł)? | x | | | 2
+
+## Proporcjonalność prosta
+k:2-9;a:2-9;b:2-9 | {a} kg jabłek kosztuje {a*k} zł. Ile kosztuje {b} kg (zł)? | b*k | | a!=b | 0
+a:2-6;c:2-9;n:2-5 | Samochód zużywa {a*c} l paliwa na {a*100} km. Ile litrów zużyje na {n*100} km? | n*c | | | 1
+k:2-9;x:2-9 | Wielkości x i y są wprost proporcjonalne. Dla x = {x} jest y = {k*x}. Ile wynosi y dla x = {x+3}? | k*(x+3) | y = {k}·x | | 1
+k:2-9;y:2-9 | y jest wprost proporcjonalne do x, y = {k*y} dla x = {y}. Ile wynosi współczynnik proporcjonalności? | k | | | 2
+
+## Proporcje
+a:2-9;b:2-9;k:2-6 | Rozwiąż proporcję: <b>x : {a} = {k*b} : {k*a}</b>. x = ? | b | | | 0
+a:2-9;b:2-9;c:2-9 | Rozwiąż proporcję: <b>{a} : {b} = {a*c} : x</b>. x = ? | b*c | | | 0
+a:2-9;b:2-9;x:2-9 | Rozwiąż: <b>{F('x',a)} = {F(x*b,a*b)}</b>. x = ? | x | | | 1
+x:2-12;a:1-6;k:2-5 | Rozwiąż: <b>(x − {a}) : 2 = {k*(x-a)} : {2*k}</b>. Podaj x. | x | | x>a | 2
+
+## Podział proporcjonalny
+a:1-5;b:1-5;k:3-20 | Podziel {k*(a+b)} zł w stosunku {a} : {b}. Ile wynosi większa część (zł)? | Math.max(a,b)*k | | a!=b&&gcd(a,b)==1 | 0
+a:1-4;b:1-4;c:1-4;k:2-10 | Podziel {k*(a+b+c)} w stosunku {a} : {b} : {c}. Ile wynosi najmniejsza część? | Math.min(a,b,c)*k | | a!=b&&b!=c&&a!=c | 1
+a:1-5;b:1-5;k:3-20 | Mąka i cukier w cieście są w stosunku {a} : {b}. Cukru jest {b*k*10} g. Ile gramów mąki? | a*k*10 | | a!=b | 2
+
+## Przekształcanie wzorów
+- | Wyznacz a ze wzoru P = a · h. | #a = P : h ~ a = P · h ~ a = h : P ~ a = P − h | | | 0
+- | Wyznacz t ze wzoru s = v · t. | #t = s : v ~ t = v : s ~ t = s · v ~ t = s − v | | | 0
+- | Wyznacz h ze wzoru P = a · h : 2. | #h = 2P : a ~ h = P : 2a ~ h = 2a : P ~ h = P − 2a | | | 1
+- | Wyznacz b ze wzoru Obw = 2a + 2b. | #b = (Obw − 2a) : 2 ~ b = Obw − a ~ b = Obw : 2 − 2a ~ b = 2(Obw − a) | | | 2
+P:12-60;a:2-6 | Ze wzoru P = a · h oblicz h dla P = {P}, a = {a}. | P/a | | P%a==0 | 1
+
+## Układ współrzędnych
+x:-9-9;y:-9-9 | W której ćwiartce leży punkt ({x}; {y})? | #{x>0?(y>0?'I':'IV'):(y>0?'II':'III')} ~ {x>0?(y>0?'II':'III'):(y>0?'I':'IV')} ~ {x>0?(y>0?'III':'II'):(y>0?'IV':'I')} ~ {x>0?(y>0?'IV':'I'):(y>0?'III':'II')} | | x!=0&&y!=0 | 0
+x:-9-9;y:-9-9 | Punkt A = ({x}; {y}). Jaka jest jego odległość od osi OX? | Math.abs(y) | | x!=0&&y!=0 | 1
+a:-9-9;b:-9-9;y:-9-9 | Ile wynosi długość odcinka o końcach ({a}; {y}) i ({b}; {y})? | Math.abs(a-b) | | a!=b | 1
+a:1-9;b:1-9 | Prostokąt ma wierzchołki (0; 0), ({a}; 0), ({a}; {b}), (0; {b}). Jakie ma pole? | a*b | | | 2
+
+## Twierdzenie Pitagorasa
+t:0-4;k:1-3;a=[3,5,8,7,20][t]*k;b=[4,12,15,24,21][t]*k | Przyprostokątne mają {a} i {b}. Ile wynosi przeciwprostokątna? | Math.hypot(a,b) | c² = a² + b² | | 0
+t:0-4;k:1-3;a=[3,5,8,7,20][t]*k;b=[4,12,15,24,21][t]*k | Przeciwprostokątna ma {Math.hypot(a,b)}, a jedna przyprostokątna {a}. Ile ma druga przyprostokątna? | b | | | 1
+a:2-9;b:2-9 | Przyprostokątne mają {a} i {b}. Ile wynosi kwadrat przeciwprostokątnej (c²)? | a*a+b*b | | | 0
+a:3-12;b:3-12;c:3-20 | Czy trójkąt o bokach {a}, {b}, {c} jest prostokątny? | Y:a*a+b*b==c*c | | a<b&&b<c&&a+b>c | 2
+
+## Długość odcinka w układzie współrzędnych
+t:0-3;k:1-2;a=[3,5,6,8][t]*k;b=[4,12,8,6][t]*k;x:-5-5;y:-5-5 | Oblicz długość odcinka AB: A = ({x}; {y}), B = ({x+a}; {y+b}). | Math.hypot(a,b) | | | 1
+x:-5-5;a:1-9;y:-5-5 | Oblicz długość odcinka AB: A = ({x}; {y}), B = ({x+a}; {y}). | a | | | 0
+t:0-2;a=[3,6,5][t];b=[4,8,12][t] | Ile wynosi odległość punktu ({a}; {b}) od początku układu współrzędnych? | Math.hypot(a,b) | | | 1
+t:0-2;a=[3,6,5][t];b=[4,8,12][t] | Ile wynosi odległość punktu (−{a}; −{b}) od punktu (0; 0)? | Math.hypot(a,b) | | | 2
+
+## Pitagoras w zadaniach
+t:0-3;k:1-2;a=[3,6,5,8][t]*k;b=[4,8,12,15][t]*k | Drabina sięga {b} m wysokości, a jej podstawa stoi {a} m od ściany. Ile metrów ma drabina? | Math.hypot(a,b) | | | 1
+t:0-3;k:1-3;a=[3,5,8,7][t]*k;b=[4,12,15,24][t]*k | Prostokąt ma boki {a} cm i {b} cm. Ile wynosi jego przekątna (cm)? | Math.hypot(a,b) | | | 0
+a:2-12 | Kwadrat ma bok {a} cm. Ile wynosi kwadrat długości jego przekątnej (cm²)? | 2*a*a | | | 1
+t:0-2;k:1-3;a=[6,10,16][t]*k;h=[4,12,6][t]*k | Trójkąt równoramienny ma podstawę {a} cm i wysokość {h} cm. Ile ma ramię (cm)? | Math.hypot(a/2,h) | | Math.hypot(a/2,h)%1==0 | 2
+
+## Rodzaje graniastosłupów
+n:3-10 | Graniastosłup ma w podstawie {n}-kąt. Ile ma krawędzi? | 3*n | | | 0
+n:3-10 | Graniastosłup ma w podstawie {n}-kąt. Ile ma wierzchołków? | 2*n | | | 0
+n:3-10 | Graniastosłup ma {3*n} krawędzi. Ile ma ścian? | n+2 | | | 1
+- | Graniastosłup prawidłowy czworokątny ma w podstawie… | #kwadrat ~ prostokąt ~ romb ~ trapez | | | 1
+n:3-8 | Ile przekątnych ma graniastosłup o podstawie {n}-kąta? | n*(n-3) | | | 2
+
+## Pole powierzchni graniastosłupa
+a:2-9;h:2-12 | Graniastosłup prawidłowy czworokątny: krawędź podstawy {a} cm, wysokość {h} cm. Pole powierzchni (cm²)? | 2*a*a+4*a*h | | | 1
+a:2-9;b:2-9;c:2-9 | Prostopadłościan {a} × {b} × {c} cm. Pole powierzchni (cm²)? | 2*(a*b+b*c+a*c) | | | 0
+t:0-2;k:1-2;a=[3,6,5][t]*k;b=[4,8,12][t]*k;h:2-10 | Podstawą graniastosłupa jest trójkąt prostokątny o przyprostokątnych {a} i {b} cm, wysokość bryły {h} cm. Pole boczne (cm²)? | (a+b+Math.hypot(a,b))*h | Policz przeciwprostokątną. | | 2
+
+## Jednostki objętości
+a:2-9 | <b>{a} dm³ = ? cm³</b> | a*1000 | | | 0
+a:2-9 | <b>{a} m³ = ? l</b> | a*1000 | 1 dm³ = 1 l | | 0
+a:5-950:5 | <b>{a} cm³ = ? l</b> | a/1000 | | | 1
+a:2-9 | <b>{a} m³ = ? cm³</b> | a*1000000 | | | 2
+a:2-9 | <b>{a} ml = ? cm³</b> | a | | | 1
+
+## Objętość graniastosłupa
+p:4-30;h:2-12 | Pole podstawy graniastosłupa {p} cm², wysokość {h} cm. Objętość (cm³)? | p*h | | | 0
+a:2-9;h:2-12 | Graniastosłup prawidłowy czworokątny: krawędź podstawy {a} cm, wysokość {h} cm. Objętość (cm³)? | a*a*h | | | 0
+a:2-8;b:2-8;h:2-10 | Podstawą graniastosłupa jest trójkąt prostokątny o przyprostokątnych {a} cm i {b} cm. Wysokość bryły {h} cm. Objętość (cm³)? | a*b*h/2 | | a*b%2==0 | 1
+a:2-6;b:2-6;h:2-9 | Akwarium {a*10} cm × {b*10} cm × {h*10} cm. Ile litrów wody mieści? | a*b*h | 1 l = 1000 cm³ | | 2
+
+## Tabele i diagramy
+a:2-9;b:2-9;c:2-9 | Ile ocen wystawiono?{table(['Ocena','3','4','5'],[['Liczba',a,b,c]])} | a+b+c | | | 0
+a:2-9;b:2-9;c:2-9 | Jaka jest średnia ocen?{table(['Ocena','3','4','5'],[['Liczba',a,b,c]])} | (3*a+4*b+5*c)/(a+b+c) | | (3*a+4*b+5*c)%(a+b+c)==0 | 2
+a:10-40;b:10-40 | O ile więcej osób wybrało sok niż wodę?{table(['Napój','sok','woda'],[['Osoby',a,b]])} | a-b | | a>b | 1
+
+## Diagramy procentowe
+p:10-40;q:10-40 | Diagram: {p}% – rower, {q}% – autobus, reszta – pieszo. Jaki procent chodzi pieszo? (podaj liczbę) | 100-p-q | | | 0
+n:2-10;p@10|20|25|40 | Ankietę wypełniło {n*20} osób. {p}% wybrało odpowiedź A. Ile osób to jest? | n*20*p/100 |  | g5(n*20) | 1
+p@10|20|25|30|40|50 | Jaki kąt środkowy na diagramie kołowym odpowiada {p}%? (w stopniach) | 3.6*p | | | 1
+
+## Średnia arytmetyczna
+a:2-20;b:2-20;c:2-20;d:2-20 | Oblicz średnią liczb {a}, {b}, {c}, {d}. | (a+b+c+d)/4 | | (a+b+c+d)%4==0 | 0
+s:3-5;n:3-6;x:2-6 | Średnia {n} ocen wynosi {s}. Jaką ocenę trzeba dostać, aby średnia {n+1} ocen wyniosła {s}? | s | | | 1
+a:3-5;b:3-6;x:2-6 | Średnia 4 liczb to {a*2}. Dopisano liczbę {a*2+5*x}. Jaka jest nowa średnia? | (8*a+a*2+5*x)/5 | | | 2
+a:-9--1;b:-9-9;c:-9-9 | Temperatury: {a}°C, {b}°C, {c}°C. Jaka jest średnia temperatura? | (a+b+c)/3 | | (a+b+c)%3==0 | 1

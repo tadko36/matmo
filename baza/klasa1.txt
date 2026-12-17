@@ -1,0 +1,53 @@
+# 1
+
+## Porównywanie liczb
+a:0-20;b:0-20 | Wstaw znak:<br><b>{a} … {b}</b> | #{a<b?'<':a>b?'>':'='} ~ {a<b?'>':'<'} ~ {a==b?'>':'='} | | | 0
+a:2-9;b:2-9 | Ala ma {a} cukierków, a Tomek {b}. Kto ma więcej? | #{a>b?'Ala':'Tomek'} ~ {a>b?'Tomek':'Ala'} ~ mają tyle samo |  | (a!=b)&&g5(a) | 1
+a:1-9;b:1-9 | Która liczba jest większa: {a+10} czy {b+10}? | Math.max(a,b)+10 | | a!=b | 1
+
+## Sąsiedzi liczby
+a:1-19 | Jaka liczba stoi tuż po {a}? | a+1 | | | 0
+a:2-20 | Jaka liczba stoi tuż przed {a}? | a-1 | | | 0
+a:2-19 | Liczba {a} ma dwóch sąsiadów. Ile wynosi ich suma? | 2*a | | | 2
+
+## Dodawanie do 10
+a:1-9;b:1-9 | W koszyku są {a} {pl(a,'jabłko','jabłka','jabłek')}. Mama dołożyła {b}. Ile jest jabłek? | a+b | | a+b<=10 | 0
+a:1-9;b:1-9 | Na drzewie siedzą {a} {pl(a,'ptak','ptaki','ptaków')}. Przyleciały jeszcze {b}. Ile jest ptaków? | a+b | | a+b<=10&&b>1&&b<5&&a>1&&a<5 | 1
+a:1-5;b:1-5;c:1-5 | <b>{a} + {b} + {c} = ?</b> | a+b+c | | a+b+c<=10 | 2
+
+## Odejmowanie do 10
+a:3-10;b:1-9 | Było {a} balonów. {b} {pl(b,'pękł','pękły','pękło')}. Ile balonów zostało? | a-b |  | (b<a&&a>4)&&g5(a) | 0
+a:3-10;b:1-9 | Na talerzu było {a} ciastek. Zjedzono {b}. Ile ciastek zostało? | a-b |  | (b<a&&a>4)&&g5(a) | 1
+a:5-10;b:1-4;c:1-4 | <b>{a} − {b} − {c} = ?</b> | a-b-c | | b+c<a | 2
+
+## Działania do 20
+a:11-19;b:1-8 | <b>{a} + {b} = ?</b> | a+b | | a+b<=20 | 0
+a:11-20;b:1-9 | <b>{a} − {b} = ?</b> | a-b | | a-b>=10 | 0
+a:6-9;b:3-9 | <b>{a} + {b} = ?</b> | a+b | Dopełnij do 10, a potem dodaj resztę. | a+b>10 | 1
+a:11-18;b:3-9 | <b>{a} − {b} = ?</b> | a-b | Odejmij najpierw do 10. | a-b<10 | 2
+
+## Brakująca liczba
+a:1-9;b:1-9 | <b>{a} + ? = {a+b}</b> | b | | a+b<=20 | 0
+a:1-9;b:1-9 | <b>? + {b} = {a+b}</b> | a | | a+b<=20 | 1
+a:5-20;b:1-9 | <b>{a} − ? = {a-b}</b> | b | | a-b>=0 | 2
+
+## Monety
+a:1-5;b:1-5 | Masz {a} {pl(a,'monetę','monety','monet')} po 2 zł i {b} {pl(b,'monetę','monety','monet')} po 1 zł. Ile masz złotych? | 2*a+b | | 2*a+b<=20 | 1
+a:1-3 | Ile monet po 5 zł potrzeba, żeby mieć {a*5} zł? | a | | | 1
+a:2-9 | Lizak kosztuje {a} zł. Płacisz monetą 10 zł. Ile dostaniesz reszty (zł)? | 10-a | | | 0
+
+## Zadania z treścią do 20
+a:5-12;b:2-7 | Kasia ma {a} kredek, a Jaś o {b} więcej. Ile kredek ma Jaś? | a+b |  | (a+b<=20)&&g5(a) | 0
+a:8-18;b:2-7 | W autobusie jechało {a} osób. Na przystanku wysiadło {b}. Ile osób zostało? | a-b |  | g5(a) | 0
+a:5-10;b:2-6 | Ola ma {a} lat. Jej brat jest o {b} {pl(b,'rok','lata','lat')} młodszy. Ile lat ma brat? | a-b |  | (a-b>1)&&g5(a) | 1
+a:3-8;b:3-8;c:1-4 | W klasie było {a} chłopców i {b} dziewczynek. {c} {pl(c,'dziecko wyszło','dzieci wyszły','dzieci wyszło')}. Ile dzieci zostało? | a+b-c |  | g5(b) | 2
+
+## Pełne godziny
+h:1-11 | Jest godzina {h}:00. Która będzie za 2 godziny? | T:h+2>12?h-10:h+2,0 | | | 0
+h:3-12 | Jest godzina {h}:00. Która była 3 godziny temu? | T:h-3<1?h+9:h-3,0 | | | 1
+h:7-10;k:2-5 | Lekcje zaczynają się o {h}:00 i trwają {k} godziny. O której się kończą? | T:h+k,0 | | h+k<=15&&k<5 | 2
+
+## Dni tygodnia
+d:0-6 | Dziś jest {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][d]}. Jaki dzień będzie jutro? | #{['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+1)%7]} ~ {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+6)%7]} ~ {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+2)%7]} | | | 0
+d:0-6 | Dziś jest {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][d]}. Jaki dzień był wczoraj? | #{['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+6)%7]} ~ {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+1)%7]} ~ {['poniedziałek','wtorek','środa','czwartek','piątek','sobota','niedziela'][(d+5)%7]} | | | 1
+- | Ile dni ma tydzień? | 7 | | | 0

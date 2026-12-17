@@ -1,0 +1,251 @@
+# 8
+
+## Działania na potęgach
+a:2-5;m:2-6;n:2-6 | <b>{a}<sup>{m}</sup> · {a}<sup>{n}</sup> = {a}<sup>?</sup></b> | m+n | Przy mnożeniu potęg o tej samej podstawie dodajemy wykładniki. | | 0
+a:2-5;m:5-12;n:2-4 | <b>{a}<sup>{m}</sup> : {a}<sup>{n}</sup> = {a}<sup>?</sup></b> | m-n | | | 0
+m:2-5;n:2-5 | <b>2<sup>{m}</sup> · 4<sup>{n}</sup> = 2<sup>?</sup></b> | m+2*n | 4 = 2<sup>2</sup> | | 1
+m:2-5;n:2-4 | <b>9<sup>{m}</sup> : 3<sup>{n}</sup> = 3<sup>?</sup></b> | 2*m-n | | 2*m>n | 2
+a:2-3;m:2-4 | <b>{a}<sup>{m+2}</sup> : {a}<sup>{m}</sup> = ?</b> | a*a | | | 1
+
+## Potęga potęgi i iloczynu
+a:2-7;m:2-5;n:2-4 | <b>({a}<sup>{m}</sup>)<sup>{n}</sup> = {a}<sup>?</sup></b> | m*n | | | 0
+a:2-5;b:2-5;n:2-3 | <b>{a}<sup>{n}</sup> · {b}<sup>{n}</sup> = ?<sup>{n}</sup></b> | a*b | | | 1
+n:2-6 | <b>5<sup>{n}</sup> · 2<sup>{n}</sup> = ?</b> | 10**n | | | 1
+n:2-5 | <b>({F(1,2)})<sup>{n}</sup> · 4<sup>{n}</sup> = ?</b> | 2**n | | | 2
+n:2-5;m:2-3 | <b>(2<sup>{n}</sup>)<sup>{m}</sup> : 2<sup>{n*m-2}</sup> = ?</b> | 4 | | n*m>2 | 2
+
+## Notacja wykładnicza
+a:11-99;n:3-8 | Zapisz w notacji wykładniczej {big(a*10**(n-1))} = {fmt(a/10)} · 10<sup>?</sup> | n | | a%10!=0 | 0
+a:11-99;n:3-8 | Ile wynosi {fmt(a/10)} · 10<sup>{n}</sup>? | a*10**(n-1) | | | 1
+a:2-9;n:3-6;b:2-4 | <b>({a} · 10<sup>{n}</sup>) · ({b} · 10<sup>2</sup>)</b> = ? · 10<sup>{n+2}</sup> | a*b | | a*b<10 | 2
+- | Odległość Ziemi od Słońca to około 150 000 000 km. Zapisz: 1,5 · 10<sup>?</sup> | 8 | | | 1
+
+## Notacja wykładnicza małych liczb
+a:11-99;n:2-6 | {fmt(a/10**(n+1))} = {fmt(a/10)} · 10<sup>?</sup> | -n | Ujemny wykładnik: przesuwamy przecinek w prawo. | a%10!=0 | 0
+n:1-3 | <b>10<sup>−{n}</sup> = ?</b> (ułamek dziesiętny) | 10**-n | | | 0
+a:2-9;n:1-3 | Ile wynosi {a} · 10<sup>−{n}</sup>? | a/10**n | | | 1
+n:2-5 | <b>10<sup>3</sup> · 10<sup>−{n}</sup> = 10<sup>?</sup></b> | 3-n | | | 2
+
+## Działania na pierwiastkach
+a:2-9;b:2-9 | <b>√{a*a} · √{b*b} = ?</b> | a*b | | | 0
+a:2-6 | <b>√{a} · √{a} = ?</b> | a | | | 0
+a:2-5;b:2-5 | <b>√{2*a*a} · √{2*b*b} = ?</b> | 2*a*b | √(x·y) = √x · √y | | 1
+a:2-9 | <b>√{a*a*3} : √3 = ?</b> | a | | | 1
+a:2-5 | <b>(2√{a})<sup>2</sup> = ?</b> | 4*a | | | 2
+a:2-4 | <b>∛{a**3*2} : ∛2 = ?</b> | a | | | 2
+
+## Wyłączanie czynnika
+a:2-9;b@2|3|5 | Wyłącz czynnik przed pierwiastek: <b>√{a*a*b}</b> = ?√{b} | a | √{a*a*b} = √{a*a} · √{b} | | 0
+a:2-6;b@2|3|5|6|7 | <b>√{a*a*b} = ?</b> | #{a}√{b} ~ {b}√{a} ~ {a*b}√{a} ~ {a*a}√{b} | | | 1
+a:2-3;b@2|3 | <b>∛{a**3*b} = ?∛{b}</b> | a | | | 2
+
+## Dodawanie pierwiastków
+a:2-9;b:2-9;r@2|3|5 | <b>{a}√{r} + {b}√{r} = ?√{r}</b> | a+b | | | 0
+a:5-12;b:2-4;r@2|3|5 | <b>{a}√{r} − {b}√{r} = ?√{r}</b> | a-b | | | 0
+a:2-5;r@2|3 | <b>√{a*a*r} + √{r} = ?√{r}</b> | a+1 | Wyłącz czynnik przed pierwiastek. | | 1
+a:2-4;b:2-4;r@2|3|5 | <b>√{a*a*r} + √{b*b*r} = ?√{r}</b> | a+b | | | 2
+
+## Szacowanie pierwiastków
+n:2-120 | Między którymi kolejnymi liczbami całkowitymi leży √{n}? Podaj mniejszą. | Math.floor(Math.sqrt(n)) | | Math.sqrt(n)%1!=0 | 0
+n:2-80 | Jaka jest najbliższa liczba całkowita do √{n}? | Math.round(Math.sqrt(n)) | | Math.sqrt(n)%1!=0 | 1
+a:2-8 | Ile liczb naturalnych n spełnia warunek √n < {a}? (licz od 1) | a*a-1 | | | 2
+n:2-60 | Między którymi kolejnymi liczbami całkowitymi leży ∛{n}? Podaj mniejszą. | Math.floor(Math.cbrt(n)+1e-9) | | Math.cbrt(n)%1>1e-9 | 1
+
+## Trójkąty szczególne
+a:2-12 | Kwadrat ma bok {a}. Jego przekątna to {a}√2. Ile wynosi przekątna kwadratu o boku {2*a}? | #{2*a}√2 ~ {a}√2 ~ {4*a} ~ {2*a}√3 | | | 0
+a:2-12 | Trójkąt równoboczny ma bok {2*a}. Jego wysokość to ?√3. | a | h = a√3 : 2 | | 1
+a:2-12 | W trójkącie 30°, 60°, 90° krótsza przyprostokątna ma {a}. Ile wynosi przeciwprostokątna? | 2*a | | | 0
+a:2-12 | Trójkąt prostokątny równoramienny ma przyprostokątną {a}. Przeciwprostokątna = ?√2. | a | | | 1
+a:2-9 | Przekątna kwadratu ma {a}√2 cm. Ile wynosi pole kwadratu (cm²)? | a*a | | | 2
+
+## Pola wielokątów foremnych
+a:2-12 | Trójkąt równoboczny ma bok {a}. Jego pole to ?√3 : 4 — podaj liczbę przed √3 (licznik). | a*a | P = a²√3 : 4 | | 1
+a:2-9 | Sześciokąt foremny ma bok {a}. Na ile trójkątów równobocznych o boku {a} można go podzielić? | 6 | | | 0
+a:2-6 | Sześciokąt foremny ma bok {2*a}. Jego pole = ?√3. | 6*a*a | P = 6 · a²√3 : 4 | | 2
+a:2-12 | Kwadrat (czworokąt foremny) ma obwód {4*a}. Jakie ma pole? | a*a | | | 0
+
+## Kąty w wielokątach
+n@5|6|8|9|10|12|15|18|20 | Ile stopni ma kąt wewnętrzny {n}-kąta foremnego? | 180-360/n | | | 0
+a@60|90|108|120|135|140|144|150 | Kąt wewnętrzny wielokąta foremnego ma {a}°. Ile ma boków? | 360/(180-a) | | | 2
+n:5-12 | Ile przekątnych ma {n}-kąt? | n*(n-3)/2 | | | 1
+
+## Mnożenie jednomianów
+a:2-9;b:2-9 | <b>{a}x · {b}x = ?</b> | #{a*b}x<sup>2</sup> ~ {a+b}x<sup>2</sup> ~ {a*b}x ~ {a+b}x | | | 0
+a:2-6;b:2-6 | <b>{a}x<sup>2</sup> · (−{b}x) = ?</b> | #−{a*b}x<sup>3</sup> ~ {a*b}x<sup>3</sup> ~ −{a*b}x<sup>2</sup> ~ −{a+b}x<sup>3</sup> | | | 1
+a:2-6;b:2-6 | <b>{a}xy · {b}x<sup>2</sup>y = ?</b> | #{a*b}x<sup>3</sup>y<sup>2</sup> ~ {a*b}x<sup>2</sup>y ~ {a+b}x<sup>3</sup>y<sup>2</sup> ~ {a*b}x<sup>3</sup>y | | | 2
+a:2-5 | <b>({a}x)<sup>2</sup> = ?</b> | #{a*a}x<sup>2</sup> ~ {a}x<sup>2</sup> ~ {2*a}x<sup>2</sup> ~ {2*a}x | | | 1
+
+## Mnożenie sumy przez jednomian
+a:2-9;b:2-9 | <b>x(x + {a}) = ?</b> | #x<sup>2</sup> + {a}x ~ x<sup>2</sup> + {a} ~ 2x + {a}x ~ x + {a}x | | | 0
+a:2-6;b:2-9;c:2-6 | <b>{c}x({a}x − {b}) = ?</b> | #{c*a}x<sup>2</sup> − {c*b}x ~ {c*a}x − {c*b} ~ {c*a}x<sup>2</sup> − {b} ~ {c+a}x<sup>2</sup> − {c*b}x | | | 1
+a:2-6;b:2-6 | <b>−{a}x(x − {b}) = ?</b> | #−{a}x<sup>2</sup> + {a*b}x ~ −{a}x<sup>2</sup> − {a*b}x ~ {a}x<sup>2</sup> − {a*b}x ~ −{a}x + {a*b} | | | 2
+
+## Mnożenie sum algebraicznych
+a:1-9;b:1-9 | <b>(x + {a})(x + {b}) = ?</b> | #x<sup>2</sup> + {a+b}x + {a*b} ~ x<sup>2</sup> + {a*b}x + {a+b} ~ x<sup>2</sup> + {a*b} ~ 2x + {a*b} | | a!=b | 0
+a:2-9;b:1-9 | <b>(x + {a})(x − {b}) = ?</b> | #x<sup>2</sup> {a-b>0?'+ '+(a-b)+'x':a-b<0?'− '+(b-a)+'x':''} − {a*b} ~ x<sup>2</sup> − {a*b} + {a+b}x ~ x<sup>2</sup> + {a*b} ~ x<sup>2</sup> {a-b>0?'− '+(a-b)+'x':a-b<0?'+ '+(b-a)+'x':''} + {a*b} | | a!=b | 1
+a:1-9;b:1-9;x:-4-4 | Oblicz wartość <b>(x + {a})(x − {b})</b> dla x = {x}. | (x+a)*(x-b) | | | 1
+a:2-5;b:1-9 | <b>({a}x + 1)(x + {b}) = ?</b> | #{a}x<sup>2</sup> + {a*b+1}x + {b} ~ {a}x<sup>2</sup> + {a*b}x + {b} ~ {a}x<sup>2</sup> + {b} ~ {a+1}x<sup>2</sup> + {a*b}x + {b} | | | 2
+
+## Równania – powtórka
+x:2-15;a:2-9;b:1-20 | Rozwiąż: <b>{a}x − {b} = {a*x-b}</b>. x = ? | x | | | 0
+x:-8-8;a:3-9;b:1-5;c:1-9 | Rozwiąż: <b>{a}x + {c} = {b}x + {c+(a-b)*x}</b>. x = ? | x | | a>b&&c+(a-b)*x>0&&x!=0 | 1
+x:1-9;a:2-5;b:2-5 | Rozwiąż: <b>{a}(x − 1) − {b}(x − 2) = {a*(x-1)-b*(x-2)}</b>. x = ? | x | | a!=b | 2
+x:2-12;a@2|3|4|5 | Rozwiąż: <b>{F('x − 1',a)} = {F(x-1,a)}</b>. x = ? | x | | | 1
+
+## Równania w zadaniach
+x:6-20;d:2-8 | Suma dwóch liczb wynosi {2*x+d}, a jedna jest o {d} większa od drugiej. Jaka jest mniejsza liczba? | x | | | 0
+x:8-15;y:2-6 | Ojciec ma teraz {3*x} lat, a syn {x}. Za ile lat ojciec będzie dwa razy starszy od syna? | x | 3x + t = 2(x + t) | g5(3*x) | 2
+x:3-9;p:2-6 | Bilet normalny jest o {p} zł droższy od ulgowego. 2 normalne i 3 ulgowe kosztują {5*x+2*p} zł. Ile kosztuje ulgowy (zł)? | x | | | 1
+
+## Ściany, krawędzie, wierzchołki
+n:3-10 | Ile krawędzi ma ostrosłup o podstawie {n}-kąta? | 2*n | | | 0
+n:3-10 | Ile wierzchołków ma graniastosłup o podstawie {n}-kąta? | 2*n | | | 0
+n:3-10 | Ile ścian ma ostrosłup o podstawie {n}-kąta? | n+1 | | | 0
+n:3-12 | Bryła ma {3*n} krawędzi i jest graniastosłupem. Ile ma wierzchołków? | 2*n | | | 1
+n:4-12 | Ostrosłup ma {n+1} wierzchołków. Ile ma krawędzi? | 2*n | | | 2
+
+## Pole powierzchni prostopadłościanu
+a:2-9;b:2-9;c:2-9 | Prostopadłościan {a} × {b} × {c} cm. Pole powierzchni (cm²)? | 2*(a*b+b*c+a*c) | | | 0
+a:2-9 | Sześcian ma krawędź {a} dm. Pole powierzchni (dm²)? | 6*a*a | | | 0
+a:2-6;h:2-9 | Prostopadłościan ma kwadratową podstawę o boku {a} cm i pole powierzchni {2*a*a+4*a*h} cm². Wysokość (cm)? | h | | | 2
+
+## Objętość brył
+a:2-9;b:2-9;c:2-9 | Objętość prostopadłościanu {a} × {b} × {c} cm (cm³)? | a*b*c | | | 0
+p:4-30;h:2-12 | Graniastosłup: pole podstawy {p} cm², wysokość {h} cm. Objętość (cm³)? | p*h | | | 0
+a:2-6 | Ile sześcianików 1 cm × 1 cm × 1 cm mieści się w sześcianie o krawędzi {a} cm? | a**3 | | | 1
+a:2-6;k:2-3 | Krawędź sześcianu zwiększono {k} razy. Ile razy wzrosła objętość? | k**3 | | | 2
+
+## Krawędź z objętości i pola
+a:2-9 | Objętość sześcianu to {a**3} cm³. Krawędź (cm)? | a | | | 0
+a:2-9 | Pole powierzchni sześcianu to {6*a*a} cm². Krawędź (cm)? | a | | | 1
+a:2-9;h:2-9 | Prostopadłościan o kwadratowej podstawie ma objętość {a*a*h} cm³ i wysokość {h} cm. Krawędź podstawy (cm)? | a | | | 2
+
+## Ostrosłupy
+n:3-10 | Ostrosłup o podstawie {n}-kąta: ile ma krawędzi bocznych? | n | | | 0
+a:2-9;b:3-12 | Ostrosłup prawidłowy czworokątny: krawędź podstawy {a}, krawędź boczna {b}. Suma wszystkich krawędzi? | 4*a+4*b | | b>a | 1
+t:0-2;k:1-2;a=[6,10,16][t]*k;h=[4,12,6][t]*k | Ostrosłup prawidłowy czworokątny ma krawędź podstawy {a} cm, a wysokość ściany bocznej {Math.hypot(a/2,h)} cm. Pole boczne (cm²)? | 2*a*Math.hypot(a/2,h) | 4 trójkąty: a · h<sub>b</sub> : 2 | | 1
+t:0-2;k:1-2;a=[6,10,16][t]*k;h=[4,12,6][t]*k | Ostrosłup prawidłowy czworokątny ma krawędź podstawy {a} cm i wysokość {h} cm. Ile wynosi wysokość ściany bocznej (cm)? | Math.hypot(a/2,h) | Trójkąt: połowa krawędzi podstawy, wysokość bryły i wysokość ściany. | | 2
+
+## Objętość ostrosłupa
+p:3-30;h:2-12 | Ostrosłup: pole podstawy {p} cm², wysokość {h} cm. Objętość (cm³)? | p*h/3 | V = Pp · H : 3 | p*h%3==0 | 0
+a:2-9;h:3-12:3 | Ostrosłup prawidłowy czworokątny: krawędź podstawy {a} cm, wysokość {h} cm. Objętość (cm³)? | a*a*h/3 | | | 1
+a:2-9;v:2-9 | Ostrosłup prawidłowy czworokątny o krawędzi podstawy {a} ma objętość {a*a*v}. Wysokość? | 3*v | | | 2
+p:3-30;h:2-12 | Graniastosłup i ostrosłup mają tę samą podstawę i wysokość. Objętość graniastosłupa to {p*h*3}. Objętość ostrosłupa? | p*h | | | 1
+
+## Zliczanie
+n:3-8 | Ile jest liczb dwucyfrowych, których cyfra dziesiątek jest równa {n}? | 10 | | | 0
+n:3-9 | Ile różnych par można utworzyć z {n} osób? | n*(n-1)/2 | | | 2
+n:3-6 | Na ile sposobów można ustawić {n} {pl(n,'osobę','osoby','osób')} w kolejce? | [6,24,120,720][n-3] |  |  | 2
+a:2-9 | Ile jest liczb naturalnych od 1 do {a*10} podzielnych przez {a}? | 10 | | | 1
+n:10-40 | Ile jest liczb parzystych od 1 do {2*n}? | n | | | 0
+
+## Prawdopodobieństwo
+k:1-6 | Rzucamy kostką. Jakie jest prawdopodobieństwo wyrzucenia liczby większej od {k-1}? | F:7-k,6 | | k>1 | 0
+c:2-9;b:2-9 | W pudełku jest {c} czerwonych i {b} białych kul. Jakie jest prawdopodobieństwo wylosowania białej? | F:b,b+c | | | 0
+- | Rzucamy kostką. Jakie jest prawdopodobieństwo wyrzucenia liczby parzystej? | F:1,2 | | | 0
+n:10-30 | Losujemy liczbę od 1 do {n}. Jakie jest prawdopodobieństwo, że będzie podzielna przez 5? | F:Math.floor(n/5),n | | | 1
+- | Rzucamy dwiema kostkami. Jakie jest prawdopodobieństwo, że suma oczek wyniesie 7? | F:1,6 | | | 2
+
+## Procenty w praktyce
+k:2-9;p@2|3|4|5 | Wpłacono {k*1000} zł na lokatę {p}% w skali roku. Ile będzie na koncie po roku (zł)? | k*1000+k*10*p | | | 0
+p@10|20;z:2-9 | Cenę {z*100} zł podniesiono o {p}%, a potem obniżono o {p}%. Cena końcowa (zł)? | z*(100+p)*(100-p)/100 | | | 1
+p@10|20|25;z:2-9 | Po podwyżce o {p}% cena wynosi {z*(100+p)} zł. Jaka była cena przed podwyżką (zł)? | z*100 | | | 2
+k:2-9;p@10|20 | Lokata {k*1000} zł, {p}% rocznie, odsetki doliczane co rok. Ile będzie po 2 latach (zł)? | k*1000*(1+p/100)**2 | | | 2
+
+## Wyrażenia – powtórka
+a:2-9;b:2-9 | Uprość: <b>{a}(x + 1) − (x − {b})</b> | #{cf(a-1,'x')} + {a+b} ~ {cf(a-1,'x')} + {a-b} ~ {a+1}x + {a+b} ~ {cf(a-1,'x')} − {a+b} | | a>2 | 0
+x:-4-4;a:2-6 | Oblicz wartość <b>x<sup>2</sup> − {a}x</b> dla x = {x}. | x*x-a*x | | x!=0 | 1
+a:1-6;b:1-6 | <b>(x + {a})(x − {b}) − x<sup>2</sup> = ?</b> | #{cf(a-b,'x')} − {a*b} ~ {cf(a-b,'x')} + {a*b} ~ {cf(a+b,'x')} − {a*b} ~ −{a*b} | | a!=b | 2
+
+## Potęgi – powtórka
+a:2-5;m:2-5;n:2-5 | <b>{a}<sup>{m}</sup> · {a}<sup>{n}</sup> : {a}<sup>{m+n-2}</sup> = ?</b> | a*a | | | 1
+n:2-5 | <b>(−1)<sup>{n}</sup> + (−1)<sup>{n+1}</sup> = ?</b> | 0 | | | 0
+a:2-4;n:2-3 | <b>({a}<sup>{n}</sup>)<sup>2</sup> : {a}<sup>{2*n-1}</sup> = ?</b> | a | | | 2
+
+## Średnia arytmetyczna
+a:2-20;b:2-20;c:2-20 | Oblicz średnią liczb {a}, {b}, {c}. | (a+b+c)/3 | | (a+b+c)%3==0 | 0
+s:3-5;n:3-5 | Średnia {n} liczb to {s}. Jaka jest suma tych liczb? | n*s | | | 0
+s:4-8;x:1-5 | Średnia 4 liczb to {s}. Dopisano liczbę {s+5*x}. Jaka jest nowa średnia? | s+x | | | 2
+a:3-5;b:3-5;c:3-5 | Ola ma oceny {a}, {b}, {c}. Jaką ocenę musi dostać, by średnia wyniosła 4? | 16-a-b-c | | 16-a-b-c>=1&&16-a-b-c<=6 | 1
+
+## Mediana
+a:1-20;b:1-20;c:1-20;d:1-20;e:1-20 | Podaj medianę liczb: {[a,b,c,d,e].join(', ')}. | [a,b,c,d,e].sort((x,y)=>x-y)[2] | Uporządkuj liczby rosnąco. | | 0
+a:1-20;b:1-20;c:1-20;d:1-20 | Podaj medianę liczb: {[a,b,c,d].join(', ')}. | ([a,b,c,d].sort((x,y)=>x-y)[1]+[a,b,c,d].sort((x,y)=>x-y)[2])/2 | Przy parzystej liczbie danych – średnia dwóch środkowych. | | 1
+a:2-5;b:2-5;c:2-5 | Uczniowie dostali oceny: 3 osoby – {a}, 1 osoba – {b}, 1 osoba – {c}. Mediana ocen? | [a,a,a,b,c].sort((x,y)=>x-y)[2] | | | 2
+
+## Dominanta i rozstęp
+a:1-9;b:1-9;c:1-9 | Podaj dominantę: {[a,b,a,c,a,b].join(', ')}. | a | Najczęściej występująca wartość. | a!=b&&a!=c&&b!=c | 0
+a:1-30;b:1-30;c:1-30;d:1-30 | Podaj rozstęp danych: {[a,b,c,d].join(', ')}. | Math.max(a,b,c,d)-Math.min(a,b,c,d) | Największa − najmniejsza. | | 0
+a:-9--1;b:1-15 | Najniższa temperatura tygodnia to {a}°C, najwyższa {b}°C. Jaki jest rozstęp (°C)? | b-a | | | 1
+
+## Obwód i pole koła
+r:2-12 | Koło ma promień {r}. Pole = ?π | r*r | P = πr² | | 0
+r:2-12 | Okrąg ma promień {r}. Obwód = ?π | 2*r | L = 2πr | | 0
+d:2-20:2 | Koło ma średnicę {d}. Pole = ?π | d*d/4 | | | 1
+r:2-9 | Obwód koła to {2*r}π. Pole = ?π | r*r | | | 2
+r:2-9 | Pole koła to {r*r}π cm². Promień (cm)? | r | | | 1
+
+## Okrąg w zadaniach
+r:2-9;n:10-50:10 | Koło roweru ma promień {r*5} cm. Jaką drogę przebędzie po {n} obrotach? Wynik = ?π cm | 10*r*n | | | 1
+a:2-9 | Koło wpisane w kwadrat o boku {2*a}: pole = ?π | a*a | Promień to połowa boku. | | 1
+a:2-9 | Ile wynosi pole kwadratu wpisanego w okrąg o promieniu {a}? | 2*a*a | Przekątna kwadratu = średnica. | | 2
+r:2-12 | Pole półkola o promieniu {2*r} = ?π | 2*r*r | | | 1
+
+## Pole pierścienia kołowego
+R:3-12;r:1-9 | Pierścień: R = {R}, r = {r}. Pole = ?π | R*R-r*r | P = π(R² − r²) | r<R | 0
+R:3-12;d:1-3 | Pierścień ma szerokość {d}, a promień zewnętrzny {R}. Pole = ?π | R*R-(R-d)**2 | | R>d | 1
+r:2-9 | Pole pierścienia, w którym R = 2r i r = {r}, wynosi ?π | 3*r*r | | | 2
+
+## Symetralna i dwusieczna
+a:4-20:2 | Punkt P leży na symetralnej odcinka AB. |PA| = {a} cm. Ile wynosi |PB| (cm)? | a | Każdy punkt symetralnej jest równo odległy od końców odcinka. | | 0
+a:20-170:2 | Dwusieczna dzieli kąt {a}° na dwa kąty. Ile stopni ma każdy? | a/2 | | | 0
+a:2-12 | Punkt na dwusiecznej kąta jest oddalony o {a} cm od jednego ramienia. Ile cm od drugiego? | a | | | 1
+a:2-20 | Symetralna odcinka AB przecina go w punkcie S. |AB| = {2*a}. Ile wynosi |AS|? | a | | | 1
+
+## Figury osiowosymetryczne
+- | Ile osi symetrii ma kwadrat? | 4 | | | 0
+- | Ile osi symetrii ma prostokąt (nie kwadrat)? | 2 | | | 0
+n:3-12 | Ile osi symetrii ma {n}-kąt foremny? | n | | | 1
+- | Ile osi symetrii ma trójkąt równoboczny? | 3 | | | 0
+- | Ile osi symetrii ma równoległobok (nie romb i nie prostokąt)? | 0 | | | 2
+
+## Symetria w układzie współrzędnych
+x:-9-9;y:-9-9 | Punkt A = ({x}; {y}). Podaj punkt symetryczny względem osi OX.<br><b>A′ = (?; ?)</b> | M:x,-y | | x!=0&&y!=0 | 0
+x:-9-9;y:-9-9 | Punkt A = ({x}; {y}). Podaj punkt symetryczny względem osi OY.<br><b>A′ = (?; ?)</b> | M:-x,y | | x!=0&&y!=0 | 1
+x:-9-9;y:-9-9 | Punkt A = ({x}; {y}). Podaj punkt symetryczny względem początku układu (0; 0).<br><b>A′ = (?; ?)</b> | M:-x,-y | | x!=0&&y!=0 | 2
+
+## Symetria środkowa
+- | Czy prostokąt ma środek symetrii? | Y:1 | | | 0
+- | Czy trójkąt równoboczny ma środek symetrii? | Y:0 | | | 1
+a:2-12 | Punkty A i A′ są symetryczne względem punktu S. |AS| = {a}. Ile wynosi |AA′|? | 2*a | | | 0
+n@3|4|5|6|8 | Czy {n}-kąt foremny ma środek symetrii? | Y:n%2==0 | Tylko wielokąty foremne o parzystej liczbie boków. | | 2
+
+## Środek odcinka
+a:-9-9;b:-9-9;c:-9-9;d:-9-9 | Wyznacz środek odcinka A = ({a}; {b}), B = ({c}; {d}).<br><b>S = (?; ?)</b> | M:(a+c)/2,(b+d)/2 | ((x₁ + x₂) : 2, (y₁ + y₂) : 2) | (a+c)%2==0&&(b+d)%2==0&&(a!=c||b!=d) | 1
+a:-9-9;c:-9-9 | Na osi liczbowej A = {a}, B = {c}. Jaka liczba odpowiada środkowi AB? | (a+c)/2 | | (a+c)%2==0&&a!=c | 0
+a:-5-5;b:-5-5;s:-5-5;t:-5-5 | S = ({s}; {t}) jest środkiem odcinka AB, A = ({a}; {b}). Podaj B.<br><b>B = (?; ?)</b> | M:2*s-a,2*t-b | | a!=s||b!=t | 2
+
+## Długość odcinka
+t:0-3;k:1-2;a=[3,5,6,8][t]*k;b=[4,12,8,6][t]*k;x:-5-5;y:-5-5 | Długość odcinka A = ({x}; {y}), B = ({x+a}; {y-b}) wynosi? | Math.hypot(a,b) | | | 1
+x:-5-5;a:1-9;y:-5-5 | Długość odcinka A = ({x}; {y}), B = ({x}; {y+a}) wynosi? | a | | | 0
+a:1-9;b:1-9 | Ile wynosi kwadrat długości odcinka od (0; 0) do ({a}; {b})? | a*a+b*b | | | 1
+
+## Reguła mnożenia
+a:2-6;b:2-6 | Masz {a} {pl(a,'koszulkę','koszulki','koszulek')} i {b} spodni. Ile różnych zestawów możesz ułożyć? | a*b | | | 0
+a:2-5;b:2-5;c:2-4 | Obiad: {a} {pl(a,'zupa','zupy','zup')}, {b} {pl(b,'drugie danie','drugie dania','drugich dań')}, {c} {pl(c,'deser','desery','deserów')}. Ile różnych obiadów (zupa + danie + deser)? | a*b*c | | | 1
+- | Ile jest liczb trzycyfrowych? | 900 | | | 1
+- | Ile jest liczb dwucyfrowych o różnych cyfrach? | 81 | | | 2
+n:2-4 | Ile jest kodów PIN złożonych z {n} cyfr? | 10**n | | | 1
+
+## Reguła dodawania
+a:2-9;b:2-9 | Na półce jest {a} książek przygodowych i {b} komiksów. Na ile sposobów można wybrać jedną pozycję? | a+b |  | g5(a)&&g5(b) | 0
+- | Ile jest liczb dwucyfrowych zaczynających się cyfrą 1 lub 2? | 20 | | | 1
+a:2-6;b:2-6 | Z miasta A do B {pl(a,'prowadzi','prowadzą','prowadzi')} {a} {pl(a,'droga','drogi','dróg')}, a z A do C – {b} {pl(b,'droga','drogi','dróg')}. Na ile sposobów można wyjechać z A do B lub do C? | a+b | | | 1
+- | Ile jest liczb dwucyfrowych podzielnych przez 2 lub przez 5? | 54 | | | 2
+
+## Prawdopodobieństwo zdarzeń
+c:2-9;b:2-9;z:2-9 | W urnie: {c} czerwonych, {b} białych, {z} zielonych kul. Prawdopodobieństwo wylosowania kuli nie-białej? | F:c+z,b+c+z | | | 1
+- | Rzucamy dwa razy monetą. Jakie jest prawdopodobieństwo wyrzucenia dwóch orłów? | F:1,4 | | | 1
+k:2-6 | Rzucamy kostką. Prawdopodobieństwo wyrzucenia liczby podzielnej przez {k}? | F:Math.floor(6/k),6 | | | 0
+- | Rzucamy dwiema kostkami. Prawdopodobieństwo, że wypadną dwie szóstki? | F:1,36 | | | 2
+n:10-50 | Losujemy liczbę od 1 do {n}. Prawdopodobieństwo, że jest parzysta? | F:Math.floor(n/2),n | | | 0

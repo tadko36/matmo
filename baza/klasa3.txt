@@ -1,0 +1,76 @@
+# 3
+
+## Dodawanie i odejmowanie do 1000
+a:100-800;b:10-199 | <b>{a} + {b} = ?</b> | a+b | | a+b<=1000 | 0
+a:200-999;b:10-199 | <b>{a} − {b} = ?</b> | a-b | | | 1
+a:150-500;b:150-480 | W sklepie było {a} kg ziemniaków. Dowieziono {b} kg. Ile kg jest teraz? | a+b | | a+b<=1000 | 1
+
+## Pełne setki i dziesiątki
+a:1-9;b:1-9 | <b>{a*100} + {b*100} = ?</b> | (a+b)*100 | | a+b<=10 | 0
+a:2-9;b:1-8 | <b>{a*100} − {b*100} = ?</b> | (a-b)*100 | | a>b | 0
+a:12-90;b:11-90 | <b>{a*10} + {b*10} = ?</b> | (a+b)*10 | | a+b<=100 | 1
+
+## Zadania dwudziałaniowe
+a:3-9;b:2-9;c:5-50 | Kupiono {a} zeszytów po {b} zł i piórnik za {c} zł. Ile zapłacono? | a*b+c |  | (a>4)&&g5(a) | 1
+a:100-500;b:20-90;c:20-90 | Na koncie było {a} zł. Wydano {b} zł i {c} zł. Ile zostało? | a-b-c | | a>b+c | 1
+a:2-9;b:2-9;c:20-99 | Mama kupiła {a} kg jabłek po {b} zł. Zapłaciła banknotem 100 zł. Ile reszty dostała? | 100-a*b | | a*b<100&&a>4 | 2
+
+## Mnożenie do 100
+a:2-10;b:2-10 | <b>{a} · {b} = ?</b> | a*b | | | 0
+a:2-10;b:5-10 | W {a} rzędach stoi po {b} krzeseł. Ile jest krzeseł? | a*b |  | g5(b) | 1
+a:2-10;b:2-10 | Ile kosztuje {a} biletów po {b} zł? | a*b |  | (a>4)&&g5(a) | 1
+
+## Dzielenie do 100
+a:2-10;b:2-10 | <b>{a*b} : {a} = ?</b> | b | | | 0
+a:2-10;b:5-10 | {a*b} uczniów podzielono na {a} równe grupy. Ilu jest w grupie? | b | | a>4 | 1
+a:2-10;b:2-10 | Ile razy {a} mieści się w {a*b}? | b | | | 2
+
+## Brakujący czynnik
+a:2-10;b:2-10 | <b>{a} · ? = {a*b}</b> | b | | | 0
+a:2-10;b:2-10 | <b>? · {b} = {a*b}</b> | a | | | 1
+a:2-10;b:2-10 | <b>? : {a} = {b}</b> | a*b | | | 2
+
+## Mnożenie dwucyfrowe przez jednocyfrowe
+a:11-49;b:2-9 | <b>{a} · {b} = ?</b> | a*b | Rozbij: {Math.floor(a/10)*10} · {b} + {a%10} · {b}. | a*b<=500 | 1
+a:11-25;b:2-4 | <b>{a} · {b} = ?</b> | a*b | | | 0
+a:12-30;b:3-7 | Album ma {a} stron, a na każdej jest {b} zdjęć. Ile jest zdjęć? | a*b |  | (b>4)&&g5(a)&&g5(b) | 2
+
+## Połowa, ćwiartka i inne części
+a:2-50 | Ile to połowa z {2*a}? | a | | | 0
+a:2-25 | Ile to ćwiartka z {4*a}? | a | | | 1
+k@3|5|10;a:2-10 | Ile to jedna {({3:'trzecia',5:'piąta',10:'dziesiąta'})[k]} z {k*a}? | a | | | 2
+
+## Jednostki długości
+m:1-9;c:5-95:5 | Ile centymetrów to {m} m {c} cm? | m*100+c | | | 0
+k:1-9 | Ile metrów to {k} km? | k*1000 | 1 km = 1000 m | | 1
+c:2-9;m:1-9 | Ile milimetrów to {c} cm {m} mm? | c*10+m | | | 1
+
+## Masa i pieniądze
+k:1-9 | Ile dekagramów to {k} kg? | k*100 | 1 kg = 100 dag | | 0
+k:1-5;g:100-900:100 | Ile gramów to {k} kg {g} g? | k*1000+g | | | 1
+z:2-9;g:10-90:10;n:2-5 | Długopis kosztuje {z} zł {g} gr. Ile groszy kosztują {n} {pl(n,'długopis','długopisy','długopisów')}? | n*(z*100+g) | | | 2
+
+## Zegar co 5 minut
+h:1-11;m:0-55:5;k:5-40:5 | Jest {h}:{p2(m)}. Która będzie za {k} minut? | T:Math.floor((h*60+m+k)/60),(h*60+m+k)%60 |  | g5(k) | 0
+h:2-11;m:0-55:5;k:5-40:5 | Jest {h}:{p2(m)}. Która była {k} minut temu? | T:Math.floor((h*60+m-k)/60),(h*60+m-k)%60 |  | g5(k) | 1
+h:8-10;m:0-45:15;k:35-90:5 | Mecz zaczął się o {h}:{p2(m)} i trwał {k} minut. O której się skończył? | T:Math.floor((h*60+m+k)/60),(h*60+m+k)%60 |  | g5(k) | 2
+
+## Tygodnie, doby, godziny
+k:2-5 | Ile godzin mają {k} doby? | 24*k | | k<5 | 0
+k:2-9 | Ile dni ma {k} {pl(k,'tydzień','tygodnie','tygodni')}? | 7*k |  |  | 1
+h@48|72|96 | Ile dób to {h} {pl(h,'godzina','godziny','godzin')}? | h/24 |  |  | 1
+
+## Temperatura
+t:5-15;k:2-9 | Rano termometr pokazywał {t}°C, a w południe o {k} stopni więcej. Ile stopni było w południe? | t+k |  | g5(k) | 0
+t:15-30;k:2-9 | Wieczorem temperatura spadła o {k} stopni z {t}°C. Ile wynosi teraz? | t-k |  | g5(k) | 1
+
+## Litry i pojemność
+a:2-9;b:2-9 | W wiadrze jest {a} l wody. Dolano {b} l. Ile litrów jest teraz? | a+b | | | 0
+n:2-6 | Ile półlitrowych butelek napełnisz z {n} l soku? | 2*n | | | 1
+n:2-9 | Ile szklanek po ćwierć litra napełnisz z {n} l mleka? | 4*n | | | 2
+
+## Obwód prostokąta i kwadratu
+a:2-15 | Kwadrat ma bok {a} cm. Jaki ma obwód (cm)? | 4*a | | | 0
+a:2-15;b:2-15 | Prostokąt ma boki {a} cm i {b} cm. Jaki ma obwód (cm)? | 2*(a+b) | | a!=b | 0
+a:2-15 | Obwód kwadratu to {4*a} cm. Jaki ma bok (cm)? | a | | | 1
+a:2-9;b:10-30 | Ogródek ma kształt prostokąta {a} m na {b} m. Ile metrów siatki potrzeba na płot? | 2*(a+b) | | | 2

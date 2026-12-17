@@ -1,0 +1,286 @@
+# 6
+
+## Rachunki pamięciowe
+a:11-99;b:11-99 | <b>{fmt(a/10)} + {fmt(b/10)} = ?</b> | (a+b)/10 | | | 0
+a:2-9;b:2-9 | <b>0,{a} · {b*10} = ?</b> | a*b | | | 1
+a:12-48;b:2-6 | <b>{fmt(a*b/10)} : {b} = ?</b> | a/10 | | | 1
+a:2-9;b:2-9 | <b>{fmt(a/100)} · {b*100} = ?</b> | a*b | | | 2
+a:21-89 | <b>{fmt(a/10)} · 4 + {fmt(a/10)} · 6 = ?</b> | a | Wyłącz wspólny czynnik: {fmt(a/10)} · (4 + 6). | | 2
+a:3-9;b:1-9 | <b>{a} − 0,{b} = ?</b> | a-b/10 | | | 0
+
+## Działania na ułamkach zwykłych
+a:1-5;b@2|3|4|6;c:1-5;e@2|3|4|6 | <b>{F(a,b)} + {F(c,e)} = ?</b> | F:a*e+c*b,b*e | | a<b&&c<e&&b!=e | 0
+w:1-3;a:1-3;b@2|3|4;c:1-5;e@3|4|6 | <b>{M(w,a,b)} · {F(c,e)} = ?</b> | F:(w*b+a)*c,b*e | Zamień liczbę mieszaną na ułamek niewłaściwy. | a<b&&c<e | 1
+w:1-4;a:1-3;b@2|3|4;c:1-3;e@2|3|4 | <b>{M(w,a,b)} : {M(1,c,e)} = ?</b> | F:(w*b+a)*e,b*(e+c) | | a<b&&c<e | 2
+a:1-3;b@2|4|8 | <b>({F(a,b)} + {F(1,2)}) · 4 = ?</b> | F:4*(2*a+b),2*b | | a<b | 2
+w:2-5;a:1-4;b@3|4|5 | <b>{w} − {M(1,a,b)} = ?</b> | F:(w-1)*b-a,b | | a<b | 1
+
+## Ułamek z liczby
+k@2|3|4|5|6|8;x:3-15;n:1-7 | Oblicz {F(n,k)} z {x*k}. | n*x | | n<k | 0
+k@3|4|5;x:2-9 | {F(1,k)} pewnej liczby to {x}. Jaka to liczba? | x*k | | | 1
+k@3|4|5|10;x:6-20;n:1-3 | Trasa ma {x*k} km. Przejechano {F(n,k)} trasy. Ile kilometrów zostało? | x*k-n*x | | n<k | 1
+w:1-3;k@2|4;x:3-9 | Oblicz {M(w,1,k)} liczby {x*k}. | w*x*k+x | | | 2
+k@2|4|5;a:2-9 | Oblicz {F(1,k)} z {fmt(a*k/10)}. | a/10 | | | 2
+
+## Odwrotność liczby
+n:1-9;d:2-9 | Podaj odwrotność liczby {F(n,d)}. | F:d,n | | n!=d | 0
+a:2-12 | Podaj odwrotność liczby {a}. | F:1,a | | | 0
+w:1-4;n:1-4;d:2-5 | Podaj odwrotność liczby {M(w,n,d)}. | F:d,w*d+n | | n<d | 1
+a@2|4|5|8 | Podaj odwrotność liczby {fmt(1/a)} (jako liczbę całkowitą). | a | | | 1
+n:1-9;d:2-9 | Iloczyn liczby {F(n,d)} i jej odwrotności to… | 1 | | n!=d | 2
+
+## Ułamki zwykłe i dziesiętne
+n@1|3;d@2|4 | <b>{F(n,d)} + 0,25 = ?</b> (ułamek dziesiętny) | n/d+0.25 | {F(n,d)} = {fmt(n/d)} | n<d | 0
+a:1-9;b@2|4|5 | <b>0,{a} · {F(1,b)} = ?</b> | a/10/b | | | 1
+a:2-9 | <b>{F(3,4)} − 0,{a} = ?</b> | 0.75-a/10 | | a<8 | 1
+a:2-9;b:2-5 | <b>{fmt(a/10)} : {F(1,b)} = ?</b> | a*b/10 | Dzielenie przez ułamek to mnożenie przez odwrotność. | | 2
+
+## Porównywanie ułamków i dziesiętnych
+n@1|3;d@4|5|8;x:1-99 | Wstaw znak:<br><b>{F(n,d)} … {fmt(x/100)}</b> | #{n/d<x/100?'<':n/d>x/100?'>':'='} ~ {n/d<x/100?'>':'<'} ~ {n/d==x/100?'<':'='} | {F(n,d)} = {fmt(n/d)} | n<d | 1
+x:11-99 | Która liczba jest większa: {F(1,3)} czy {fmt(x/100)}? | #{1/3>x/100?F(1,3):fmt(x/100)} ~ {1/3>x/100?fmt(x/100):F(1,3)} ~ są równe | {F(1,3)} ≈ 0,33 | x!=33 | 2
+a:1-9;b:1-9 | Uporządkuj rosnąco i podaj najmniejszą: 0,{a}; {F(b,10)}; 0,{a}5. | Math.min(a/10,b/10,(a*10+5)/100) | | a!=b | 2
+
+## Proste i odcinki
+a:2-9;b:2-9 | Punkty A, B, C leżą na prostej w tej kolejności. |AB| = {a} cm, |BC| = {b} cm. Ile wynosi |AC| (cm)? | a+b | | | 0
+a:4-16 | Punkt S jest środkiem odcinka AB o długości {a*2} cm. Ile wynosi |AS| (cm)? | a | | | 0
+x:2-9 | Proste k i l są równoległe, odległość między nimi to {x} cm. Prosta m jest równoległa do nich i leży dokładnie pośrodku. Jaka jest odległość m od k (cm)? | x/2 | | | 2
+- | Ile prostych prostopadłych do danej prostej przechodzi przez punkt na tej prostej? | 1 | | | 1
+
+## Okręgi i koła
+r:2-15 | Promień koła ma {r} cm. Ile centymetrów ma średnica? | 2*r | | | 0
+r:3-10;d:1-5 | Dwa okręgi mają promienie {r} cm i {d} cm, a ich środki leżą {r+d} cm od siebie. Ile punktów wspólnych mają? | 1 | Odległość środków = suma promieni. | | 2
+r:2-9;n:3-6 | W rzędzie leży {n} jednakowych krążków o średnicy {2*r} cm, stykających się ze sobą. Jak długi jest rząd (cm)? | n*2*r | | | 1
+- | Cięciwa przechodząca przez środek okręgu to… | #średnica ~ promień ~ łuk ~ styczna | | | 0
+
+## Trójkąty
+a:3-12;b:3-12;c:3-12 | Trójkąt ma boki {a} cm, {b} cm i {c} cm. Ile wynosi obwód (cm)? | a+b+c | | a<b+c&&b<a+c&&c<a+b | 0
+a:3-15 | Obwód trójkąta równobocznego wynosi {3*a} cm. Jaki ma bok (cm)? | a | | | 0
+a:3-12;b:3-9 | Trójkąt równoramienny ma ramię {a} cm i podstawę {b} cm. Oblicz obwód (cm). | 2*a+b | | b<2*a | 1
+a:3-9;b:3-9;c:3-15 | Czy z odcinków {a} cm, {b} cm i {c} cm zbudujesz trójkąt? | Y:a+b>c&&a+c>b&&b+c>a | | | 2
+
+## Czworokąty i wielokąty
+a:3-12;b:3-12 | Równoległobok ma boki {a} cm i {b} cm. Ile wynosi obwód (cm)? | 2*(a+b) | | | 0
+k:5-10 | Ile przekątnych ma wielokąt o {k} bokach? | k*(k-3)/2 | | | 2
+a:2-9;k:5-8 | Wielokąt foremny ma {k} boków po {a} cm. Ile wynosi obwód (cm)? | k*a | | | 1
+- | Czy każdy romb jest równoległobokiem? | Y:1 | | | 0
+- | Czy każdy trapez jest równoległobokiem? | Y:0 | | | 1
+
+## Kąty
+a:10-170 | Kąty przyległe: jeden ma {a}°. Ile stopni ma drugi? | 180-a | | | 0
+a:10-170 | Kąty wierzchołkowe: jeden ma {a}°. Ile ma drugi? | a | | | 0
+a:20-70;b:20-70 | Kąt AOB = {a}°, kąt BOC = {b}° (kąty leżą obok siebie). Ile stopni ma kąt AOC? | a+b | | | 1
+a:30-150:2 | Dwusieczna podzieliła kąt {a}° na dwa równe kąty. Ile stopni ma każdy? | a/2 | | | 1
+h:1-11;m@0|30 | Ile stopni ma kąt między wskazówkami zegara o {h}:{m?'30':'00'}? | Math.min(Math.abs(30*h-5.5*m),360-Math.abs(30*h-5.5*m)) | Wskazówka godzinowa przesuwa się o 30° na godzinę. | | 2
+
+## Kąty w trójkątach i czworokątach
+a:20-80;b:20-80 | Dwa kąty trójkąta mają {a}° i {b}°. Ile stopni ma trzeci? | 180-a-b | | | 0
+a:40-130;b:40-130;c:40-130 | Trzy kąty czworokąta mają {a}°, {b}° i {c}°. Ile stopni ma czwarty? | 360-a-b-c | | 360-a-b-c>20&&360-a-b-c<180 | 1
+a:20-70 | W trójkącie prostokątnym jeden kąt ostry jest {a}°. Ile ma drugi? | 90-a | | | 1
+a:20-80:2 | Trójkąt równoramienny ma kąt przy wierzchołku {a}°. Ile mają kąty przy podstawie? | (180-a)/2 | | | 2
+k:2-4 | Kąty trójkąta mają się do siebie jak 1 : 2 : {k}. Ile stopni ma najmniejszy kąt? | 180/(3+k) | Wszystkich części jest {3+k}. | 180%(3+k)==0 | 2
+
+## Kalendarz i czas
+h:6-11;m:0-55:5;k:35-170:5 | Wyjazd był o {h}:{p2(m)}, a podróż trwała {Math.floor(k/60)} godz. {k%60} min. O której był przyjazd? | T:Math.floor((h*60+m+k)/60),(h*60+m+k)%60 | | k>=60 | 1
+d:1-28;k:5-20 | Paweł wyjechał na obóz {d} lipca na {k} dni. Którego lipca (lub sierpnia) wróci? Podaj dzień miesiąca. | (d+k-1)%31+1 | Lipiec ma 31 dni. | | 2
+y@2024|2028|2032|2025|2026|2027 | Ile dni ma rok {y}? | y%4==0?366:365 | Rok przestępny dzieli się przez 4 (z wyjątkami co 100 lat). | | 1
+y:1501-2099 | Do którego wieku należy rok {y}? Podaj numer cyframi arabskimi. | Math.ceil(y/100) | | y%100!=0 | 0
+s:2-9 | Ile sekund ma {s} godziny? | s*3600 | | | 1
+
+## Jednostki długości i masy
+k:2-9;d:10-990:10 | <b>{k} kg {d} g = ? g</b> | k*1000+d | | | 0
+x:15-95 | <b>{x} dag = ? kg</b> | x/100 | | | 1
+x:2-95 | <b>{x} mm = ? m</b> | x/1000 | | | 2
+x:25-975:25 | <b>{x} m = ? km</b> | x/1000 | | | 1
+t:2-9;k:100-900:100 | <b>{fmt(t+k/1000)} t = ? kg</b> | t*1000+k | | | 2
+
+## Skala
+s@10000|20000|50000|100000;x:2-9 | Na mapie w skali 1 : {s} odległość wynosi {x} cm. Ile to kilometrów? | x*s/100000 | | | 0
+s@100000|200000|500000;k:2-9 | Odległość {k*s/100000} km na mapie w skali 1 : {s} to ile centymetrów? | k | | | 1
+s@50|100|200;x:3-9;y:2-6 | Na planie w skali 1 : {s} pokój ma wymiary {x} cm × {y} cm. Ile m² ma pokój naprawdę? | x*y*s*s/10000 | Najpierw zamień wymiary na metry. | | 2
+a:2-9;k@10|20|50 | Mrówka ma {a} mm. Narysowano ją w skali {k} : 1. Ile centymetrów ma na rysunku? | a*k/10 | | | 1
+
+## Zaokrąglanie
+n:1000-99999;p@10|100|1000 | Zaokrąglij {n} do {({10:'dziesiątek',100:'setek',1000:'tysięcy'})[p]}. | Math.round(n/p)*p | | n%p!=p/2 | 0
+x:1001-9999 | Zaokrąglij {fmt(x/100)} do części dziesiątych. | Math.round(x/10)/10 | | x%10!=5 | 0
+p:10000-99999 | Miasto ma {p} mieszkańców. Zaokrąglij tę liczbę do tysięcy. | Math.round(p/1000)*1000 | | p%1000!=500 | 1
+a:205-995;k@3|6|7 | Podziel {a} zł na {k} osób i zaokrąglij wynik do groszy (zł). | Math.round(a*100/k)/100 |  | (a%k!=0)&&g5(k) | 2
+
+## Odczytywanie informacji
+a:12-40;b:12-40;c:12-40 | Ile osób odwiedziło bibliotekę w sumie?{table(['Dzień','Pn','Wt','Śr'],[['Osoby',a,b,c]])} | a+b+c | | | 0
+a:12-40;b:12-40;c:12-40 | W którym dniu bibliotekę odwiedziło najwięcej osób?{table(['Dzień','Pn','Wt','Śr'],[['Osoby',a,b,c]])} | #{['Pn','Wt','Śr'][[a,b,c].indexOf(Math.max(a,b,c))]} ~ {['Pn','Wt','Śr'][[a,b,c].indexOf(Math.min(a,b,c))]} ~ {['Pn','Wt','Śr'][3-[a,b,c].indexOf(Math.max(a,b,c))-[a,b,c].indexOf(Math.min(a,b,c))]} | | a!=b&&b!=c&&a!=c | 0
+p:25-45;q:15-35 | O ile złotych bilet ulgowy jest tańszy od normalnego?{table(['Bilet','Cena'],[['normalny',p+' zł'],['ulgowy',q+' zł']])} | p-q | | p>q | 1
+a:2-6;b:2-6;p:3-9;q:2-6 | Ile zapłaci rodzina za {a} biletów normalnych i {b} ulgowych?{table(['Bilet','Cena'],[['normalny',(p*2)+' zł'],['ulgowy',q+' zł']])} | a*p*2+b*q |  | g5(a) | 2
+
+## Średnia arytmetyczna
+a:2-10;b:2-10;c:2-10 | Oblicz średnią liczb {a}, {b}, {c}. | (a+b+c)/3 | Suma : liczba składników. | (a+b+c)%3==0 | 0
+a:3-6;b:3-6;c:3-6;d:3-6 | Ola dostała oceny {a}, {b}, {c}, {d}. Jaka jest średnia jej ocen? | (a+b+c+d)/4 | | (a+b+c+d)%4==0 | 1
+a:120-160;b:120-160;c:120-160 | Wzrost trojga dzieci: {a} cm, {b} cm, {c} cm. Jaka jest średnia (cm)? | (a+b+c)/3 | | (a+b+c)%3==0 | 1
+s:3-5;n:3-5;x:2-6 | Średnia {n} liczb wynosi {s}. Ile wynosi ich suma? | s*n | | | 2
+
+## Prędkość, droga, czas
+v:40-90:5;t:2-5 | Samochód jedzie z prędkością {v} km/h. Ile kilometrów przejedzie w ciągu {t} godz.? | v*t | s = v · t | | 0
+v:3-6;t:2-4 | Turysta idzie z prędkością {v} km/h. Ile kilometrów przejdzie w {t} godz.? | v*t | | | 0
+v:10-25;t:2-6 | Rowerzysta przejechał {v*t} km w ciągu {t} godz. Z jaką średnią prędkością jechał (km/h)? | v | v = s : t | | 1
+v:50-100:10;t:2-5 | Pociąg pokonał {v*t} km z prędkością {v} km/h. Ile godzin jechał? | t | t = s : v | | 1
+v:4-12 | Ile kilometrów pokona biegacz w ciągu pół godziny przy prędkości {v*2} km/h? | v | | | 1
+v:40-80:20;m@15|30|45 | Autobus jedzie z prędkością {v} km/h. Ile kilometrów przejedzie w {m} minut? | v*m/60 | {m} min = {F(m,60)} godz. | g5(m) | 2
+v:2-6 | Ślimak pokonuje {v} cm na minutę. Ile metrów pokona w ciągu godziny? | v*60/100 | | | 2
+
+## Pole prostokąta
+a:3-20;b:3-20 | Oblicz pole prostokąta {a} m × {b} m (m²). | a*b | | | 0
+a:12-48;b:12-48 | Oblicz pole prostokąta o bokach {fmt(a/10)} m i {fmt(b/10)} m (m²). | a*b/100 | | | 2
+a:4-12;b:2-8 | Ściana ma {a} m długości i {b} m wysokości. Puszka farby wystarcza na 10 m². Ile puszek trzeba kupić? | Math.ceil(a*b/10) | | | 2
+a:3-9 | Pole kwadratu to {a*a} cm². Ile wynosi jego obwód (cm)? | 4*a | | | 1
+
+## Pole równoległoboku i rombu
+a:3-15;h:2-12 | Równoległobok ma podstawę {a} cm i wysokość {h} cm. Oblicz pole (cm²). | a*h | | | 0
+e:2-14;f:2-14 | Romb ma przekątne {e} cm i {f} cm. Oblicz pole (cm²). | e*f/2 | | e*f%2==0 | 0
+a:3-12;h:2-12 | Pole rombu wynosi {a*h} cm², a jego bok ma {a} cm. Ile wynosi wysokość (cm)? | h | | h<=a | 1
+a:4-12;b:3-10;h:2-8 | Równoległobok ma boki {a} cm i {b} cm, a wysokość opuszczona na bok {a} cm ma {h} cm. Ile wynosi wysokość opuszczona na drugi bok (cm)? | a*h/b | P = {a*h} cm² | (a*h)%b==0&&h<b | 2
+
+## Pole trapezu
+a:4-16;b:2-12;h:2-10 | Trapez ma podstawy {a} cm i {b} cm, a wysokość {h} cm. Oblicz pole (cm²). | (a+b)*h/2 | | (a+b)*h%2==0&&a!=b | 0
+a:8-20;b:4-12;h:4-10 | Ogródek w kształcie trapezu ma podstawy {a} m i {b} m oraz wysokość {h} m. Ile metrów kwadratowych ma ogródek? | (a+b)*h/2 | | (a+b)*h%2==0&&a>b | 1
+a:4-12;b:2-10;h:2-10 | Pole trapezu wynosi {(a+b)*h/2} cm², a jego podstawy to {a} cm i {b} cm. Ile wynosi wysokość (cm)? | h | | (a+b)*h%2==0&&a>b | 2
+
+## Procent jako ułamek
+p@10|20|25|40|50|60|75|80 | Zapisz {p}% jako ułamek nieskracalny. | F:p,100 | | | 0
+d@2|4|5|10|20|25;n:1-3 | Ile procent to {F(n,d)}? (podaj liczbę) | n*100/d | | n<d | 0
+p@5|15|35|45|12|8 | Zapisz {p}% jako ułamek nieskracalny. | F:p,100 | | | 1
+- | Jaki procent to połowa? (podaj liczbę) | 50 | | | 0
+- | Jaki procent to trzy czwarte? (podaj liczbę) | 75 | | | 1
+
+## Procent jako ułamek dziesiętny
+p:1-99 | Zapisz {p}% jako ułamek dziesiętny. | p/100 | | | 0
+x:1-99 | Zapisz {fmt(x/100)} w procentach (podaj liczbę). | x | | | 0
+p:101-250 | Zapisz {p}% jako ułamek dziesiętny. | p/100 | | | 2
+x:1-9 | Zapisz {fmt(x/1000)} w procentach (podaj liczbę). | x/10 | | | 2
+
+## Jaki to procent?
+b@20|25|50;a:1-19 | Jakim procentem liczby {b} jest {a}? (podaj liczbę) | a*100/b | | a<b | 0
+n:20-40 | W klasie jest {n} uczniów, a {n/4} z nich gra na instrumencie. Jaki to procent klasy? (podaj liczbę) | 25 | | n%4==0 | 1
+a:2-9 | Na {a*10} pytań testu Kuba odpowiedział dobrze na {a*8}. Jaki procent odpowiedzi był dobry? (podaj liczbę) | 80 | | | 1
+z:2-9;d:1-9 | Z {z*100} zł wydano {d*z*10} zł. Jaki procent pieniędzy wydano? (podaj liczbę) | d*10 | | | 2
+
+## Procenty na diagramach
+t:2-10;p@10|20|25|40|50 | W ankiecie wzięło udział {t*20} uczniów. Na diagramie {p}% wybrało koszykówkę. Ilu uczniów to jest? | t*20*p/100 | | | 0
+p:10-40;q:10-40 | Diagram kołowy: {p}% – piłka nożna, {q}% – siatkówka, reszta – pływanie. Jaki procent wybrało pływanie? (podaj liczbę) | 100-p-q | Całe koło to 100%. | | 1
+p@25|50|10|20 | Jaki kąt na diagramie kołowym odpowiada {p}%? (w stopniach) | p*360/100 | Całe koło to 360°. | | 2
+
+## Procent z liczby
+p@10|20|25|50|5;x:2-20 | Oblicz {p}% z {x*20}. | x*20*p/100 | | | 0
+p@15|30|40|60|75;x:2-10 | Oblicz {p}% z {x*20}. | x*20*p/100 | | | 1
+p@10|20|25|50;z:2-20 | Kurtka kosztuje {z*20} zł. Ile złotych to {p}% tej ceny? | z*20*p/100 | | | 1
+p@1|2|3|5|8;x:2-9 | Oblicz {p}% z {x*100}. | p*x | | | 2
+
+## Obniżki i podwyżki
+p@10|20|25|50;z:2-20 | Buty kosztowały {z*20} zł. Cenę obniżono o {p}%. Ile kosztują teraz (zł)? | z*20*(100-p)/100 | | | 0
+p@10|20|25|50;z:2-20 | Bilet kosztował {z*20} zł. Cenę podniesiono o {p}%. Ile kosztuje teraz (zł)? | z*20*(100+p)/100 | | | 1
+p@10|20|30|40;z:2-10 | Rower kosztował {z*100} zł. Po obniżce kosztuje {z*(100-p)} zł. O ile procent obniżono cenę? (podaj liczbę) | p | | | 2
+p@10|20;z:3-9 | Cenę {z*100} zł najpierw podniesiono o {p}%, a potem obniżono o {p}%. Jaka jest cena końcowa (zł)? | z*(100+p)*(100-p)/100 | | | 2
+
+## Porównywanie liczb
+a:-20-20;b:-20-20 | Wstaw znak:<br><b>{a} … {b}</b> | #{a<b?'<':'>'} ~ {a<b?'>':'<'} ~ = | | a!=b | 0
+a:-9--1;b:1-9 | Wstaw znak:<br><b>{fmt(a/10)} … −{fmt(b/10)}</b> | #{a/10<-b/10?'<':a/10>-b/10?'>':'='} ~ {a/10<-b/10?'>':'<'} ~ {a==-b?'<':'='} | | | 1
+a:-20--1;b:-20--1;c:-20--1 | Najniższa temperatura z {a}°C, {b}°C, {c}°C to ile stopni? | Math.min(a,b,c) | | a!=b&&b!=c&&a!=c | 1
+
+## Dodawanie i odejmowanie
+a:-20-20;b:-20-20 | <b>{a} + {b<0?'('+fmt(b)+')':b} = ?</b> | a+b | | b!=0 | 0
+a:-20-20;b:-20-20 | <b>{a} − {b<0?'('+fmt(b)+')':b} = ?</b> | a-b | | b!=0 | 1
+t:-12--2;k:3-15 | O północy było {t}°C. Do południa temperatura wzrosła o {k}°. Ile stopni było w południe? | t+k | | | 1
+a:-9--1;b:1-9 | Jaka jest różnica temperatur między {b}°C a {a}°C? | b-a | | | 2
+
+## Wartość bezwzględna
+a:-30--1 | Ile wynosi |{a}|? | -a | | | 0
+a:-15--1;b:1-15 | <b>|{a}| + |{b}| = ?</b> | b-a | | | 1
+a:1-15 | Ile liczb całkowitych ma wartość bezwzględną równą {a}? | 2 | | | 2
+a:-9--1;b:-9--1 | <b>|{a} + ({b})| = ?</b> | -(a+b) | | | 2
+
+## Kolejność działań z całkowitymi
+a:-9-9;b:-9-9;c:-9-9 | <b>{a} · {b<0?'('+fmt(b)+')':b} + {c<0?'('+fmt(c)+')':c} = ?</b> | a*b+c | | a!=0&&b!=0&&c!=0 | 0
+a:-9-9;b:-9-9;c:-9-9 | <b>({a} + {b<0?'('+fmt(b)+')':b}) · {c<0?'('+fmt(c)+')':c} = ?</b> | (a+b)*c | | a!=0&&b!=0&&c!=0 | 1
+a:-5--2;b:2-9 | <b>({a})<sup>2</sup> − {b} = ?</b> | a*a-b | | | 1
+k:-6--2;q:-6-6;c:-9-9 | <b>{k*q} : ({k}) − {c<0?'('+fmt(c)+')':c} = ?</b> | q-c | | q!=0&&c!=0 | 2
+
+## Potęgi liczb całkowitych
+a:-6--2 | <b>({a})<sup>2</sup> = ?</b> | a*a | | | 0
+a:-4--2 | <b>({a})<sup>3</sup> = ?</b> | a**3 | | | 1
+a:2-5 | <b>−{a}<sup>2</sup> = ?</b> | -a*a | Najpierw potęga, potem minus. | | 2
+n:2-9 | <b>(−1)<sup>{n}</sup> = ?</b> | n%2?-1:1 | | | 1
+
+## Zapisywanie wyrażeń
+a:2-9 | Zapisz wyrażeniem: liczba o {a} większa od x. | #x + {a} ~ {a}x ~ x − {a} ~ x : {a} | | | 0
+a:2-9 | Zapisz wyrażeniem: liczba {a} razy większa od x. | #{a}x ~ x + {a} ~ x : {a} ~ x − {a} | | | 0
+a:2-9 | Zapisz wyrażeniem: połowa liczby x powiększona o {a}. | #x : 2 + {a} ~ (x + {a}) : 2 ~ 2x + {a} ~ x − {a} : 2 | | | 1
+c:2-9 | Zeszyt kosztuje {c} zł. Ile zapłacisz za n zeszytów? | #{c}n zł ~ n + {c} zł ~ {c} : n zł ~ n − {c} zł | | | 1
+a:2-9 | Ala ma x lat, a jej brat jest o {a} {pl(a,'rok','lata','lat')} starszy. Ile lat będą mieli razem za 2 lata? | #2x + {a+4} ~ 2x + {a} ~ x + {a+2} ~ 2x + {a+2} | | | 2
+
+## Wartość wyrażenia
+x:1-9;a:2-9;b:1-9 | Oblicz wartość wyrażenia {a}x + {b} dla x = {x}. | a*x+b | | | 0
+x:-5--1;a:2-9;b:1-9 | Oblicz wartość wyrażenia {a}x − {b} dla x = {x}. | a*x-b | | | 1
+x:1-6;y:1-6 | Oblicz wartość wyrażenia x<sup>2</sup> + 2xy dla x = {x}, y = {y}. | x*x+2*x*y | | | 2
+a:2-6 | Oblicz pole kwadratu o boku a dla a = {a} (wzór P = a<sup>2</sup>). | a*a | | | 0
+
+## Upraszczanie wyrażeń
+a:2-9;b:2-9 | Uprość: <b>{a}x + {b}x</b> | #{a+b}x ~ {a*b}x ~ {a+b}x² ~ {a}x{b} | | | 0
+a:5-12;b:2-4 | Uprość: <b>{a}x − {b}x</b> | #{a-b}x ~ {a+b}x ~ {a-b} ~ {a*b}x | | | 0
+a:2-9;b:2-9;c:2-9 | Uprość: <b>{a}x + {b} + {c}x</b> | #{a+c}x + {b} ~ {a+b+c}x ~ {a+c+b} ~ {a*c}x + {b} | | | 1
+a:2-6;b:2-6 | Uprość: <b>{a} · {b}x</b> | #{a*b}x ~ {a+b}x ~ {a}{b}x ~ {a*b} | | | 1
+a:2-9;b:2-9;c:2-9;d:2-9 | Uprość: <b>{a}x + {b}y − {c}x + {d}y</b> | #{cf(a-c,'x')} + {b+d}y ~ {a+c}x + {b+d}y ~ {cf(a-c,'x')} − {b+d}y ~ {a-c+b+d}xy | | a>c | 2
+
+## Liczba spełniająca równanie
+x:1-9;a:2-6;b:1-9 | Która liczba spełnia równanie <b>{a}x + {b} = {a*x+b}</b>? | #{x} ~ {x+1} ~ {x+2} ~ {Math.max(0,x-1)} | | x>1 | 0
+x:1-9;a:2-6 | Czy liczba {x} spełnia równanie <b>{a}x = {a*x}</b>? | Y:1 | | | 0
+x:1-9;a:2-6;b:1-9 | Czy liczba {x+1} spełnia równanie <b>{a}x − {b} = {a*x-b}</b>? | Y:0 | | | 1
+x:-5--1;a:2-5 | Która liczba spełnia równanie <b>{a}x = {a*x}</b>? | #{x} ~ {-x} ~ {x-1} ~ {a} | | | 2
+
+## Rozwiązywanie równań
+x:2-20;a:2-30 | Rozwiąż: <b>x + {a} = {x+a}</b>. x = ? | x | | | 0
+x:2-12;a:2-9 | Rozwiąż: <b>{a}x = {a*x}</b>. x = ? | x | | | 0
+x:2-12;a:2-9;b:1-20 | Rozwiąż: <b>{a}x + {b} = {a*x+b}</b>. x = ? | x | Najpierw odejmij {b}, potem podziel przez {a}. | | 1
+x:2-12;a:2-9;b:1-20 | Rozwiąż: <b>{a}x − {b} = {a*x-b}</b>. x = ? | x | | | 1
+x:2-9;a:2-5 | Rozwiąż: <b>x : {a} = {x}</b>. x = ? | a*x | | | 2
+
+## Zadania tekstowe
+x:5-20;a:2-9 | Pomyślałem liczbę, dodałem {a} i otrzymałem {x+a}. Jaką liczbę pomyślałem? | x | | | 0
+x:3-12;a:2-6 | Pomyślałem liczbę, pomnożyłem przez {a} i otrzymałem {a*x}. Jaka to liczba? | x | | | 0
+x:3-12;a:2-6;b:2-9 | Pomyślałem liczbę, pomnożyłem ją przez {a} i dodałem {b}. Wyszło {a*x+b}. Jaka to liczba? | x | {a}x + {b} = {a*x+b} | | 1
+x:5-15;d:2-9 | Kuba jest o {d} {pl(d,'rok','lata','lat')} starszy od Ani. Razem mają {2*x+d} lat. Ile lat ma Ania? | x | x + x + {d} = {2*x+d} | g5(2*x+d) | 2
+c:2-9;n:2-6;z:2-9 | Za {n} {pl(n,'zeszyt','zeszyty','zeszytów')} i blok za {z} zł zapłacono {n*c+z} zł. Ile kosztuje jeden zeszyt (zł)? | c | | | 2
+
+## Prostopadłościany i sześciany
+a:2-9;b:2-9;c:2-9 | Oblicz sumę długości krawędzi prostopadłościanu {a} cm × {b} cm × {c} cm (cm). | 4*(a+b+c) | | | 0
+a:2-12 | Suma krawędzi sześcianu wynosi {12*a} cm. Jaka jest krawędź (cm)? | a | | | 1
+a:2-9 | Oblicz objętość sześcianu o krawędzi {a} cm (cm³). | a**3 | | | 0
+v@8|27|64|125|216 | Objętość sześcianu to {v} cm³. Jaka jest krawędź (cm)? | Math.round(Math.cbrt(v)) | | | 2
+
+## Graniastosłupy proste
+n:3-8 | Ile krawędzi ma graniastosłup o podstawie {['','','','trójkąta','czworokąta','pięciokąta','sześciokąta','siedmiokąta','ośmiokąta'][n]}? | 3*n | | | 0
+n:3-8 | Ile ścian ma graniastosłup o podstawie {['','','','trójkąta','czworokąta','pięciokąta','sześciokąta','siedmiokąta','ośmiokąta'][n]}? | n+2 | | | 0
+n:3-8 | Graniastosłup ma {2*n} wierzchołków. Ile boków ma jego podstawa? | n | | | 1
+n:3-10 | Graniastosłup ma {n+2} ścian. Ile ma krawędzi? | 3*n | | | 2
+a:2-9;h:3-12 | Graniastosłup prawidłowy trójkątny ma krawędź podstawy {a} cm i wysokość {h} cm. Ile wynosi suma długości wszystkich krawędzi (cm)? | 6*a+3*h | | | 2
+
+## Siatki brył
+a:2-9 | Siatka sześcianu ma pole {6*a*a} cm². Jaka jest krawędź sześcianu (cm)? | a | | | 2
+n:3-8 | Z ilu ścian składa się siatka graniastosłupa o podstawie {['','','','trójkąta','czworokąta','pięciokąta','sześciokąta','siedmiokąta','ośmiokąta'][n]}? | n+2 | | | 1
+- | Ile kwadratów ma siatka sześcianu? | 6 | | | 0
+- | Ile trójkątów ma siatka ostrosłupa o podstawie kwadratowej? | 4 | | | 1
+
+## Pole powierzchni
+a:2-9 | Oblicz pole powierzchni sześcianu o krawędzi {a} cm (cm²). | 6*a*a | | | 0
+a:2-9;b:2-9;c:2-9 | Oblicz pole powierzchni prostopadłościanu {a} cm × {b} cm × {c} cm (cm²). | 2*(a*b+b*c+a*c) | | | 1
+a:2-9 | Pole powierzchni sześcianu wynosi {6*a*a} cm². Ile wynosi pole jednej ściany (cm²)? | a*a | | | 1
+a:3-8;h:3-10 | Pudełko bez pokrywki ma dno {a} dm × {a} dm i wysokość {h} dm. Ile dm² tektury zużyto? | a*a+4*a*h | | | 2
+
+## Objętość graniastosłupa
+p:4-30;h:2-12 | Pole podstawy graniastosłupa to {p} cm², a wysokość {h} cm. Oblicz objętość (cm³). | p*h | V = Pp · H | | 0
+a:2-8;b:2-8;h:2-10 | Podstawą graniastosłupa jest trójkąt prostokątny o przyprostokątnych {a} cm i {b} cm. Wysokość to {h} cm. Oblicz objętość (cm³). | a*b*h/2 | | a*b%2==0 | 1
+p:5-20;v:2-10 | Objętość graniastosłupa to {p*v} cm³, a pole podstawy {p} cm². Ile wynosi wysokość (cm)? | v | | | 2
+a:2-6;h:2-10 | Basen ma kształt prostopadłościanu o dnie {a*5} m × {a*2} m i głębokości {fmt(h/5)} m. Ile m³ wody mieści? | a*a*10*h/5 | | | 2
+
+## Ostrosłupy
+n:3-8 | Ile krawędzi ma ostrosłup o podstawie {['','','','trójkąta','czworokąta','pięciokąta','sześciokąta','siedmiokąta','ośmiokąta'][n]}? | 2*n | | | 0
+n:3-8 | Ile wierzchołków ma ostrosłup o podstawie {['','','','trójkąta','czworokąta','pięciokąta','sześciokąta','siedmiokąta','ośmiokąta'][n]}? | n+1 | | | 0
+n:3-9 | Ostrosłup ma {2*n} krawędzi. Ile ma ścian? | n+1 | | | 1
+a:2-9;b:3-12 | Ostrosłup prawidłowy czworokątny ma krawędź podstawy {a} cm i krawędź boczną {b} cm. Ile wynosi suma długości krawędzi (cm)? | 4*a+4*b | | | 2

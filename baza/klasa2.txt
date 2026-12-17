@@ -1,0 +1,62 @@
+# 2
+
+## Dziesiątki i jedności
+d:1-9;j:0-9 | Ile dziesiątek ma liczba {d*10+j}? | d | | | 0
+d:1-9;j:0-9 | Jaka liczba ma {d} {pl(d,'dziesiątkę','dziesiątki','dziesiątek')} i {j} {pl(j,'jedność','jedności','jedności')}? | d*10+j | | | 0
+d:1-9;j:1-9 | <b>{d*10} + {j} = ?</b> | d*10+j | | | 1
+
+## Bez przekraczania progu
+a:11-88;b:1-9 | <b>{a} + {b} = ?</b> | a+b | | a%10+b<10 | 0
+a:21-99;b:11-88 | <b>{a} − {b} = ?</b> | a-b | | a%10>=b%10&&a>b | 1
+a:11-77;b:11-22 | <b>{a} + {b} = ?</b> | a+b | | a%10+b%10<10&&a+b<100 | 1
+
+## Z przekraczaniem progu
+a:11-88;b:2-9 | <b>{a} + {b} = ?</b> | a+b | Dopełnij do pełnej dziesiątki. | a%10+b>=10&&a+b<100 | 0
+a:21-99;b:2-9 | <b>{a} − {b} = ?</b> | a-b | Odejmij najpierw do pełnej dziesiątki. | a%10<b | 1
+a:15-69;b:15-29 | <b>{a} + {b} = ?</b> | a+b | | a%10+b%10>=10&&a+b<100 | 2
+
+## Zadania z treścią
+a:20-60;b:5-30 | W bibliotece było {a} książek. Dokupiono {b}. Ile jest teraz książek? | a+b |  | (a+b<100)&&g5(a) | 0
+a:30-90;b:5-25 | Na parkingu stało {a} aut. Odjechało {b}. Ile aut zostało? | a-b |  | g5(a) | 0
+a:20-50;b:5-20 | Tata ma {a} lat, a mama jest o {b} {pl(b,'rok','lata','lat')} młodsza. Ile lat ma mama? | a-b |  | g5(a) | 1
+a:10-30;b:5-20;c:5-20 | W autobusie było {a} osób. Wsiadło {b}, a wysiadło {c}. Ile osób jest w autobusie? | a+b-c |  | g5(a)&&a+b>c | 2
+
+## Złote i grosze
+z:1-9;g:10-90:10 | Ile groszy to {z} zł {g} gr? | z*100+g | 1 zł = 100 gr | | 1
+z:1-9 | Ile groszy to {z} zł? | z*100 | | | 0
+g:2-9 | Ile złotych to {g*100} groszy? | g |  | g5(g*100) | 1
+
+## Zakupy i reszta
+a:2-9;b:2-9 | Bułka kosztuje {a} zł, a sok {b} zł. Ile trzeba zapłacić? | a+b | | | 0
+a:11-49 | Zabawka kosztuje {a} zł. Płacisz banknotem 50 zł. Ile reszty dostaniesz? | 50-a | | | 1
+a:3-9;n:2-4 | Zeszyt kosztuje {a} zł. Ile zapłacisz za {n} zeszyty? | a*n | | | 2
+
+## Mnożenie do 30
+a:2-5;b:2-6 | <b>{a} · {b} = ?</b> | a*b | | a*b<=30 | 0
+a:2-5;b:2-6 | Na {a} talerzach leży po {b} ciastek. Ile ciastek jest razem? | a*b |  | (a*b<=30&&b>4)&&g5(b) | 1
+a:2-5;b:2-6 | Ile nóg mają {a} {pl(a,'pies','psy','psów')}? | 4*a | | a<5 | 1
+
+## Dzielenie do 30
+a:2-5;b:2-6 | <b>{a*b} : {a} = ?</b> | b | | a*b<=30 | 0
+a:2-5;b:2-6 | {a*b} cukierków podzielono po równo między {a} dzieci. Ile dostało każde? | b |  | (a*b<=30&&a*b>4)&&g5(a*b) | 1
+a:2-5;b:5-6 | {a*b} jajek włożono do wytłaczanek po {b}. Ile wytłaczanek zapełniono? | a |  | g5(a*b) | 2
+
+## Zadania na mnożenie
+a:2-5;b:2-5 | Rower ma 2 koła. Ile kół ma {a} {pl(a,'rower','rowery','rowerów')}? | 2*a | | | 0
+a:2-5 | Trójkąt ma 3 boki. Ile boków mają razem {a} trójkąty? | 3*a | | a<5 | 1
+a:2-5;c:2-5 | Lizak kosztuje {c} zł. Ile kosztują {a} lizaki? | a*c | | a<5 | 1
+
+## Godziny i połówki
+h:1-11 | Która godzina będzie pół godziny po {h}:00? | T:h,30 | | | 0
+h:1-11 | Która godzina będzie pół godziny po {h}:30? | T:h+1,0 | | | 1
+h:7-10;k:1-3 | Film zaczął się o {h}:30 i trwał {k} godziny. O której się skończył? | T:h+k,30 | | k>1 | 2
+
+## Kalendarz
+m:0-11 | Jaki miesiąc jest po miesiącu {['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'][m]}? | #{['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'][(m+1)%12]} ~ {['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'][(m+11)%12]} ~ {['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'][(m+2)%12]} | | | 0
+- | Ile miesięcy ma rok? | 12 | | | 0
+k:2-4 | Ile dni mają {k} tygodnie? | 7*k | | | 1
+
+## Centymetry i metry
+m:1-9 | Ile centymetrów ma {m} m? | m*100 | 1 m = 100 cm | | 0
+a:10-60;b:10-30 | Wstążka miała {a} cm. Odcięto {b} cm. Ile cm zostało? | a-b | | a>b | 1
+m:1-4;c:10-90:10 | Ile centymetrów to {m} m {c} cm? | m*100+c | | | 2
