@@ -501,6 +501,33 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 .st-adv.winter .unit:before{content:"";position:absolute;left:-3px;right:-3px;top:-9px;height:30px;border-radius:14px 14px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V12C10 4 30 3 55 8C85 1 115 6 150 5C180 0 215 7 245 5C275 1 305 7 335 4C365 1 390 4 400 12V24z' fill='%23eef7ff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 2px 0 rgba(150,190,230,.7));pointer-events:none;-webkit-mask:linear-gradient(#000 0 72%,transparent 72%);mask:linear-gradient(#000 0 72%,transparent 72%)}
 @media(prefers-reduced-motion:reduce){.st-adv .node.cur .go{animation:none}}
 
+
+/* ---------- trasa: Przygoda v2 ---------- */
+#path.st-adv .path{gap:30px;padding:46px 0 46px}
+.st-adv .trail .road{fill:none;stroke:color-mix(in srgb,var(--c) 16%,transparent);stroke-width:30;stroke-linecap:round}
+.st-adv .trail .roadD{fill:none;stroke:color-mix(in srgb,var(--c) 42%,transparent);stroke-width:30;stroke-linecap:round}
+.st-adv .trail .roadM{fill:none;stroke:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.18));stroke-width:3.5;stroke-linecap:round;stroke-dasharray:2 14}
+.st-adv .trail .dsym{fill:var(--c);opacity:.16;font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;text-anchor:middle;dominant-baseline:middle}
+.st-adv .trail .dsh{fill:none;stroke:var(--c);stroke-width:3.5;opacity:.15;stroke-linejoin:round}
+.st-adv .node.done .c{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 78%,#fff),var(--c));box-shadow:0 8px 0 color-mix(in srgb,var(--c) 60%,#000)}
+.st-adv .node.done .c svg path{fill:#fff}
+.st-adv .node.done .c:before{display:none}
+.st-adv .node.done .c{position:relative}
+.st-adv .node .n{display:block;position:absolute;top:50%;transform:translateY(-62%);white-space:nowrap;text-align:left;pointer-events:none}
+.st-adv .node.l .n{right:calc(100% + 6px);text-align:right}
+.st-adv .node:not(.l) .n{left:calc(100% + 6px)}
+.st-adv .node .n b{display:block;font:800 13px Nunito,sans-serif;color:var(--soft);letter-spacing:.02em}
+.st-adv .node .n small{display:none}
+.st-adv .node.cur .n b{color:var(--c);font-size:14px}
+.st-adv .node.lock .n b{opacity:.65}
+.st-adv .node.cur{margin:58px 0 18px}
+.st-adv .node.cur .n{display:none}
+#path.st-adv .tdiv{flex-direction:column;gap:2px;width:auto;max-width:86%;margin:20px auto 6px;padding:10px 20px 11px;background:var(--card);border:2.5px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:18px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 30%,var(--line));align-items:center}
+#path.st-adv .tdiv:before,#path.st-adv .tdiv:after{display:none}
+#path.st-adv .tdiv span{display:block;font:800 11px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+#path.st-adv .tdiv b{color:var(--ink);font:800 16px/1.25 Nunito,sans-serif;max-width:none;text-align:center}
+.st-adv .chest{margin:-6px auto}
+
 /* ---------- zadania interaktywne ---------- */
 .wdg{margin:6px 0 10px;user-select:none;-webkit-user-select:none;width:100%;max-width:640px;align-self:center}
 .wdg svg{touch-action:none;display:block;width:100%;height:auto}
@@ -2047,13 +2074,16 @@ function drawTrail(){document.querySelectorAll('#path .pfox').forEach(e=>e.remov
   pe.setAttribute('d',full);const tot=pe.getTotalLength();pe.setAttribute('d',seg(k));const lim=k>0?pe.getTotalLength():0;pe.setAttribute('d',full);
   const rad=ns.map(n=>n.classList.contains('cur')?60:n.classList.contains('test')?54:46),near=(x,y)=>pts.some(([a,b],i)=>Math.hypot(a-x,b-y)<rad[i]);
   const step=st==='meadow'?24:st==='paws'?20:17;let j=0;
-  if(st==='adv'){const win=$('path').classList.contains('winter');let sn='';
-   if(win)for(let y=20,q=0;y<H-10;y+=34,q++){const x=((q*157+y*3)%1000)/1000*W,r=(q*7)%5;if(near(x,y)||pts.some(([a,b])=>Math.abs(a-x)<70&&Math.abs(b-y)<60)||pa.querySelector('.tdiv')&&[...pa.querySelectorAll('.tdiv')].some(e=>{const R0=e.getBoundingClientRect(),P0=pa.getBoundingClientRect();return y>R0.top-P0.top-10&&y<R0.bottom-P0.top+10}))continue;
-    sn+=r<2?`<circle cx="${x.toFixed(0)}" cy="${y}" r="${r?4:2.6}" class="sf"/>`:`<path class="sf2" transform="translate(${x.toFixed(0)} ${y}) rotate(${q*23})" d="M0-8V8M-7-4 7 4M-7 4 7-4"/>`}
+  if(st==='adv'){let sn='';const SYM=['+','−','×','÷','=','%','π','½','√','∑'],SH=['tri','sq','ci'];
+   const tds=[...pa.querySelectorAll('.tdiv')].map(e=>{const R0=e.getBoundingClientRect();return[R0.top-r0.top-14,R0.bottom-r0.top+14]});
+   sn+=`<path class="road" d="${full}"/>${k>0?`<path class="roadD" d="${seg(k)}"/>`:''}<path class="roadM" d="${full}"/>`;
+   for(let y=30,q=0;y<H-20;y+=58,q++){for(const side of [0,1]){const h=((q*7919+side*104729+y)%1000)/1000,x=side?W-18-h*Math.min(70,W*.16):18+h*Math.min(70,W*.16);
+     if(pts.some(([a,b2],i)=>Math.hypot(a-x,b2-y)<rad[i]+30)||tds.some(([t,u])=>y>t&&y<u))continue;const r=(q+side*3)%4,sz=18+((q*13+side*5)%3)*7,rot=((q*37+side*11)%50)-25;
+     sn+=r<2?`<text class="dsym" x="${x.toFixed(0)}" y="${y}" font-size="${sz+6}" transform="rotate(${rot} ${x.toFixed(0)} ${y})">${SYM[(q*3+side*5)%SYM.length]}</text>`:(()=>{const t=SH[(q+side)%3],c=`translate(${x.toFixed(0)} ${y}) rotate(${rot})`;return t==='tri'?`<path class="dsh" transform="${c}" d="M0 ${-sz/2}L${sz/2} ${sz/2}H${-sz/2}z"/>`:t==='sq'?`<rect class="dsh" transform="${c}" x="${-sz/2.4}" y="${-sz/2.4}" width="${sz/1.2}" height="${sz/1.2}" rx="4"/>`:`<circle class="dsh" transform="${c}" r="${sz/2.3}"/>`})()}}
    const fi=ns.findIndex(n=>n.classList.contains('cur'));let fx=fi,fs2=fi>=0?+ns[fi].style.getPropertyValue('--s')||0:0;if(fi<0)ns.forEach((n,i)=>{const sv=+n.style.getPropertyValue('--s');if(i>1&&Math.abs(sv)>.9&&fx<0){fx=i;fs2=sv}});
    if(fx>=0){const[x,y]=pts[fx],X=fs2>=0?x-190:x+60,t0=(ns[fx].dataset.i!=null)?plan(S.grade||4)[+ns[fx].dataset.i]:null,lvv=t0?Math.min(3,...t0.topics.map(id=>lv(id))):0;
     pa.insertAdjacentHTML('beforeend',`<div class="pfox pfoxL" style="left:${Math.max(2,Math.min(W-132,X))}px;top:${y-95}px">${mascot()}<span class="pst">${[1,2,3].map(z=>`<i class="${z<=lvv?'on':''}">${icons.star}</i>`).join('')}</span></div>`)}
-   tmp.remove();pa.insertAdjacentHTML('afterbegin',`<svg class="trail" width="${W}" height="${H}" aria-hidden="true">${sn}</svg>`);return}
+   tmp.remove();pa.insertAdjacentHTML('afterbegin',`<svg class="trail" width="${W}" height="${H}" aria-hidden="true" style="--c:${col}">${sn}</svg>`);return}
   if(st==='clean'){for(let i=1;i<pts.length;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],on=i<=k;for(let t=.5;t<8.6;t++){const u=t/9,uu=3*u*u-2*u*u*u,x=x0+(x1-x0)*uu,y=y0+(y1-y0)*u;if(!near(x,y))body+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?5:4}" class="${on?'cd on':'cd'}"/>`}}
    const fi=ns.findIndex(n=>n.classList.contains('cur'));let fx=-1,fs2=0;if(fi>=0){fx=fi;fs2=+ns[fi].style.getPropertyValue('--s')||0}else{ns.forEach((n,i)=>{const sv=+n.style.getPropertyValue('--s');if(i>1&&Math.abs(sv)>.9&&fx<0){fx=i;fs2=sv}})}
    if(fx>=0){const[x,y]=pts[fx],X=fs2>=0?x-160:x+60;pa.insertAdjacentHTML('beforeend',`<div class="pfox" style="left:${Math.max(4,Math.min(W-104,X))}px;top:${y-70}px">${mascot()}</div>`)}
