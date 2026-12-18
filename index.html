@@ -409,6 +409,32 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 .ubar{height:10px;background:rgba(0,0,0,.2);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
 .ubar i{box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
 .goalrow{margin:14px 0 6px}
+
+/* ---------- trasa v3: łąka ---------- */
+:root{--mead:light-dark(#e2f2d6,#14231d);--meadL:light-dark(#d3ebc3,#182b23);--road:light-dark(#fbf1dc,#36433c);--roadE:light-dark(#e6d2aa,#2a352f);--roadD:light-dark(#ffe28a,#5c4a17);--roadDE:light-dark(#f2c34e,#46380f);--gr:light-dark(#9fcf86,#2a4a38)}
+#path .path{background:radial-gradient(60% 40% at 20% 30%,var(--meadL),transparent),radial-gradient(50% 35% at 85% 75%,var(--meadL),transparent),var(--mead);border-radius:34px;margin:0 -6px;padding:46px 0 40px;gap:58px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gr) 40%,transparent)}
+.trail .rdE{fill:none;stroke:var(--roadE);stroke-width:46;stroke-linecap:round}
+.trail .rdR{fill:none;stroke:var(--road);stroke-width:38;stroke-linecap:round}
+.trail .rdDE{fill:none;stroke:var(--roadDE);stroke-width:46;stroke-linecap:round}
+.trail .rdD{fill:none;stroke:var(--roadD);stroke-width:38;stroke-linecap:round}
+.trail .rdM{fill:none;stroke:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.1));stroke-width:3;stroke-dasharray:2 14;stroke-linecap:round}
+.trail .paw{fill:light-dark(#e88a2a,#c97a26);opacity:.75}
+.trail{--hT:light-dark(#2f9a5a,#2f6e50);--hTl:light-dark(#5cc27c,#43916a);--hTr:light-dark(#7a4a22,#6b4626)}
+.trail .gr{fill:none;stroke:var(--gr);stroke-width:2.2;stroke-linecap:round}
+.node .n{border:0;box-shadow:0 3px 0 color-mix(in srgb,var(--gr) 55%,var(--line)),0 6px 14px -8px rgba(0,0,0,.3)}
+.node.done .n{background:color-mix(in srgb,var(--card) 88%,var(--sun))}
+.node.cur .n{box-shadow:0 0 0 2.5px var(--sun),0 4px 0 2.5px var(--sunD)}
+.node.cur .c:before{animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.node.lock .c{background:light-dark(#d9d3c6,#353b4b)!important}
+.node .c{box-shadow:0 8px 0 color-mix(in srgb,var(--c) 62%,#000),inset 0 6px 0 rgba(255,255,255,.22),0 14px 18px -8px rgba(0,0,0,.35)}
+.node.done .c{box-shadow:0 8px 0 var(--sunD),inset 0 6px 0 rgba(255,255,255,.35),0 14px 18px -8px rgba(0,0,0,.35)}
+.tdiv{position:relative;border:0;background:light-dark(#fff3dc,#3a2e1e);box-shadow:0 4px 0 light-dark(#d9b77a,#22190e),0 0 0 2.5px light-dark(#c99a52,#5a4320) inset;border-radius:14px;margin:0 0 6px;padding:8px 20px 10px}
+.tdiv:after{content:"";position:absolute;left:50%;top:100%;width:10px;height:26px;margin-left:-5px;background:light-dark(#b07a3a,#4a3418);border-radius:0 0 4px 4px;z-index:-1}
+.tdiv span{color:color-mix(in srgb,var(--c) 85%,#000);letter-spacing:.04em}
+:root[data-theme=dark] .tdiv span{color:var(--c)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tdiv span{color:var(--c)}}
+@media(prefers-reduced-motion:reduce){.node.cur .c:before{animation:none}}
 </style>
 </head>
 <body>
@@ -1643,7 +1669,7 @@ function renderHome(){{const nm=mistOf(S.grade||4).length;$('mistBtn').style.dis
  let html='';
  for(const b of bs){const done=realDone(g,b.from,b.to),tot=b.to-b.from+1,op=openB.has(b.key);
   html+=`<button class="unit" data-b="${b.key}" aria-expanded="${op}" style="--c:${b.col}"><span class="uic">${icons[b.key[0]==='u'?'book':b.key==='f'?'trophy':'loop']}</span><div class="ut"><small>${b.sub} · dzień ${b.from+1}–${b.to+1} · ${month(b.from)}${month(b.to)!==month(b.from)?'–'+month(b.to):''}</small><h3>${b.name}</h3><span class="ubar"><i style="width:${done/tot*100}%"></i></span></div><small class="ucount">${done} / ${tot}<span class="chev${op?' up':''}">▾</span></small></button>`;
-  if(!op)continue;html+='<div class="path">';
+  if(!op)continue;html+=`<div class="path" style="--c:${b.col}">`;
   for(let i=b.from;i<=b.to;i++){const sk=isSkip(g,i),l=P2[i],ok=i<dn&&!sk,c=i===dn,lock=i>dn,off=Math.round(Math.sin(i*1.1)*70);
    const sv=Math.sin((i-b.from)*0.8),uB=b.key[0]==='u';
    if(uB&&l.type==='learn')html+=`<div class="tdiv" style="--c:${b.col}"><span>Nowy temat</span><b>${l.name}</b></div>`;
@@ -1667,7 +1693,16 @@ function jumpModal(g,i){const L2=plan(g),cur=pdone(g);let tp=[...new Set(L2.slic
 $('path').onclick=e=>{const u=e.target.closest('.unit');if(u){const k=u.dataset.b;openB.has(k)?openB.delete(k):openB.add(k);renderHome();return}
  const b=e.target.closest('.node');if(!b)return;if(b.classList.contains('lock')){jumpModal(pathGrade||S.grade||4,+b.dataset.i);return}startPlan(pathGrade||S.grade||4,+b.dataset.i)};
 const FOX=mascot('happy',1).replace('class="mascot"','');{const e=document.querySelector('.logo svg');if(e)e.outerHTML=FOX.replace('<svg ','<svg width="38" height="36" ')}
-function drawTrail(){const st=S.trail||'paws';document.querySelectorAll('#path .path').forEach(pa=>{const old=pa.querySelector('.trail');if(old)old.remove();
+const decoItem=(x,y,i)=>{const kind=['tree','bush','flowers','pine','rock','tree','mush','flowers','bush','pine'][(i*7+3)%10],sc=(.85+((i*29)%30)/100).toFixed(2);
+ const sh='<ellipse cx="0" cy="0" rx="17" ry="4.5" fill="#000" opacity=".1"/>';let g='';
+ if(kind==='tree')g=`${sh}<rect x="-3.5" y="-20" width="7" height="21" rx="2" fill="var(--hTr)"/><circle cy="-34" r="17" fill="var(--hT)"/><circle cx="-10" cy="-24" r="11" fill="var(--hT)"/><circle cx="10" cy="-25" r="12" fill="var(--hT)"/><circle cx="-6" cy="-40" r="7" fill="var(--hTl)"/><circle cx="6" cy="-28" r="3" fill="#ff5d6c"/><circle cx="-9" cy="-22" r="2.6" fill="#ff5d6c"/>`;
+ else if(kind==='pine')g=`${sh}<rect x="-3" y="-12" width="6" height="13" rx="2" fill="var(--hTr)"/><path d="M0-52C6-42 14-34 18-24C8-22-8-22-18-24C-14-34-6-42 0-52z" fill="var(--hT)"/><path d="M0-40C8-30 16-20 21-10C8-7-8-7-21-10C-16-20-8-30 0-40z" fill="var(--hT)"/><path d="M0-52C-4-46-8-40-10-32C-6-36-3-40 0-44z" fill="var(--hTl)"/>`;
+ else if(kind==='bush')g=`${sh}<circle cx="-9" cy="-9" r="10" fill="var(--hT)"/><circle cx="9" cy="-9" r="10" fill="var(--hT)"/><circle cy="-15" r="12" fill="var(--hT)"/><circle cx="-4" cy="-21" r="5" fill="var(--hTl)"/><circle cx="7" cy="-12" r="2.6" fill="#ff5d6c"/><circle cx="-8" cy="-8" r="2.6" fill="#ff5d6c"/><circle cx="2" cy="-6" r="2.4" fill="#ff5d6c"/>`;
+ else if(kind==='flowers')g=`<path d="M-8 0q-1-9 1-16M0 0v-20M8 0q1-9-1-14" stroke="var(--hT)" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-4-6q-5-3-6-8q6 1 6 8zM4-8q5-4 7-8q-7 0-7 8z" fill="var(--hTl)"/>${[[-7,-17,'#ff7eb6'],[0,-22,'#ffd23f'],[7,-15,'#ffffff']].map(([a,b,c])=>`<g transform="translate(${a} ${b})">${[0,72,144,216,288].map(r=>`<circle cx="${(Math.cos(r*Math.PI/180)*3.4).toFixed(1)}" cy="${(Math.sin(r*Math.PI/180)*3.4).toFixed(1)}" r="2.6" fill="${c}"/>`).join('')}<circle r="2" fill="#ff9f1c"/></g>`).join('')}`;
+ else if(kind==='rock')g=`${sh}<path d="M-16 0C-17-9-11-17-2-18C8-19 16-12 16 0z" fill="light-dark(#b9b3a6,#3b4250)"/><path d="M-10-10C-7-14-3-15 1-15" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M4 0C10-3 12-7 16-2V0z" fill="#000" opacity=".1"/>`;
+ else g=`${sh}<path d="M-4 0v-10q4-2 8 0v10z" fill="#fff4e0"/><path d="M-14-9C-14-20-6-25 0-25C6-25 14-20 14-9z" fill="#ff4d5e"/><circle cx="-6" cy="-15" r="2.4" fill="#fff"/><circle cx="4" cy="-19" r="2" fill="#fff"/><circle cx="7" cy="-12" r="1.8" fill="#fff"/>`;
+ return`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${sc})">${g}</g>`};
+function drawTrail(){const st=S.trail||'meadow';document.querySelectorAll('#path .path').forEach(pa=>{const old=pa.querySelector('.trail');if(old)old.remove();
  const ns=[...pa.querySelectorAll('.node')];if(ns.length<2)return;const r0=pa.getBoundingClientRect();if(!r0.width)return;
  const pts=ns.map(n=>{const r=n.querySelector('.c').getBoundingClientRect();return[Math.round(r.left+r.width/2-r0.left),Math.round(r.top+r.height/2-r0.top)]});
  const seg=z=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<=z;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(y0+y1)/2;d+=` C${x0} ${m} ${x1} ${m} ${x1} ${y1}`}return d};
@@ -1679,7 +1714,21 @@ function drawTrail(){const st=S.trail||'paws';document.querySelectorAll('#path .
  else{const ns2='http://www.w3.org/2000/svg',tmp=document.createElementNS(ns2,'svg'),pe=document.createElementNS(ns2,'path');tmp.style.cssText='position:absolute;width:0;height:0';tmp.append(pe);document.body.append(tmp);
   pe.setAttribute('d',full);const tot=pe.getTotalLength();pe.setAttribute('d',seg(k));const lim=k>0?pe.getTotalLength():0;pe.setAttribute('d',full);
   const rad=ns.map(n=>n.classList.contains('cur')?60:n.classList.contains('test')?54:46),near=(x,y)=>pts.some(([a,b],i)=>Math.hypot(a-x,b-y)<rad[i]);
-  const step=st==='paws'?20:17;let j=0;
+  const step=st==='meadow'?24:st==='paws'?20:17;let j=0;
+  if(st==='meadow'){body=`<path class="rdE" d="${full}"/><path class="rdR" d="${full}"/>${k>0?`<path class="rdDE" d="${seg(k)}"/><path class="rdD" d="${seg(k)}"/>`:''}<path class="rdM" d="${full}"/>`;
+   const pr=pa.getBoundingClientRect(),td=[...pa.querySelectorAll('.tdiv')].map(e=>{const r=e.getBoundingClientRect();return[r.top-pr.top-30,r.bottom-pr.top+30]}),
+    free=(x,y)=>x>16&&x<W-16&&!td.some(([a,b])=>y>a&&y<b+36)&&!near(x,y-14)&&!pts.some(([a,b])=>Math.abs(b-y)<60&&Math.abs(a-x)<58),
+    pthX=y=>{for(let i=1;i<pts.length;i++)if(pts[i][1]>=y){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],u=(y-y0)/((y1-y0)||1);return x0+(x1-x0)*(3*u*u-2*u*u*u)}return pts[pts.length-1][0]};
+   let dc='';
+   ns.forEach((n,i)=>{const[x,y]=pts[i];if(n.classList.contains('cur'))return;const lf=n.classList.contains('l'),dx=64+(i*13)%34,X=lf?x+dx:x-dx;if(free(X,y+24)&&Math.abs(X-pthX(y+24))>56)dc+=decoItem(X,y+24,i);
+    if(i<pts.length-1){const ym=(y+pts[i+1][1])/2+6,px=pthX(ym),side=px>W/2?-1:1,X2=px+side*(70+(i*17)%50);if(free(X2,ym)&&Math.abs(X2-px)>56)dc+=decoItem(X2,ym,i+5)}});
+   if(W>560)for(let y=70,q=0;y<H-30;y+=120,q++){const px=pthX(y);for(const fx of(q%2?[.1,.8]:[.22,.92])){const X3=W*fx+((q*37+fx*100)%40)-20;if(Math.abs(X3-px)>150&&free(X3,y))dc+=decoItem(X3,y,q*3+Math.round(fx*10))}}
+   for(let y=40;y<H-20;y+=46){const px=pthX(y);for(const sd of[-1,1]){const gx=px+sd*(44+((y*7)%90));if(gx>10&&gx<W-10&&free(gx,y)&&!dc.includes(`translate(${gx.toFixed(0)} `))dc+=`<path class="gr" d="M${(gx-5).toFixed(0)} ${y}q2-7 3-9M${gx.toFixed(0)} ${y}q0-8 0-11M${(gx+5).toFixed(0)} ${y}q-2-7-3-9"/>`}}
+   body=dc.replace(/^/,'')+body;
+   const bd=body;body=bd.replace(/(<path class="rdM"[^>]*\/>)/,'$1');
+   for(let t=step/2;t<lim;t+=step){const P1=pe.getPointAtLength(t);if(near(P1.x,P1.y))continue;const P2=pe.getPointAtLength(Math.min(tot,t+1)),ang=Math.atan2(P2.y-P1.y,P2.x-P1.x),sd=(j++%2?1:-1)*6,x=P1.x+Math.cos(ang+Math.PI/2)*sd,y=P1.y+Math.sin(ang+Math.PI/2)*sd,deg=ang*180/Math.PI+90;
+    body+=`<g class="paw" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(0)})"><ellipse cx="0" cy="2.5" rx="5" ry="4.3"/><circle cx="-5.2" cy="-3.6" r="2.1"/><circle cx="-1.8" cy="-6.6" r="2.1"/><circle cx="1.8" cy="-6.6" r="2.1"/><circle cx="5.2" cy="-3.6" r="2.1"/></g>`}
+   tmp.remove();pa.insertAdjacentHTML('afterbegin',`<svg class="trail" width="${W}" height="${H}" aria-hidden="true">${body}</svg>`);return}
   for(let t=step/2;t<tot;t+=step){const P1=pe.getPointAtLength(t);if(near(P1.x,P1.y))continue;const P2=pe.getPointAtLength(Math.min(tot,t+1)),ang=Math.atan2(P2.y-P1.y,P2.x-P1.x),on=t<=lim;
    if(st==='dots')body+=`<circle cx="${P1.x.toFixed(1)}" cy="${P1.y.toFixed(1)}" r="${on?6:5}" fill="${on?col:'var(--trailOff)'}"/>`;
    else{const sd=(j++%2?1:-1)*8,x=P1.x+Math.cos(ang+Math.PI/2)*sd,y=P1.y+Math.sin(ang+Math.PI/2)*sd,deg=ang*180/Math.PI+90;
