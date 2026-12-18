@@ -526,7 +526,7 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 #path.st-adv .tdiv:before,#path.st-adv .tdiv:after{display:none}
 #path.st-adv .tdiv span{display:block;font:800 11px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 #path.st-adv .tdiv b{color:var(--ink);font:800 16px/1.25 Nunito,sans-serif;max-width:none;text-align:center}
-.st-adv .chest{margin:-6px auto}
+.st-adv .chest{margin:0 auto}
 
 /* ---------- zadania interaktywne ---------- */
 .wdg{margin:6px 0 10px;user-select:none;-webkit-user-select:none;width:100%;max-width:640px;align-self:center}
@@ -650,11 +650,11 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 .stfox{width:110px;height:110px;margin:0 auto 10px}.stfox svg{width:100%;height:100%}
 .stin .big{width:100%}
 /* skrzynie */
-.chest{position:relative;z-index:1;width:76px;height:66px;margin:4px auto;padding:4px;border:0;background:none;cursor:pointer;transform:translateX(calc(var(--s,0) * min(78px,17vw)));display:block}
+.chest{position:relative;z-index:1;width:104px;height:90px;margin:4px auto;padding:4px;border:0;background:none;cursor:pointer;transform:translateX(calc(var(--s,0) * min(78px,17vw)));display:block}
 .chest svg{width:100%;height:100%;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))}
-.chest:not(.ready):not(.open) svg{filter:grayscale(.85) opacity(.55)}
-.chest.open svg{opacity:.75}
-.chest.ready:after{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.55),transparent 65%);z-index:-1}
+.chest:not(.ready):not(.open) svg{filter:grayscale(1) brightness(1.15) opacity(.6)}
+.chest.open svg{opacity:.9}
+.chest.ready:after{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.5),transparent 62%);z-index:-1}
 .chrw{text-align:center}.chrw h3{justify-content:center}.chbig{font-size:64px;line-height:1.2;margin:6px 0}.chbig.xp{font:900 52px 'Baloo 2',sans-serif;color:var(--sun,#ffc93c);text-shadow:0 3px 0 #d99a00}
 .chfox{width:130px;height:130px;margin:0 auto}.chfox svg{width:100%;height:100%}
 </style>
@@ -2008,12 +2008,12 @@ function renderHome(){{const nm=mistOf(S.grade||4).length;$('mistBtn').style.dis
  let html='';
  for(const b of bs){const done=realDone(g,b.from,b.to),tot=b.to-b.from+1,op=openB.has(b.key);
   html+=`<button class="unit" data-b="${b.key}" aria-expanded="${op}" style="--c:${b.col}"><span class="uic">${icons[b.key[0]==='u'?'book':b.key==='f'?'trophy':'loop']}</span><div class="ut"><small>${b.sub} · dzień ${b.from+1}–${b.to+1} · ${month(b.from)}${month(b.to)!==month(b.from)?'–'+month(b.to):''}</small><h3>${b.name}</h3><span class="ubar"><i style="width:${done/tot*100}%"></i></span></div><small class="ucount">${done} / ${tot}<span class="chev${op?' up':''}">▾</span></small></button>`;
-  if(!op)continue;html+=`<div class="path" style="--c:${b.col}">`;
+  if(!op)continue;html+=`<div class="path" style="--c:${b.col}">`;let jj=0;const ZZ=j=>Math.round(Math.sin(j*Math.PI/4)*1000)/1000;
   for(let i=b.from;i<=b.to;i++){const sk=isSkip(g,i),l=P2[i],ok=i<dn&&!sk,c=i===dn,lock=i>dn,off=Math.round(Math.sin(i*1.1)*70);
-   const sv=Math.sin((i-b.from)*0.8),uB=b.key[0]==='u';
+   const sv=ZZ(jj++),uB=b.key[0]==='u';
    if(uB&&l.type==='learn')html+=`<div class="tdiv" style="--c:${b.col}"><span>Nowy temat</span><b>${l.name}</b></div>`;
    html+=`<button class="node${lock?' lock':''}${c?' cur':''}${ok?' done':''}${sk?' skipd':''}${sv>=0?' l':''}${l.type==='test'?' test':''}" data-i="${i}" style="--s:${sv.toFixed(3)}" aria-label="Dzień ${i+1}: ${l.name}${lock?' (zablokowane)':ok?' (ukończone)':sk?' (pominięte)':''}">${c?`<span class="here">${FOX}<span>Tu jesteś!</span></span><span class="go">Start</span>`:''}<span class="c" style="--c:${b.col}">${ok?(ADV()?icons.star:icons.check):lock&&ADV()&&l.type!=='test'?icons.lock:icons[TY[l.type][1]]}</span><span class="n"><b>Dzień ${i+1}</b><small>${TY[l.type][0]}${sk?' · pominięte':''}</small>${uB&&l.type!=='test'?'':`<small class="nm">${l.type==='test'&&uB?'Cały dział':l.name.replace(/^Utrwalanie: /,'')}</small>`}</span></button>`;
-   if((i+1)%5===0&&i<b.to){const op2=chestOpen(g,i),av=i<dn;html+=`<button class="chest${op2?' open':av?' ready':''}" data-ch="${i}" style="--s:${Math.sin((i-b.from+.5)*0.8).toFixed(3)}" aria-label="Skrzynia ${op2?'(otwarta)':av?'– kliknij, żeby otworzyć':'– ukończ dzień '+(i+1)+', żeby ją otworzyć'}">${chestSvg(op2)}</button>`}}
+   if((i+1)%5===0&&i<b.to){const op2=chestOpen(g,i),av=i<dn;html+=`<button class="chest${op2?' open':av?' ready':''}" data-ch="${i}" style="--s:${ZZ(jj++)}" aria-label="Skrzynia ${op2?'(otwarta)':av?'– kliknij, żeby otworzyć':'– ukończ dzień '+(i+1)+', żeby ją otworzyć'}">${chestSvg(op2)}</button>`}}
   html+='</div>'}
  $('path').innerHTML=html;$('path').className='st-'+(S.trail||'adv');requestAnimationFrame(drawTrail);
  let o='<option value="">Przejdź do tematu…</option>',cu=null;
@@ -2025,7 +2025,11 @@ $('jump').onchange=e=>{const v=e.target.value;e.target.value='';if(v!=='')jumpTo
 
 /* ---------- skrzynie na trasie ---------- */
 const chestOpen=(g,i)=>((S.chest||{})[g]||[]).includes(i);
-const chestSvg=op=>`<svg viewBox="0 0 64 56" aria-hidden="true">${op?'<path d="M8 22L14 6H50L56 22z" fill="#a0612a" stroke="#6e3d12" stroke-width="3" stroke-linejoin="round" transform="translate(0 -6) rotate(-14 8 22)"/><ellipse cx="32" cy="24" rx="20" ry="5" fill="#ffd84a"/>':''}<rect x="6" y="22" width="52" height="30" rx="5" fill="#c27a35" stroke="#6e3d12" stroke-width="3"/>${op?'':'<path d="M6 24Q6 8 32 8Q58 8 58 24z" fill="#d68d45" stroke="#6e3d12" stroke-width="3" stroke-linejoin="round"/>'}<path d="M6 32H58" stroke="#6e3d12" stroke-width="3"/><rect x="26" y="26" width="12" height="13" rx="3" fill="#ffc93c" stroke="#b07800" stroke-width="2.5"/><path d="M14 22V52M50 22V52" stroke="#8a4f1c" stroke-width="3"/></svg>`;
+const chestSvg=op=>{const K='#6b3510',band=(x,y,h)=>`<rect x="${x}" y="${y}" width="10" height="${h}" rx="3" fill="#ffc83d" stroke="${K}" stroke-width="2.5"/><rect x="${x+2.5}" y="${y+3}" width="2.5" height="${h-6}" rx="1.2" fill="#fff" opacity=".55"/>`;
+ const body=`<path d="M12 44H84V66Q84 74 76 74H20Q12 74 12 66z" fill="#c46f30" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M15 62H81V66Q81 71 76 71H20Q15 71 15 66z" fill="#a65a24"/>${band(22,44,30)}${band(64,44,30)}`;
+ return`<svg viewBox="0 0 96 84" aria-hidden="true"><ellipse cx="48" cy="79" rx="36" ry="4.5" fill="rgba(0,0,0,.15)"/>${op?
+ `<path d="M48 0v8M20 10l6 6M76 10l-6 6M6 28h8M90 28h-8" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/><path d="M14 44V26Q14 12 30 12H66Q82 12 82 26V44z" fill="#8f4c1c" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M20 44V28Q20 18 32 18H64Q76 18 76 28V44z" fill="#5e2e0e"/><circle cx="34" cy="42" r="8" fill="#ffd84f" stroke="#d99a00" stroke-width="2.5"/><circle cx="50" cy="38" r="9" fill="#ffd84f" stroke="#d99a00" stroke-width="2.5"/><circle cx="64" cy="42" r="8" fill="#ffd84f" stroke="#d99a00" stroke-width="2.5"/><path d="M47 35l3 3M31 39l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>${body}<path d="M12 44H84" stroke="${K}" stroke-width="3"/>`
+ :`${body}<path d="M12 44V30Q12 14 30 14H66Q84 14 84 30V44z" fill="#e0843d" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M20 24Q23 19 31 19H50" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>${band(22,14,30)}${band(64,14,30)}<rect x="38" y="34" width="20" height="22" rx="5" fill="#ffd84f" stroke="${K}" stroke-width="2.5"/><circle cx="48" cy="43" r="3.2" fill="${K}"/><path d="M48 45v5" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`}</svg>`};
 function openChest(g,i,el){if(chestOpen(g,i)){toast('Ta skrzynia jest już otwarta');return}
  if(i>=pdone(g)){toast(`Ukończ dzień ${i+1}, żeby otworzyć skrzynię`);return}
  S.chest=S.chest||{};(S.chest[g]=S.chest[g]||[]).push(i);S.own=S.own||[];
@@ -2062,8 +2066,8 @@ const decoItem=(x,y,i)=>{const kind=['tree','bush','flowers','pine','rock','tree
  return`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${sc})">${g}</g>`};
 const ADV=()=>(S.trail||'adv')==='adv';
 function drawTrail(){document.querySelectorAll('#path .pfox').forEach(e=>e.remove());const st=S.trail||'adv';document.querySelectorAll('#path .path').forEach(pa=>{const old=pa.querySelector('.trail');if(old)old.remove();
- const ns=[...pa.querySelectorAll('.node')];if(ns.length<2)return;const r0=pa.getBoundingClientRect();if(!r0.width)return;
- const pts=ns.map(n=>{const r=n.querySelector('.c').getBoundingClientRect();return[Math.round(r.left+r.width/2-r0.left),Math.round(r.top+r.height/2-r0.top)]});
+ const ns=[...pa.querySelectorAll(st==='adv'?'.node,.chest':'.node')];if(ns.length<2)return;const r0=pa.getBoundingClientRect();if(!r0.width)return;
+ const pts=ns.map(n=>{const r=(n.querySelector('.c')||n).getBoundingClientRect();return[Math.round(r.left+r.width/2-r0.left),Math.round(r.top+r.height/2-r0.top)]});
  const seg=z=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<=z;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(y0+y1)/2;d+=` C${x0} ${m} ${x1} ${m} ${x1} ${y1}`}return d};
  let k=ns.findIndex(n=>n.classList.contains('cur')||n.classList.contains('lock'));if(k<0)k=ns.length-1;
  const col=getComputedStyle(ns[0].querySelector('.c')).getPropertyValue('--c').trim()||'#2f6bff';
@@ -2072,7 +2076,7 @@ function drawTrail(){document.querySelectorAll('#path .pfox').forEach(e=>e.remov
  else if(st==='line')body=`<path d="${full}" fill="none" stroke="var(--trailOff)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 16"/>${k>0?`<path d="${seg(k)}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`:''}`;
  else{const ns2='http://www.w3.org/2000/svg',tmp=document.createElementNS(ns2,'svg'),pe=document.createElementNS(ns2,'path');tmp.style.cssText='position:absolute;width:0;height:0';tmp.append(pe);document.body.append(tmp);
   pe.setAttribute('d',full);const tot=pe.getTotalLength();pe.setAttribute('d',seg(k));const lim=k>0?pe.getTotalLength():0;pe.setAttribute('d',full);
-  const rad=ns.map(n=>n.classList.contains('cur')?60:n.classList.contains('test')?54:46),near=(x,y)=>pts.some(([a,b],i)=>Math.hypot(a-x,b-y)<rad[i]);
+  const rad=ns.map(n=>n.classList.contains('chest')?44:n.classList.contains('cur')?60:n.classList.contains('test')?54:46),near=(x,y)=>pts.some(([a,b],i)=>Math.hypot(a-x,b-y)<rad[i]);
   const step=st==='meadow'?24:st==='paws'?20:17;let j=0;
   if(st==='adv'){let sn='';const SYM=['+','−','×','÷','=','%','π','½','√','∑'],SH=['tri','sq','ci'];
    const tds=[...pa.querySelectorAll('.tdiv')].map(e=>{const R0=e.getBoundingClientRect();return[R0.top-r0.top-14,R0.bottom-r0.top+14]});
