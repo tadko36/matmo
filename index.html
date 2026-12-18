@@ -1629,6 +1629,7 @@ const save=()=>{S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))
 
 /* ---------- szafa liska ---------- */
 const WEAR=[
+ ['santa','hat','Czapka Mikołaja','Od początku',()=>[1,1],'<path d="M56 50C58 24 80 10 104 12C130 14 150 30 160 52C166 64 172 76 178 82L170 90C160 78 150 68 142 60z" fill="#e5313f"/><path d="M104 12C130 14 150 30 160 52C166 64 172 76 178 82L172 86C164 72 152 52 138 38C128 28 116 20 104 12z" fill="#c21f30"/><path d="M50 48C70 40 128 38 150 48C154 52 154 60 150 64C128 56 72 56 52 64C46 60 46 52 50 48z" fill="#fff"/><path d="M60 60C82 54 120 54 146 60" stroke="#e3ecf5" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="178" cy="88" r="11" fill="#fff"/><circle cx="181" cy="91" r="5" fill="#e3ecf5"/>'],
  ['glasses','face','Okulary','Od początku',()=>[1,1],'<circle cx="78" cy="90" r="23" fill="#fff" fill-opacity=".1" stroke="#1b2133" stroke-width="5"/><circle cx="122" cy="90" r="23" fill="#fff" fill-opacity=".1" stroke="#1b2133" stroke-width="5"/><path d="M98 86q2-4 4 0" stroke="#1b2133" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M55 86l-14-4M145 86l14-4" stroke="#1b2133" stroke-width="5" stroke-linecap="round"/><path d="M64 80q6-6 14-6M108 80q6-6 14-6" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".8"/>'],
  ['bow','neck','Muszka','Zdobądź 50 XP',()=>[S.xp,50],'<path d="M100 150L80 140V162z" fill="#e8455b"/><path d="M100 150L120 140V162z" fill="#e8455b"/><circle cx="100" cy="151" r="6" fill="#c22f45"/>'],
  ['cap','hat','Czapka z daszkiem','Zdobądź 200 XP',()=>[S.xp,200],'<path d="M64 52Q64 14 100 12Q136 14 136 52Q100 44 64 52z" fill="#3b82f6"/><path d="M100 50Q144 42 170 54Q146 62 104 58z" fill="#1d4ed8"/><circle cx="100" cy="14" r="6" fill="#1d4ed8"/><path d="M82 20Q90 34 88 50M118 20Q110 34 112 50" stroke="#1d4ed8" stroke-width="3" fill="none"/>'],
@@ -1639,21 +1640,22 @@ const WEAR=[
  ['grad','hat','Biret absolwenta','Ukończ 30 dni planu roku',()=>[Math.max(0,...Object.values(S.plan||{})),30],'<path d="M74 38v14q26 10 52 0v-14z" fill="#273047"/><path d="M56 32L100 14L144 32L100 50z" fill="#1b2133"/><circle cx="100" cy="32" r="4" fill="#ffc93c"/><path d="M100 32L140 40v18" stroke="#ffc93c" stroke-width="3" fill="none"/><path d="M136 58h8l-1 10h-6z" fill="#ffc93c"/>'],
  ['crown','hat','Korona','Zdobądź 3000 XP',()=>[S.xp,3000],'<path d="M66 52L60 14L82 32L100 6L118 32L140 14L134 52Q100 58 66 52z" fill="#ffc93c" stroke="#d99a00" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="38" r="5.5" fill="#e8455b"/><circle cx="80" cy="43" r="4" fill="#3b82f6"/><circle cx="120" cy="43" r="4" fill="#3b82f6"/>']];
 const wearOk=w=>{const[v,m]=w[4]();return v>=m};
-const wearSvg=()=>{const W=S.wear||{};return ['face','neck','hat'].map(sl=>{const w=WEAR.find(x=>x[0]===W[sl]&&x[1]===sl);return w&&wearOk(w)?w[5]:''}).join('')};
-function openWardrobe(){const W=S.wear||{};
+const wearNow=()=>{const W={...(S.wear||{})};if(W.hat===undefined&&new Date().getMonth()===11)W.hat='santa';return W};
+const wearSvg=()=>{const W=wearNow();return ['face','neck','hat'].map(sl=>{const w=WEAR.find(x=>x[0]===W[sl]&&x[1]===sl);return w&&wearOk(w)?w[5]:''}).join('')};
+function openWardrobe(){const W=wearNow();
  const html=`<div style="max-width:150px;margin:auto" id="wdPrev">${mascot()}</div><h3 style="justify-content:center">Szafa liska</h3><p class="muted" style="text-align:center;margin:0 0 10px">Za naukę odblokowujesz nowe dodatki. Kliknij, żeby przebrać liska.</p>
  <div class="wd">${WEAR.map(w=>{const[v,m]=w[4](),ok=v>=m,on=W[w[1]]===w[0];return`<button class="wdi${ok?'':' lk'}${on?' on':''}" data-w="${w[0]}" ${ok?'':'disabled'}><svg viewBox="${w[1]==='hat'?'50 0 100 70':w[1]==='face'?'35 55 130 70':'50 130 100 70'}">${w[5]}</svg><b>${w[2]}</b><small>${ok?(on?'Założone':'Załóż'):w[3]+(m>1?` (${Math.min(v,m)}/${m})`:'')}</small></button>`}).join('')}</div>
  <div style="text-align:center;margin-top:14px"><button class="big" data-a="x">Gotowe</button></div>`;
  modal(html,()=>{});const box=document.querySelector('#modal .wd');if(!box)return;
- box.onclick=e=>{const b=e.target.closest('.wdi');if(!b||b.disabled)return;const w=WEAR.find(x=>x[0]===b.dataset.w);S.wear=S.wear||{};S.wear[w[1]]=S.wear[w[1]]===w[0]?null:w[0];save();
-  box.querySelectorAll('.wdi').forEach(x=>{const ww=WEAR.find(y=>y[0]===x.dataset.w),on=S.wear[ww[1]]===ww[0];x.classList.toggle('on',on);if(!x.disabled)x.querySelector('small').textContent=on?'Założone':'Załóż'});
+ box.onclick=e=>{const b=e.target.closest('.wdi');if(!b||b.disabled)return;const w=WEAR.find(x=>x[0]===b.dataset.w);S.wear=S.wear||{};S.wear[w[1]]=wearNow()[w[1]]===w[0]?null:w[0];save();
+  box.querySelectorAll('.wdi').forEach(x=>{const ww=WEAR.find(y=>y[0]===x.dataset.w),on=wearNow()[ww[1]]===ww[0];x.classList.toggle('on',on);if(!x.disabled)x.querySelector('small').textContent=on?'Założone':'Załóż'});
   $('wdPrev').innerHTML=mascot();if($('heroMascot'))$('heroMascot').innerHTML=mascot()}}
 /* ---------- mascot ---------- */
 let mascN=0;
 const mascot=(mood='happy',head)=>{const sad=mood==='sad',px=sad?-1:2,py=sad?4:1;
  const O='#ff8a1f',D='#ea6f0c',C='#fff4e4',K='#2a1a0e',B='#5a2a0c';
  const ear=f=>`<g${f?' transform="translate(200 0) scale(-1 1)"':''}><path d="M38 84C30 56 34 30 48 12C64 20 80 34 90 48z" fill="${f?D:O}"/><path d="M48 70C45 52 47 38 53 28C62 36 70 44 76 52z" fill="${B}"/></g>`;
- return `<svg class="mascot" viewBox="${head?"16 6 168 156":"0 0 200 200"}" aria-hidden="true">
+ return `<svg class="mascot" viewBox="${head?"14 4 178 160":"0 0 200 200"}" aria-hidden="true">
 ${head?'':`<ellipse cx="100" cy="192" rx="66" ry="7" fill="rgba(0,0,0,.14)"/>
 <path d="M66 178C60 186 64 192 74 192H92C96 192 96 186 92 182z" fill="${B}"/><path d="M134 178C140 186 136 192 126 192H108C104 192 104 186 108 182z" fill="${B}"/>`}
 ${ear(0)}${ear(1)}
@@ -1671,7 +1673,7 @@ ${head?'':`<path d="M70 150C66 166 74 182 100 182C126 182 134 166 130 150C120 16
 ${sad?`<path d="M60 70L88 62M140 70L112 62" stroke="${B}" stroke-width="7" stroke-linecap="round"/><path d="M60 67h36v-2z" fill="none"/>`:`<path d="M62 62Q76 54 90 60M138 62Q124 54 110 60" stroke="${B}" stroke-width="7" fill="none" stroke-linecap="round"/>`}
 <path d="M90 116Q100 111 110 116Q109 125 100 128Q91 125 90 116z" fill="${K}"/>
 ${sad?`<path d="M86 144Q100 134 114 144" stroke="${K}" stroke-width="6" fill="none" stroke-linecap="round"/>`:`<path d="M80 132Q100 158 120 132Q100 138 80 132z" fill="#7a2410"/><path d="M89 141Q100 152 111 141Q100 137 89 141z" fill="#ff6b6b"/>`}
-${head?'':wearSvg()}</svg>`};
+${head?(()=>{const w=WEAR.find(x=>x[0]===wearNow().hat&&x[1]==='hat');return w&&wearOk(w)?w[5]:''})():wearSvg()}</svg>`};
 const icons={
 star:'<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="#fff"/></svg>',
 lock:'<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>',
@@ -1727,7 +1729,7 @@ function renderHome(){{const nm=mistOf(S.grade||4).length;$('mistBtn').style.dis
    if(uB&&l.type==='learn')html+=`<div class="tdiv" style="--c:${b.col}"><span>Nowy temat</span><b>${l.name}</b></div>`;
    html+=`<button class="node${lock?' lock':''}${c?' cur':''}${ok?' done':''}${sk?' skipd':''}${sv>=0?' l':''}${l.type==='test'?' test':''}" data-i="${i}" style="--s:${sv.toFixed(3)}" aria-label="Dzień ${i+1}: ${l.name}${lock?' (zablokowane)':ok?' (ukończone)':sk?' (pominięte)':''}">${c?`<span class="here">${FOX}<span>Tu jesteś!</span></span><span class="go">Start</span>`:''}<span class="c" style="--c:${b.col}">${ok?(ADV()?icons.star:icons.check):lock&&ADV()&&l.type!=='test'?icons.lock:icons[TY[l.type][1]]}</span><span class="n"><b>Dzień ${i+1}</b><small>${TY[l.type][0]}${sk?' · pominięte':''}</small>${uB&&l.type!=='test'?'':`<small class="nm">${l.type==='test'&&uB?'Cały dział':l.name.replace(/^Utrwalanie: /,'')}</small>`}</span></button>`}
   html+='</div>'}
- $('path').innerHTML=html;$('path').className='st-'+(S.trail||'adv')+([11,0,1].includes(new Date().getMonth())?' winter':'');requestAnimationFrame(drawTrail);
+ $('path').innerHTML=html;$('path').className='st-'+(S.trail||'adv');requestAnimationFrame(drawTrail);
  let o='<option value="">Przejdź do tematu…</option>',cu=null;
  P2.forEach((l,i)=>{if(l.type==='learn'){const t=T[l.topics[0]];if(t.u!==cu){if(cu!==null)o+='</optgroup>';cu=t.u;o+=`<optgroup label="Dział ${t.u+1}: ${t.un}">`}o+=`<option value="${i}">${t.name} · dzień ${i+1}${isSkip(g,i)?' · pominięte':i<dn?' ✓':i===dn?' ← teraz':''}</option>`}});
  o+='</optgroup><optgroup label="Koniec roku">';bs.filter(b=>b.key[0]!=='u').forEach(b=>{if(b.key==='b0'||b.key==='f')o+=`<option value="${b.from}">${b.key==='f'?'Finał roku':'Utrwalanie'} · dzień ${b.from+1}</option>`});
