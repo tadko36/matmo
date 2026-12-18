@@ -435,6 +435,37 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 :root[data-theme=dark] .tdiv span{color:var(--c)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tdiv span{color:var(--c)}}
 @media(prefers-reduced-motion:reduce){.node.cur .c:before{animation:none}}
+
+/* ---------- trasa: styl prosty + łąka tylko w swoim stylu ---------- */
+#path:not(.st-meadow) .path{background:none;box-shadow:none;margin:0;padding:30px 0 26px;gap:46px}
+.st-meadow .tdiv{}
+#path:not(.st-meadow) .tdiv:after{display:none}
+.trail .cd{fill:light-dark(#e6dccb,#2c3242)}.trail .cd.on{fill:color-mix(in srgb,var(--c) 70%,var(--bg))}
+.st-clean .node .n{display:none}
+.st-clean .node .here{display:none}
+.go{display:none}
+.st-clean .node.cur .go{display:block;position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:var(--card);color:var(--c,var(--blue));font:800 15px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:8px 16px;border-radius:14px;box-shadow:0 0 0 2px var(--line),0 4px 0 2px var(--line);animation:bob2 1.4s ease-in-out infinite;white-space:nowrap}
+.st-clean .node.cur .go:after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--card)}
+@keyframes bob2{50%{transform:translate(-50%,-5px)}}
+.st-clean .node.cur{margin-top:30px}
+.st-clean .node .c{width:84px;height:76px}
+.st-clean .node.cur .c{width:94px;height:86px}
+.st-clean .node.done .c{background:var(--c);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 62%,#000),inset 0 6px 0 rgba(255,255,255,.22)}
+.st-clean .node.done .c svg path{stroke:#fff}
+.st-clean .node.done:after{content:"";position:absolute;top:-4px;right:2px;width:26px;height:26px;border-radius:50%;background:#ffc83d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3l2.6 5.6 6.1.6-4.6 4.1 1.3 6L12 16.2 6.6 19.3l1.3-6L3.3 9.2l6.1-.6z' fill='%23fff'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 2px 0 var(--sunD),0 0 0 3px var(--bg);z-index:2}
+.st-clean .node.test .c{background:#ffc83d!important;box-shadow:0 8px 0 var(--sunD),inset 0 6px 0 rgba(255,255,255,.35)!important}
+.st-clean .node.test.lock .c{background:light-dark(#e9dfc4,#3a3a33)!important;box-shadow:0 8px 0 light-dark(#d4c7a4,#2a2a24)!important}
+.st-clean .tdiv{background:none;box-shadow:none;border:0;flex-direction:row;gap:12px;max-width:100%;width:100%;padding:0;margin:10px 0 0;color:var(--soft)}
+#path.st-clean .tdiv:before,#path.st-clean .tdiv:after{content:"";display:block;flex:1;height:2px;background:var(--line);position:static;width:auto;margin:0}
+.st-clean .tdiv span{display:none}
+.st-clean .tdiv b{font:800 17px/1.25 "Baloo 2",sans-serif;color:var(--ink);max-width:70%}
+.pfox{position:absolute;width:100px;z-index:0;pointer-events:none}
+.pfox .mascot{max-width:100px}
+.npop{position:relative;z-index:3;margin-top:-28px;width:min(300px,90%);background:var(--c);color:#fff;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 62%,#000),0 16px 30px -12px rgba(0,0,0,.4);animation:up .2s ease-out}
+.npop:before{content:"";position:absolute;bottom:100%;left:calc(50% + var(--s,0) * min(78px,17vw) - 10px);border:10px solid transparent;border-bottom-color:var(--c)}
+.npop small{font-weight:800;opacity:.85;font-size:13px}.npop b{font:800 20px/1.15 "Baloo 2",sans-serif}.npop span{font-weight:700;opacity:.9;font-size:14px}
+.npop .big{margin-top:10px;background:#fff;color:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.18);min-height:48px;font-size:17px}
+@media(prefers-reduced-motion:reduce){.st-clean .node.cur .go{animation:none}}
 </style>
 </head>
 <body>
@@ -473,7 +504,7 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 
 <section id="v-practice" hidden>
   <div class="wrap">
-    <div class="sechead" style="margin-top:24px"><h2 id="prTitle">Zadania</h2><div class="seg" id="prMode" role="tablist"><button data-m="train">Ćwiczenia</button><button data-m="quiz">Quiz</button></div></div>
+    <div class="sechead" style="margin-top:24px"><h2 id="prTitle">Zadania</h2><div class="seg" id="prMode" role="tablist" hidden><button data-m="train">Ćwiczenia</button><button data-m="quiz">Quiz</button></div></div>
     <div class="row" id="cntRow" style="margin-bottom:8px"><span class="muted">Liczba zadań</span><div class="seg" id="countSeg"></div></div>
     <p class="muted" style="margin:0 0 14px" id="prInfo">Wybierz dział i temat. Każde ćwiczenie losuje nowe liczby.</p>
     <div id="mistCard" class="card mistc" hidden></div>
@@ -516,6 +547,7 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 <nav class="tabs" aria-label="Widoki">
   <button data-v="home" aria-current="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>Dziś</button>
   <button data-v="practice"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16v4H4zM4 10h7v11H4zM13 10h7v4h-7zM13 16h7v5h-7z"/></svg>Zadania</button>
+  <button data-v="quiz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10v3H7z" opacity=".55"/><path d="M5 4h2v2h10V4h2a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm2.3 8.3-1.4 1.4L8.5 16.3l4.1-4.1-1.4-1.4-2.7 2.7zM14 13h4v2h-4zm0-4h4v2h-4z"/></svg>Quiz</button>
   <button data-v="stats"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20h18v2H3zM5 11h3v8H5zM10.5 6h3v13h-3zM16 13h3v6h-3z"/></svg>Postępy</button>
 </nav>
 
@@ -1673,9 +1705,9 @@ function renderHome(){{const nm=mistOf(S.grade||4).length;$('mistBtn').style.dis
   for(let i=b.from;i<=b.to;i++){const sk=isSkip(g,i),l=P2[i],ok=i<dn&&!sk,c=i===dn,lock=i>dn,off=Math.round(Math.sin(i*1.1)*70);
    const sv=Math.sin((i-b.from)*0.8),uB=b.key[0]==='u';
    if(uB&&l.type==='learn')html+=`<div class="tdiv" style="--c:${b.col}"><span>Nowy temat</span><b>${l.name}</b></div>`;
-   html+=`<button class="node${lock?' lock':''}${c?' cur':''}${ok?' done':''}${sk?' skipd':''}${sv>=0?' l':''}${l.type==='test'?' test':''}" data-i="${i}" style="--s:${sv.toFixed(3)}" aria-label="Dzień ${i+1}: ${l.name}${lock?' (zablokowane)':ok?' (ukończone)':sk?' (pominięte)':''}">${c?`<span class="here">${FOX}<span>Tu jesteś!</span></span>`:''}<span class="c" style="--c:${b.col}">${ok?icons.check:icons[TY[l.type][1]]}</span><span class="n"><b>Dzień ${i+1}</b><small>${TY[l.type][0]}${sk?' · pominięte':''}</small>${uB&&l.type!=='test'?'':`<small class="nm">${l.type==='test'&&uB?'Cały dział':l.name.replace(/^Utrwalanie: /,'')}</small>`}</span></button>`}
+   html+=`<button class="node${lock?' lock':''}${c?' cur':''}${ok?' done':''}${sk?' skipd':''}${sv>=0?' l':''}${l.type==='test'?' test':''}" data-i="${i}" style="--s:${sv.toFixed(3)}" aria-label="Dzień ${i+1}: ${l.name}${lock?' (zablokowane)':ok?' (ukończone)':sk?' (pominięte)':''}">${c?`<span class="here">${FOX}<span>Tu jesteś!</span></span><span class="go">Start</span>`:''}<span class="c" style="--c:${b.col}">${ok?icons.check:icons[TY[l.type][1]]}</span><span class="n"><b>Dzień ${i+1}</b><small>${TY[l.type][0]}${sk?' · pominięte':''}</small>${uB&&l.type!=='test'?'':`<small class="nm">${l.type==='test'&&uB?'Cały dział':l.name.replace(/^Utrwalanie: /,'')}</small>`}</span></button>`}
   html+='</div>'}
- $('path').innerHTML=html;requestAnimationFrame(drawTrail);
+ $('path').innerHTML=html;$('path').className='st-'+(S.trail||'clean');requestAnimationFrame(drawTrail);
  let o='<option value="">Przejdź do tematu…</option>',cu=null;
  P2.forEach((l,i)=>{if(l.type==='learn'){const t=T[l.topics[0]];if(t.u!==cu){if(cu!==null)o+='</optgroup>';cu=t.u;o+=`<optgroup label="Dział ${t.u+1}: ${t.un}">`}o+=`<option value="${i}">${t.name} · dzień ${i+1}${isSkip(g,i)?' · pominięte':i<dn?' ✓':i===dn?' ← teraz':''}</option>`}});
  o+='</optgroup><optgroup label="Koniec roku">';bs.filter(b=>b.key[0]!=='u').forEach(b=>{if(b.key==='b0'||b.key==='f')o+=`<option value="${b.from}">${b.key==='f'?'Finał roku':'Utrwalanie'} · dzień ${b.from+1}</option>`});
@@ -1691,7 +1723,11 @@ function jumpModal(g,i){const L2=plan(g),cur=pdone(g);let tp=[...new Set(L2.slic
   if(a==='test'){const sh=shuffle(tp),items=[];for(let j=0;j<12;j++)items.push(mkItem(sh[j%sh.length],1));begin({kind:'jump',g,to:i,title:'Test przeskoku',items,hearts:3})}
   if(a==='skip'){const sk=new Set(skips(g));for(let j=cur;j<i;j++)sk.add(j);S.skip[g]=[...sk].sort((x,y)=>x-y);S.plan[g]=i;save();renderAll();toCur();toast(`Jesteś na dniu ${i+1}`)}})}
 $('path').onclick=e=>{const u=e.target.closest('.unit');if(u){const k=u.dataset.b;openB.has(k)?openB.delete(k):openB.add(k);renderHome();return}
- const b=e.target.closest('.node');if(!b)return;if(b.classList.contains('lock')){jumpModal(pathGrade||S.grade||4,+b.dataset.i);return}startPlan(pathGrade||S.grade||4,+b.dataset.i)};
+ const st2=e.target.closest('[data-start]');if(st2){startPlan(pathGrade||S.grade||4,+st2.dataset.start);return}
+ const b=e.target.closest('.node');if(!b)return;if(b.classList.contains('lock')){jumpModal(pathGrade||S.grade||4,+b.dataset.i);return}
+ const g=pathGrade||S.grade||4,i=+b.dataset.i,was=b.nextElementSibling?.classList.contains('npop');document.querySelectorAll('#path .npop').forEach(x=>x.remove());if(was){drawTrail();return}
+ const l=plan(g)[i],dn=b.classList.contains('done'),col=b.querySelector('.c').style.getPropertyValue('--c');
+ b.insertAdjacentHTML('afterend',`<div class="npop" style="--c:${col};--s:${b.style.getPropertyValue('--s')}"><small>Dzień ${i+1} · ${TY[l.type][0]}${b.classList.contains('skipd')?' · pominięte':''}</small><b>${l.type==='test'?'Sprawdzian: ':''}${l.name.replace(/^Utrwalanie: /,'Utrwalanie: ')}</b><span>${l.n} ${pl(l.n,'zadanie','zadania','zadań')}${dn?' · ukończone':''}</span><button class="big" data-start="${i}">${dn?'Powtórz':'Zacznij'}</button></div>`);drawTrail()};
 const FOX=mascot('happy',1).replace('class="mascot"','');{const e=document.querySelector('.logo svg');if(e)e.outerHTML=FOX.replace('<svg ','<svg width="38" height="36" ')}
 const decoItem=(x,y,i)=>{const kind=['tree','bush','flowers','pine','rock','tree','mush','flowers','bush','pine'][(i*7+3)%10],sc=(.85+((i*29)%30)/100).toFixed(2);
  const sh='<ellipse cx="0" cy="0" rx="17" ry="4.5" fill="#000" opacity=".1"/>';let g='';
@@ -1702,7 +1738,7 @@ const decoItem=(x,y,i)=>{const kind=['tree','bush','flowers','pine','rock','tree
  else if(kind==='rock')g=`${sh}<path d="M-16 0C-17-9-11-17-2-18C8-19 16-12 16 0z" fill="light-dark(#b9b3a6,#3b4250)"/><path d="M-10-10C-7-14-3-15 1-15" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M4 0C10-3 12-7 16-2V0z" fill="#000" opacity=".1"/>`;
  else g=`${sh}<path d="M-4 0v-10q4-2 8 0v10z" fill="#fff4e0"/><path d="M-14-9C-14-20-6-25 0-25C6-25 14-20 14-9z" fill="#ff4d5e"/><circle cx="-6" cy="-15" r="2.4" fill="#fff"/><circle cx="4" cy="-19" r="2" fill="#fff"/><circle cx="7" cy="-12" r="1.8" fill="#fff"/>`;
  return`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${sc})">${g}</g>`};
-function drawTrail(){const st=S.trail||'meadow';document.querySelectorAll('#path .path').forEach(pa=>{const old=pa.querySelector('.trail');if(old)old.remove();
+function drawTrail(){document.querySelectorAll('#path .pfox').forEach(e=>e.remove());const st=S.trail||'clean';document.querySelectorAll('#path .path').forEach(pa=>{const old=pa.querySelector('.trail');if(old)old.remove();
  const ns=[...pa.querySelectorAll('.node')];if(ns.length<2)return;const r0=pa.getBoundingClientRect();if(!r0.width)return;
  const pts=ns.map(n=>{const r=n.querySelector('.c').getBoundingClientRect();return[Math.round(r.left+r.width/2-r0.left),Math.round(r.top+r.height/2-r0.top)]});
  const seg=z=>{let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<=z;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],m=(y0+y1)/2;d+=` C${x0} ${m} ${x1} ${m} ${x1} ${y1}`}return d};
@@ -1715,6 +1751,10 @@ function drawTrail(){const st=S.trail||'meadow';document.querySelectorAll('#path
   pe.setAttribute('d',full);const tot=pe.getTotalLength();pe.setAttribute('d',seg(k));const lim=k>0?pe.getTotalLength():0;pe.setAttribute('d',full);
   const rad=ns.map(n=>n.classList.contains('cur')?60:n.classList.contains('test')?54:46),near=(x,y)=>pts.some(([a,b],i)=>Math.hypot(a-x,b-y)<rad[i]);
   const step=st==='meadow'?24:st==='paws'?20:17;let j=0;
+  if(st==='clean'){for(let i=1;i<pts.length;i++){const[x0,y0]=pts[i-1],[x1,y1]=pts[i],on=i<=k;for(let t=.5;t<8.6;t++){const u=t/9,uu=3*u*u-2*u*u*u,x=x0+(x1-x0)*uu,y=y0+(y1-y0)*u;if(!near(x,y))body+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?5:4}" class="${on?'cd on':'cd'}"/>`}}
+   const fi=ns.findIndex(n=>n.classList.contains('cur'));let fx=-1,fs2=0;if(fi>=0){fx=fi;fs2=+ns[fi].style.getPropertyValue('--s')||0}else{ns.forEach((n,i)=>{const sv=+n.style.getPropertyValue('--s');if(i>1&&Math.abs(sv)>.9&&fx<0){fx=i;fs2=sv}})}
+   if(fx>=0){const[x,y]=pts[fx],X=fs2>=0?x-160:x+60;pa.insertAdjacentHTML('beforeend',`<div class="pfox" style="left:${Math.max(4,Math.min(W-104,X))}px;top:${y-70}px">${mascot()}</div>`)}
+   tmp.remove();pa.insertAdjacentHTML('afterbegin',`<svg class="trail" width="${W}" height="${H}" aria-hidden="true">${body}</svg>`);return}
   if(st==='meadow'){body=`<path class="rdE" d="${full}"/><path class="rdR" d="${full}"/>${k>0?`<path class="rdDE" d="${seg(k)}"/><path class="rdD" d="${seg(k)}"/>`:''}<path class="rdM" d="${full}"/>`;
    const pr=pa.getBoundingClientRect(),td=[...pa.querySelectorAll('.tdiv')].map(e=>{const r=e.getBoundingClientRect();return[r.top-pr.top-30,r.bottom-pr.top+30]}),
     free=(x,y)=>x>16&&x<W-16&&!td.some(([a,b])=>y>a&&y<b+36)&&!near(x,y-14)&&!pts.some(([a,b])=>Math.abs(b-y)<60&&Math.abs(a-x)<58),
@@ -1787,7 +1827,8 @@ function renderStats(){renderOpts();renderBadges();renderWeak();
 $('hGrade').onclick=()=>$('chgGrade').click();
 $('chgGrade').onclick=()=>modal(`<h3 style="justify-content:center">Zmienić klasę?</h3><p>Każda klasa ma osobny plan i postęp. Postęp klasy ${S.grade||4} zostanie zapamiętany – wrócisz do niego, jeśli znów ją wybierzesz.</p><div class="grades" style="justify-content:center;flex-wrap:wrap">${GR.map(g=>`<button data-a="${g}" aria-pressed="${g===S.grade}">${g}</button>`).join('')}</div><button class="big" data-a="no" style="background:none;box-shadow:none;color:var(--soft);margin-top:8px">Anuluj</button>`,a=>{if(a==='no'||+a===S.grade)return;S.grade=+a;lastPathKey='';save();renderAll();toast(`Teraz uczysz się z klasą ${a}`)});
 function renderOpts(){const o=[];o.push(['snd',sndOn(),'Dźwięki','Krótki dźwięk po dobrej i złej odpowiedzi oraz na koniec lekcji.']);
- $('opts').innerHTML=o.map(([k,v,t,d])=>`<label class="opt"><input type="checkbox" data-o="${k}" ${v?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}
+ $('opts').innerHTML=o.map(([k,v,t,d])=>`<label class="opt"><input type="checkbox" data-o="${k}" ${v?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')+`<p style="margin:14px 0 6px;font-weight:800">Wygląd trasy</p><div class="seg" id="trSeg">${[['clean','Prosta'],['meadow','Łąka'],['paws','Ślady łapek'],['road','Droga']].map(([k,t])=>`<button data-t="${k}" aria-pressed="${(S.trail||'clean')===k}">${t}</button>`).join('')}</div>`;
+ $('trSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.trail=b.dataset.t;save();renderOpts();lastPathKey='';toast('Zmieniono wygląd trasy')}}}
 $('opts').onchange=e=>{const k=e.target.dataset.o;if(!k)return;S[k]=e.target.checked;save()};
 $('goalSeg').onclick=e=>{const b=e.target.closest('button');if(b){S.goal=+b.dataset.n;save();renderAll()}};
 $('resetBtn').onclick=()=>modal(`<h3 style="justify-content:center">Wyzerować postępy?</h3><p>Seria, XP i gwiazdki tematów zostaną usunięte.</p><div class="row" style="justify-content:center"><button class="big blue" data-a="no">Anuluj</button><button class="big bad" data-a="yes">Wyzeruj</button></div>`,a=>{if(a==='yes'){const g=S.grade;S=blank();S.grade=g;save();renderAll();toast('Postępy wyzerowane')}});
@@ -1800,7 +1841,7 @@ function qResHTML(){const W=L.wrong||[];
  return`<div class="qres">${W.length?`<p class="qhint">Kliknij temat, żeby zobaczyć, co poszło źle.</p>`:''}${rows}</div>`}
 function modal(html,fn){$('modalIn').innerHTML=html;$('modal').classList.add('on');$('modalIn').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;$('modal').classList.remove('on');fn&&fn(b.dataset.a)}}
 function renderAll(){renderHeader();if(view==='home')renderHome();if(view==='practice')renderPractice();if(view==='stats')renderStats()}
-function show(v){view=v;for(const s of['home','practice','stats'])$('v-'+s).hidden=s!==v;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));renderAll();scrollTo(0,0)}
+function show(v){if(v==='quiz'||v==='practice')prMode=v==='quiz'?'quiz':'train';view=v==='quiz'?'practice':v;for(const s of['home','practice','stats'])$('v-'+s).hidden=s!==view;document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===(view==='practice'&&prMode==='quiz'?'quiz':view)));renderAll();scrollTo(0,0)}
 document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
 
 /* ---------- answers ---------- */
@@ -2048,7 +2089,7 @@ function finish(dead){scrSet(false);
  $('lFootIn').innerHTML=`${again}${nx?`<button class="big blue" id="nxtT" title="${nx.name}">Następny temat →</button>`:''}<button class="big ok" id="fin">Dalej</button>`;
  L.phase='end';endCnt();$('lCnt').hidden=true;const tp=L.topic,n=E?0:L.items.filter(x=>!x.re).length,pk=L.kind,pg=L.g,pi=L.idx,jt=L.to,qc=L.cfg;
  $('fin').onclick=close;if($('again'))$('again').onclick=()=>pk==='quiz'?startQuiz(qc):pk==='mist'?startMist():pk==='plan'?startPlan(pg,pi):pk==='jump'?(close(),jumpModal(pg,jt)):startTopic(tp,n);if($('nxtT'))$('nxtT').onclick=()=>startTopic(nx.id,n);
- if($('newQ'))$('newQ').onclick=()=>{close();prMode='quiz';show('practice')};
+ if($('newQ'))$('newQ').onclick=()=>{close();show('quiz')};
  $('fin').focus();
 }
 const ocena=p=>p>=98?'celujący (6)':p>=90?'bardzo dobry (5)':p>=75?'dobry (4)':p>=50?'dostateczny (3)':p>=30?'dopuszczający (2)':'niedostateczny (1)';
