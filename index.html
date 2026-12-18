@@ -390,6 +390,25 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 .end .stats .stat{grid-template-columns:1fr;text-align:center}
 @media(max-width:560px){.hero{padding:14px 0 130px;background:var(--h3)}.hero .mascot{max-width:124px}.deco svg{height:200px;bottom:auto}.bubble{box-shadow:0 8px 0 color-mix(in srgb,var(--h3) 60%,#000),0 24px 50px -10px rgba(5,30,20,.4)}}
 .stat b{white-space:nowrap;font-size:clamp(26px,7vw,34px)}
+
+/* ---------- paski postępu v2 ---------- */
+.pb{display:flex;align-items:center;margin-right:4px}
+.pb .bar{flex:1;height:22px;border-radius:99px;background:light-dark(#ece9f2,#262b38);box-shadow:inset 0 2px 3px rgba(0,0,0,.1);padding:3px;margin-right:-14px;overflow:visible}
+.pb .bar i,.lhead .bar i,.bzh .bar i{position:relative;min-width:0;border-radius:99px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.pb .bar i:after,.lhead .bar i:after,.bzh .bar i:after{content:"";position:absolute;left:8px;right:8px;top:3px;height:3.5px;border-radius:9px;background:rgba(255,255,255,.38)}
+.pb .bar i[style*="width: 0"]:after,.pb .bar i[style*="width:0"]:after{display:none}
+.pb.gold .bar i{background:linear-gradient(90deg,#ffc83d,#ffa51f)}
+.pb.blue .bar i{background:linear-gradient(90deg,#5b8cff,var(--blue))}
+.pend{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:light-dark(#e4e0ea,#323849);color:light-dark(#b7b1c2,#5c6377);box-shadow:0 3px 0 light-dark(#cfc9d8,#1d212c),0 0 0 3px var(--card)}
+.pend svg{width:20px;height:20px}
+.pb.gold.full .pend{background:#ffc83d;color:#fff;box-shadow:0 3px 0 var(--sunD),0 0 0 3px var(--card);animation:pop .5s ease-out}
+.pb.blue.full .pend{background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--blueD),0 0 0 3px var(--card)}
+.lhead .bar{height:22px;padding:3px;box-shadow:inset 0 2px 3px rgba(0,0,0,.1)}
+.lhead .bar i{background:linear-gradient(90deg,#3ccf74,var(--ok))}
+.bzh .bar{padding:3px;height:18px}
+.ubar{height:10px;background:rgba(0,0,0,.2);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.ubar i{box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.goalrow{margin:14px 0 6px}
 </style>
 </head>
 <body>
@@ -408,9 +427,9 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
       <h1 id="greet">Cześć! Gotowy na matmę?</h1>
       <p id="greetSub">Jedna lekcja dziennie – od września do czerwca.</p>
       <div class="goalrow"><span>Cel dzienny</span><span id="goalTxt">0 / 30 XP</span></div>
-      <div class="bar"><i id="goalBar" style="width:0"></i></div>
+      <div class="pb gold" id="goalPb"><div class="bar"><i id="goalBar" style="width:0"></i></div><span class="pend"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></svg></span></div>
       <div class="goalrow"><span>Plan roku szkolnego</span><span id="yearTxt">0 / 300 lekcji</span></div>
-      <div class="bar" style="height:10px"><i id="yearBar" style="width:0;background:var(--blue)"></i></div>
+      <div class="pb blue" id="yearPb"><div class="bar"><i id="yearBar" style="width:0"></i></div><span class="pend"><svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M10 14h4v4h3v3H7v-3h3z" fill="currentColor"/></svg></span></div>
       <div class="row" style="margin-top:16px"><button class="big" id="dailyBtn">Dzień 1: zaczynamy</button></div>
     </div>
   </div></div>
@@ -1537,25 +1556,44 @@ function openWardrobe(){const W=S.wear||{};
   box.querySelectorAll('.wdi').forEach(x=>{const ww=WEAR.find(y=>y[0]===x.dataset.w),on=S.wear[ww[1]]===ww[0];x.classList.toggle('on',on);if(!x.disabled)x.querySelector('small').textContent=on?'Założone':'Załóż'});
   $('wdPrev').innerHTML=mascot();if($('heroMascot'))$('heroMascot').innerHTML=mascot()}}
 /* ---------- mascot ---------- */
-const mascot=(mood='happy')=>{const sad=mood==='sad',px=sad?-2:3,py=sad?5:1;return `<svg class="mascot" viewBox="0 0 200 200" aria-hidden="true">
-<ellipse cx="100" cy="190" rx="62" ry="7" fill="rgba(0,0,0,.18)"/>
-<path d="M136 176q52 4 52-46q0-30-20-44q10 34-14 52q-14 10-26 12z" fill="#ff8a2a"/><path d="M168 86q10 8 14 22q-8 0-16-6q2-8 2-16z" fill="#fff"/>
-<ellipse cx="100" cy="160" rx="46" ry="30" fill="#ff8a2a"/><ellipse cx="100" cy="166" rx="26" ry="20" fill="#fff4e6"/>
-<ellipse cx="78" cy="184" rx="13" ry="7" fill="#7a3b12"/><ellipse cx="122" cy="184" rx="13" ry="7" fill="#7a3b12"/>
-<path d="M40 86L44 16L92 54z" fill="#ff8a2a"/><path d="M160 86L156 16L108 54z" fill="#ff8a2a"/>
-<path d="M52 70L54 30L80 54z" fill="#7a3b12"/><path d="M148 70L146 30L120 54z" fill="#7a3b12"/>
-<path d="M26 96Q26 46 100 44Q174 46 174 96Q174 128 100 152Q26 128 26 96z" fill="#ff9c3f"/>
-<path d="M60 52Q100 40 140 52Q100 48 60 52z" fill="#ffb873"/>
-<path d="M26 96Q40 110 72 112Q86 114 100 106Q114 114 128 112Q160 110 174 96Q174 128 100 152Q26 128 26 96z" fill="#fff4e6"/>
-<circle cx="74" cy="90" r="17" fill="#fff"/><circle cx="126" cy="90" r="17" fill="#fff"/>
-<circle cx="${74+px}" cy="${90+py}" r="8.5" fill="#1b2133"/><circle cx="${126+px}" cy="${90+py}" r="8.5" fill="#1b2133"/>
-<circle cx="${77+px}" cy="${87+py}" r="3" fill="#fff"/><circle cx="${129+px}" cy="${87+py}" r="3" fill="#fff"/>
-${sad?'<path d="M56 74L86 64M144 74L114 64" stroke="#7a3b12" stroke-width="5" stroke-linecap="round"/>':''}
-<rect x="52" y="74" width="44" height="32" rx="14" fill="none" stroke="#1b2133" stroke-width="4"/><rect x="104" y="74" width="44" height="32" rx="14" fill="none" stroke="#1b2133" stroke-width="4"/><path d="M96 88h8" stroke="#1b2133" stroke-width="4"/>
-<circle cx="50" cy="118" r="8" fill="#ff8a8a" opacity=".55"/><circle cx="150" cy="118" r="8" fill="#ff8a8a" opacity=".55"/>
-<ellipse cx="100" cy="122" rx="10" ry="7" fill="#1b2133"/><ellipse cx="97" cy="120" rx="3" ry="2" fill="#fff" opacity=".6"/>
-${sad?'<path d="M88 142q12-9 24 0" stroke="#1b2133" stroke-width="4.5" fill="none" stroke-linecap="round"/>':'<path d="M86 132q14 16 28 0z" fill="#1b2133"/><path d="M94 138q6 4 12 0" fill="#ff6b6b"/>'}
-${wearSvg()}</svg>`};
+let mascN=0;
+const mascot=(mood='happy',head)=>{const sad=mood==='sad',px=sad?-2:2.5,py=sad?4:0,k='m'+(++mascN);
+ const ear=f=>`<g transform="${f?'translate(200 0) scale(-1 1)':''}"><path d="M42 96C32 62 36 32 48 12C62 22 84 40 96 58z" fill="url(#${k}o)"/><path d="M48 12C42 22 40 30 40 38C46 30 52 26 58 22z" fill="#5a2a0c"/><path d="M54 78C50 58 51 42 55 32C65 41 76 50 84 58z" fill="url(#${k}e)"/></g>`;
+ return `<svg class="mascot" viewBox="${head?"18 8 164 150":"0 0 200 200"}" aria-hidden="true"><defs>
+<radialGradient id="${k}o" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#ffb866"/><stop offset=".55" stop-color="#ff8f2e"/><stop offset="1" stop-color="#e8661a"/></radialGradient>
+<radialGradient id="${k}h" cx=".35" cy=".2" r=".85"><stop offset="0" stop-color="#ffbf70"/><stop offset=".6" stop-color="#ff9433"/><stop offset="1" stop-color="#ec6d1c"/></radialGradient>
+<linearGradient id="${k}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#ffe7cc"/></linearGradient>
+<linearGradient id="${k}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a0c"/><stop offset="1" stop-color="#b85a2c"/></linearGradient>
+<radialGradient id="${k}i" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#7a4a26"/><stop offset="1" stop-color="#24140a"/></radialGradient></defs>
+${head?"":`<ellipse cx="104" cy="191" rx="66" ry="7" fill="rgba(0,0,0,.16)"/>
+<path d="M128 182C172 188 198 156 190 116C186 94 170 78 156 80C168 104 164 132 124 152z" fill="url(#${k}o)"/>
+<path d="M156 80C170 78 186 94 190 116C178 116 166 106 160 96C158 90 156 86 156 80z" fill="url(#${k}c)"/>
+<path d="M128 182C160 186 182 170 188 146C176 166 156 172 130 168z" fill="#000" opacity=".08"/>
+<path d="M56 170C54 136 74 120 100 120C126 120 146 136 144 170C144 184 128 190 100 190C72 190 56 184 56 170z" fill="url(#${k}o)"/>
+<path d="M78 178C76 152 88 138 100 138C112 138 124 152 122 178C116 186 84 186 78 178z" fill="url(#${k}c)"/>
+<path d="M70 150Q66 170 68 184H92Q94 166 92 148z" fill="url(#${k}o)"/><path d="M130 150Q134 170 132 184H108Q106 166 108 148z" fill="url(#${k}o)"/>
+<path d="M68 170H92V185H68z" fill="#4a230b"/><path d="M108 170H132V185H108z" fill="#4a230b"/><path d="M92 150Q94 166 92 184" stroke="#000" stroke-opacity=".08" stroke-width="3" fill="none"/>
+<ellipse cx="80" cy="185" rx="15" ry="7.5" fill="#4a230b"/><ellipse cx="120" cy="185" rx="15" ry="7.5" fill="#4a230b"/>
+<path d="M74 183v4M80 182v5M86 183v4M114 183v4M120 182v5M126 183v4" stroke="#2c1406" stroke-width="1.6" stroke-linecap="round"/>
+`}${ear(0)}${ear(1)}
+<path d="M100 44C150 44 178 70 178 100C178 114 173 123 165 129L174 137L158 137C144 149 122 155 100 155C78 155 56 149 42 137L26 137L35 129C27 123 22 114 22 100C22 70 50 44 100 44z" fill="url(#${k}h)"/>
+<path d="M84 48C90 34 106 32 114 40C106 39 100 42 97 52C94 46 90 46 84 48z" fill="#ffc27a"/>
+<path d="M23 104C40 113 64 117 80 112C88 110 94 106 100 103C106 106 112 110 120 112C136 117 160 113 177 104C174 130 150 153 100 155C50 153 26 130 23 104z" fill="url(#${k}c)"/>
+<path d="M40 140C60 152 80 155 100 155C120 155 140 152 160 140C140 160 60 160 40 140z" fill="#000" opacity=".06"/>
+${sad?'<path d="M58 70L84 62M142 70L116 62" stroke="#5a2a0c" stroke-width="5" stroke-linecap="round"/>':'<path d="M60 66Q72 58 86 63M140 66Q128 58 114 63" stroke="#7a3b12" stroke-width="4.5" fill="none" stroke-linecap="round"/>'}
+<circle cx="74" cy="90" r="16.5" fill="#fff"/><circle cx="126" cy="90" r="16.5" fill="#fff"/>
+<circle cx="${74+px}" cy="${91+py}" r="10" fill="url(#${k}i)"/><circle cx="${126+px}" cy="${91+py}" r="10" fill="url(#${k}i)"/>
+<circle cx="${74+px}" cy="${91+py}" r="5" fill="#0d0805"/><circle cx="${126+px}" cy="${91+py}" r="5" fill="#0d0805"/>
+<circle cx="${78+px}" cy="${86.5+py}" r="3.4" fill="#fff"/><circle cx="${130+px}" cy="${86.5+py}" r="3.4" fill="#fff"/>
+<circle cx="${71+px}" cy="${95+py}" r="1.5" fill="#fff" opacity=".85"/><circle cx="${123+px}" cy="${95+py}" r="1.5" fill="#fff" opacity=".85"/>
+<rect x="51" y="73" width="46" height="34" rx="15" fill="#fff" fill-opacity=".12" stroke="#1b2133" stroke-width="4.5"/><rect x="103" y="73" width="46" height="34" rx="15" fill="#fff" fill-opacity=".12" stroke="#1b2133" stroke-width="4.5"/>
+<path d="M57 81q5-4 12-4M109 81q5-4 12-4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+<path d="M97 87q3-3 6 0" stroke="#1b2133" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M51 86l-12-4M149 86l12-4" stroke="#1b2133" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="50" cy="121" rx="10" ry="6.5" fill="#ff6f73" opacity=".45"/><ellipse cx="150" cy="121" rx="10" ry="6.5" fill="#ff6f73" opacity=".45"/>
+<path d="M89 117Q100 112 111 117Q110 127 100 130Q90 127 89 117z" fill="#1b2133"/><ellipse cx="96" cy="118" rx="4" ry="2.2" fill="#fff" opacity=".55"/>
+<path d="M100 130v4" stroke="#1b2133" stroke-width="3.5" stroke-linecap="round"/>
+${sad?'<path d="M88 144q12-8 24 0" stroke="#1b2133" stroke-width="4.5" fill="none" stroke-linecap="round"/>':'<path d="M84 134Q100 154 116 134Q100 139 84 134z" fill="#3a1a0a"/><path d="M92 142Q100 150 108 142Q100 139 92 142z" fill="#ff6b6b"/>'}
+${head?'':wearSvg()}</svg>`};
 const icons={
 star:'<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" fill="#fff"/></svg>',
 lock:'<svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10zm2 0h6V7a3 3 0 0 0-6 0z" fill="currentColor"/></svg>',
@@ -1596,8 +1634,8 @@ function renderHome(){{const nm=mistOf(S.grade||4).length;$('mistBtn').style.dis
  $('greet').textContent=x>=S.goal?'Cel na dziś zrobiony!':liveStreak()?(S.last!==today()&&gapDays()>=1?`Seria: ${liveStreak()} ${liveStreak()===1?'dzień':'dni'} – uratuje ją ❄️ zamrożenie. Zrób dziś lekcję!`:`Seria: ${liveStreak()} ${liveStreak()===1?'dzień':'dni'}. Nie przerywaj!`):'Cześć! Zaczynamy?';
  const nsk2=skips(my).length;
  $('greetSub').textContent=nd>=L.length?'Cały plan roku ukończony – gratulacje! Możesz powtarzać dowolne lekcje.':`Plan klasy ${my}: dzień ${nd+1} z ${L.length} – ${L[nd].name}.${nsk2?` Masz ${nsk2} ${pl(nsk2,'pominiętą lekcję','pominięte lekcje','pominiętych lekcji')} – są oznaczone na ścieżce.`:''}`;
- $('goalTxt').textContent=`${x} / ${S.goal} XP`;$('goalBar').style.width=Math.min(100,x/S.goal*100)+'%';
- const rd=realDone(my),nsk=skips(my).length;$('yearTxt').textContent=`${rd} / ${L.length} lekcji${nsk?` · ${nsk} pominiętych`:''}`;$('yearBar').style.width=rd/L.length*100+'%';
+ $('goalTxt').textContent=`${x} / ${S.goal} XP`;$('goalBar').style.width=Math.min(100,x/S.goal*100)+'%';$('goalPb').classList.toggle('full',x>=S.goal);
+ const rd=realDone(my),nsk=skips(my).length;$('yearTxt').textContent=`${rd} / ${L.length} lekcji${nsk?` · ${nsk} pominiętych`:''}`;$('yearBar').style.width=rd/L.length*100+'%';$('yearPb').classList.toggle('full',rd>=L.length);
  $('dailyBtn').textContent=nd>=L.length?'Szybka powtórka':`Dzień ${nd+1}: zaczynamy`;
  $('pathTitle').textContent=`Plan roku · klasa ${g}`;
  const P2=plan(g),dn=pdone(g),bs=blocks(g);
@@ -1628,7 +1666,7 @@ function jumpModal(g,i){const L2=plan(g),cur=pdone(g);let tp=[...new Set(L2.slic
   if(a==='skip'){const sk=new Set(skips(g));for(let j=cur;j<i;j++)sk.add(j);S.skip[g]=[...sk].sort((x,y)=>x-y);S.plan[g]=i;save();renderAll();toCur();toast(`Jesteś na dniu ${i+1}`)}})}
 $('path').onclick=e=>{const u=e.target.closest('.unit');if(u){const k=u.dataset.b;openB.has(k)?openB.delete(k):openB.add(k);renderHome();return}
  const b=e.target.closest('.node');if(!b)return;if(b.classList.contains('lock')){jumpModal(pathGrade||S.grade||4,+b.dataset.i);return}startPlan(pathGrade||S.grade||4,+b.dataset.i)};
-const FOX=(()=>{const e=document.querySelector('.logo svg');return e?e.outerHTML.replace(/width="\d+" height="\d+"/,''):''})();
+const FOX=mascot('happy',1).replace('class="mascot"','');{const e=document.querySelector('.logo svg');if(e)e.outerHTML=FOX.replace('<svg ','<svg width="38" height="36" ')}
 function drawTrail(){const st=S.trail||'paws';document.querySelectorAll('#path .path').forEach(pa=>{const old=pa.querySelector('.trail');if(old)old.remove();
  const ns=[...pa.querySelectorAll('.node')];if(ns.length<2)return;const r0=pa.getBoundingClientRect();if(!r0.width)return;
  const pts=ns.map(n=>{const r=n.querySelector('.c').getBoundingClientRect();return[Math.round(r.left+r.width/2-r0.left),Math.round(r.top+r.height/2-r0.top)]});
