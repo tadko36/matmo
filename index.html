@@ -553,6 +553,31 @@ nav.tabs button[aria-current=true] svg{background:color-mix(in srgb,var(--blue) 
 .dsol b{width:100%;text-align:center}.dsol{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-weight:700}
 .dsol .dtile.s{min-height:40px;min-width:50px;font-size:17px;border-color:var(--ok)}
 .dsp{display:inline-flex;gap:6px;align-items:center;margin-right:8px}
+.wclock svg{max-width:300px;margin:0 auto}.wclock .cf{fill:var(--card);stroke:var(--ink);stroke-width:5}.wclock .ct{stroke:#94a3b8;stroke-width:1.5}.wclock .ct.b{stroke:var(--ink);stroke-width:3}.wclock .cnum{font:900 19px Nunito,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.wclock .hh{stroke:var(--ink);stroke-width:9;stroke-linecap:round;cursor:grab}.wclock .hmn{stroke:var(--red,#ef4444);stroke-width:6;stroke-linecap:round;cursor:grab}.wclock .act{filter:drop-shadow(0 0 6px rgba(28,176,246,.9))}.wclock .hc{fill:var(--ink)}
+.wclock .cok line{stroke:var(--ok);stroke-width:6;stroke-linecap:round;opacity:.85}.wclock .cok line.sh{stroke-width:9}.okc{color:var(--okD,#3a8a00)}
+.wshade svg{max-width:280px;margin:0 auto;cursor:pointer}.wshade .pzc{fill:#e9a23b}.wshade .pz{fill:#fde68a;stroke:#b45309;stroke-width:3;transition:fill .15s}.wshade .pz.on{fill:#ef4444}
+.wshade .cbg{fill:#7c4a1e}.wshade .ck{fill:#b07444;stroke:#5a2e10;stroke-width:2;transition:fill .15s}.wshade .ck.on{fill:#f472b6}.wshade.ok svg{filter:drop-shadow(0 0 6px var(--ok))}.wshade.bad svg{filter:drop-shadow(0 0 6px var(--bad))}
+.canim{margin:8px 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.cbd{font:800 24px/1 ui-monospace,Menlo,monospace;background:var(--card2,#f7f7f7);border-radius:14px;padding:10px 16px;display:inline-block}
+.cbd .cr{display:flex;justify-content:flex-end;gap:2px;position:relative}.cbd .cc{width:24px;height:30px;display:grid;place-items:center;border-radius:6px;transition:background .25s}.cbd .ca .cc{font-size:14px;height:18px;color:var(--blue)}
+.cbd .cop{position:absolute;left:-14px;top:4px}.cbd .cl{height:3px;background:var(--ink);margin:3px 0}.cbd .hl{background:rgba(28,176,246,.18)}
+.canim.run .rd,.canim.run .ca .cy{opacity:0}.canim.run .rd.sh,.canim.run .ca .cy.sh{opacity:1;animation:pop .35s}.cbd .rd{color:var(--okD,#3a8a00)}.canim .bw.sh{text-decoration:line-through;color:var(--bad)}
+.anb{border:2px solid var(--blue);color:var(--blue);background:var(--card);border-radius:12px;padding:7px 14px;font-weight:800;cursor:pointer}.anb:disabled{opacity:.5}
+ol.cst li.on{background:rgba(255,200,0,.25);border-radius:6px}ol.cst li.dn{opacity:.6}
+.story{background:light-dark(#fff4e0,#2a2318);border:2px dashed #f3b36b;border-radius:16px;padding:12px 14px 12px;position:relative;line-height:1.45}.story .stag{display:table;background:#f59e0b;color:#fff;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;margin-bottom:6px;letter-spacing:.3px}.story .stag+*{}
+.fsteps{margin:10px 0 2px;display:flex;flex-direction:column;gap:6px;font-weight:700}.fsteps>div{background:var(--card2,#f4f6f8);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px}.fsteps .fk{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900}
+.ovl{position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto}.ovl[hidden]{display:none}
+.glq{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);margin-top:10px}
+.gli{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:10px}.gli h4{margin:0 0 4px;font-size:18px}.gli p{margin:2px 0}.glex{color:var(--soft);font-size:15px}
+button.gl{all:unset;cursor:pointer;border-bottom:2px dotted var(--blue);color:inherit;font-weight:inherit}button.gl:focus-visible{outline:2px solid var(--blue);border-radius:3px}
+.glpop{position:fixed;z-index:60;background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:15px}.glpop[hidden]{display:none}.glpop p{margin:4px 0}
+.glh{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:17px}.glx{border:0;background:none;font-size:22px;color:var(--soft);cursor:pointer;line-height:1}
+.prtools{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.ptool{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit}.ptool i{font-style:normal;font-size:28px}.ptool b{display:block;font-size:16px}.ptool small{color:var(--soft);font-weight:700}.ptool.ex{border-color:#c4b5fd;background:linear-gradient(135deg,var(--card),rgba(167,139,250,.15))}
+.sprb{margin:-4px 0 10px;border:2px solid var(--c);color:var(--ink);background:transparent;border-radius:12px;padding:6px 12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}.sprb b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:13px}
+.g6{background:#16a34a}.g5{background:#22c55e}.g4{background:#3b82f6}.g3{background:#f59e0b}.g2{background:#f97316}.g1{background:#ef4444}
+.sgrade{display:inline-flex;flex-direction:column;align-items:center;margin:4px auto 6px;width:96px;height:96px;border-radius:24px;justify-content:center;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15);animation:pop .5s}.sgrade b{font-size:50px;line-height:1}.sgrade span{font-weight:800;font-size:12px}
+.ltime{flex:none;font-weight:900;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 10px;font-size:15px;font-variant-numeric:tabular-nums}.ltime.low{color:#fff;background:var(--bad);border-color:var(--bad)}.ltime[hidden]{display:none}
 .wline svg{max-width:640px;margin:0 auto}
 .wline .ax{stroke:var(--ink);stroke-width:3}.wline .axh{fill:var(--ink)}
 .wline .tk{stroke:var(--ink);stroke-width:2}.wline .tk.bg{stroke-width:3}
@@ -803,7 +828,7 @@ body.bigui .ttag{font-size:14px}
 <div id="blitz" role="dialog" aria-modal="true" aria-label="Błyskawica"><div class="bzin" id="bzIn"></div></div>
 <div id="lesson" role="dialog" aria-modal="true" aria-label="Lekcja">
   <div class="lhead"><button class="x" id="quit" aria-label="Zakończ lekcję"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
-    <div class="bar"><i id="lBar"></i></div><button class="lcnt" id="lCnt" hidden title="Zakończ trening"></button><div class="hearts"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg><span id="lHearts">5</span></div></div>
+    <div class="bar"><i id="lBar"></i></div><button class="lcnt" id="lCnt" hidden title="Zakończ trening"></button><span class="ltime" id="lTime" hidden></span><div class="hearts"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="currentColor"/></svg><span id="lHearts">5</span></div></div>
   <div class="lbody"><div class="lin" id="lMain"></div></div>
   <div class="lfoot" id="lFoot"><div class="lin" id="lFootIn"></div></div>
   <div id="scr" role="region" aria-label="Brudnopis"><div class="scrh"><b>Brudnopis</b><span><button id="scrPen" aria-pressed="true">Ołówek</button><button id="scrEr" aria-pressed="false">Gumka</button><button id="scrClr">Wyczyść</button><button id="scrX" aria-label="Zamknij brudnopis">✕</button></span></div><canvas id="scrC" aria-label="Pole do rysowania obliczeń"></canvas><p class="scrf">Pisz palcem albo myszką – tu możesz liczyć.</p></div>
@@ -1799,10 +1824,10 @@ function wdHTML(w){
  if(w.t==='coord'){const r=w.r,s=30,W=(2*r+2)*s,o=W/2;let g='';for(let i=-r;i<=r;i++){g+=`<line x1="${o+i*s}" x2="${o+i*s}" y1="${s}" y2="${W-s}" class="${i?'':'axc'}"/><line y1="${o-i*s}" y2="${o-i*s}" x1="${s}" x2="${W-s}" class="${i?'':'axc'}"/>`;if(i)g+=`<text x="${o+i*s}" y="${o+18}" class="cn">${fmt(i)}</text><text x="${o-8}" y="${o-i*s+4}" class="cn" text-anchor="end">${fmt(i)}</text>`}
   const pts=(w.pts||[]).map(([x,y,l])=>`<circle cx="${o+x*s}" cy="${o-y*s}" r="7" class="cpA"/><text x="${o+x*s+10}" y="${o-y*s-10}" class="cpl">${l}</text>`).join('');
   return`<div class="wdg wcoord" id="wd"><svg viewBox="0 0 ${W} ${W}" id="wsvg" role="img" aria-label="Układ współrzędnych"><g class="gl">${g}</g><text x="${W-s+6}" y="${o-6}" class="cpl">x</text><text x="${o+8}" y="${s-6}" class="cpl">y</text>${pts}<g id="wmk" style="display:none"><circle r="9" class="mk"/><text id="wmkt" class="cpl"></text></g><g id="wok" style="display:none"><circle r="9" class="mkok"/></g></svg></div>`}
- return''}
-const wdHelp=w=>w.t==='dnd'?'':w.t==='line'?'Stuknij w kreskę albo przeciągnij kropkę.':w.t==='grid'?'':'Stuknij w miejsce przecięcia linii.';
+ if(WDH[w.t])return WDH[w.t](w);return''}
+const wdHelp=w=>w.t==='dnd'||WDH[w.t]?'':w.t==='line'?'Stuknij w kreskę albo przeciągnij kropkę.':w.t==='grid'?'':'Stuknij w miejsce przecięcia linii.';
 const wdPlain=h=>String(h).replace(/<span class="fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-function wdTxt(w,v){if(!v)return'brak odpowiedzi';if(w.t==='dnd'){const m=Object.fromEntries(w.items);return String(v).split('|').map(k=>wdPlain(m[k]||'?')).join(w.row?' < ':'; ')}if(w.t==='coord'){const[x,y]=String(v).split(';');return`(${fmt(+x)}, ${fmt(+y)})`}if(w.t==='line'&&w.lab)return'zaznaczona kreska nr '+v;return String(v)}
+function wdTxt(w,v){if(!v)return'brak odpowiedzi';if(w.t==='dnd'){const m=Object.fromEntries(w.items);return String(v).split('|').map(k=>wdPlain(m[k]||'?')).join(w.row?' < ':'; ')}if(w.t==='coord'){const[x,y]=String(v).split(';');return`(${fmt(+x)}, ${fmt(+y)})`}if(w.t==='line'&&w.lab)return'zaznaczona kreska nr '+v;if(w.t==='shade')return'zamalowano '+v;return String(v)}
 function wdSvgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 function wdInit(q){const w=q.wd,box=$('wd');WD.v='';WD.full=false;WD.q=q;if(!box)return;const set=(v,full)=>{WD.v=v;WD.full=full;upd()};
  if(w.t==='dnd'){const pool=$('dpool'),boxes=[...box.querySelectorAll('.dbox')];
@@ -1819,7 +1844,7 @@ function wdInit(q){const w=q.wd,box=$('wd');WD.v='';WD.full=false;WD.q=q;if(!box
   box.onkeydown=e=>{const t=e.target.closest('.dtile');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(t.parentElement.classList.contains('dbox'))place(t,pool);else{const f=boxes.find(b=>!b.firstElementChild);if(f)place(t,f)}}};
   box.querySelectorAll('.dtile').forEach(t=>t.onclick=e=>e.preventDefault());
   val();return}
- const svg=$('wsvg');
+ const svg=$('wsvg');if(WDI[w.t])return WDI[w.t](q,w,svg,set);
  if(w.t==='line'){const W=600,pd=30,dx=(W-2*pd)/w.n,mk=$('wmk');let dn=false;
   const at=e=>{const p=wdSvgPt(svg,e);const i=Math.max(0,Math.min(w.n,Math.round((p.x-pd)/dx)));mk.style.display='';mk.setAttribute('transform',`translate(${pd+i*dx} 0)`);set(String(i),true)};
   svg.onpointerdown=e=>{if(L.phase!=='ask')return;dn=true;svg.setPointerCapture(e.pointerId);at(e)};svg.onpointermove=e=>{if(dn)at(e)};svg.onpointerup=svg.onpointercancel=()=>{dn=false};return}
@@ -1837,7 +1862,7 @@ function wdShow(q,ok){const w=q.wd,box=$('wd');if(!box)return;box.classList.add(
   if(!ok){const m=Object.fromEntries(w.items);box.insertAdjacentHTML('beforeend',`<div class="dsol"><b>Poprawnie:</b> ${w.row?A.map(k=>`<span class="dtile s">${m[k]}</span>`).join('<span class="dlt">&lt;</span>'):w.labels.map((l,i)=>`<span class="dsp">${l} → <span class="dtile s">${m[A[i]]}</span></span>`).join('')}</div>`)}return}
  if(w.t==='line'){const W=600,pd=30,dx=(W-2*pd)/w.n,g=$('wok');g.style.display='';g.setAttribute('transform',`translate(${pd+(+q.a)*dx} 0)`);if(ok)$('wmk').style.display='none';return}
  if(w.t==='coord'){const r=w.r,s=30,o=(2*r+2)*s/2,[x,y]=q.a.split(';').map(Number),c=$('wok');c.style.display='';c.querySelector('circle').setAttribute('cx',o+x*s);c.querySelector('circle').setAttribute('cy',o-y*s);return}
- if(w.t==='grid'){$('wrect').classList.add(ok?'ok':'bad')}}
+ if(w.t==='grid'){$('wrect').classList.add(ok?'ok':'bad')}if(WDS[w.t])WDS[w.t](q,ok)}
 /* ---------- zadania z obrazkami (klasy 1–3) ---------- */
 const PIC={
  apple:'<svg viewBox="0 0 40 40" class="pi"><path d="M20 12c-4-4-15-3-15 9 0 10 7 16 11 16 2 0 3-1 4-1s2 1 4 1c4 0 11-6 11-16 0-12-11-13-15-9z" fill="#ef4444"/><path d="M11 18c1-3 3-4 5-4" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".6"/><path d="M20 12c0-4 1-7 3-9" stroke="#7c4a1e" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M22 8c3-4 8-4 10-2-3 3-7 3-10 2z" fill="#22c55e"/></svg>',
@@ -1865,7 +1890,194 @@ const PICGEN={
 };
 function wdWrap(){for(const t of Object.values(T)){const k=t.g+'|'+t.name,w=WDGEN[k],p=PICGEN[k];if(!w&&!p)continue;const g1=t.gen;t.gen=d=>{const r=R(0,99);try{if(w&&r<25)return w(d);if(p&&r>=(w?50:0)&&r<(w?75:35)){const q=p(d);q.a=String(q.a);return q}}catch(e){console.warn('wd',k,e)}return g1(d)}}}
 
+/* ---------- zegar do ustawiania i ułamki do zamalowania ---------- */
+const hm=(h,m)=>`${h}:${String(m).padStart(2,'0')}`;
+const wdClock=(h,m,step,hint)=>({q:`Ustaw na zegarze godzinę <b>${hm(h,m)}</b>. Przeciągnij wskazówki: krótką (godziny) i długą (minuty).`,a:hm(h,m),show:hm(h,m),time:1,hint,wd:{t:'clock',step}});
+const FRN={2:['połowę','połowa'],3:['jedną trzecią','jedna trzecia'],4:['ćwiartkę','ćwiartka'],5:['jedną piątą','jedna piąta'],6:['jedną szóstą','jedna szósta'],10:['jedną dziesiątą','jedna dziesiąta']};
+const wdShade=(q,a,show,hint,wd)=>({q,a:String(a),show,hint,wd:{t:'shade',...wd}});
+Object.assign(WDGEN,{
+ '1|Pełne godziny':()=>wdClock(R(1,12),0,60,'Długa wskazówka stoi na 12, a krótka pokazuje godzinę.'),
+ '2|Godziny i połówki':()=>{const m=P([0,30]);return wdClock(R(1,12),m,30,m?'Pół godziny: długa wskazówka na 6, krótka między dwiema liczbami.':'Pełna godzina: długa wskazówka na 12.')},
+ '3|Zegar co 5 minut':()=>{const m=R(1,11)*5;return wdClock(R(1,12),m,5,`Długa wskazówka: ${m} minut to cyfra ${m/5} na tarczy.`)},
+ '3|Połowa, ćwiartka i inne części':()=>{const k=P([2,3,4,6]),cols=k<=3?2*k:k,n=2*cols,a=n/k;
+  return wdShade(`Tabliczka czekolady ma ${n} ${pl(n,'kostkę','kostki','kostek')}. Zamaluj <b>${FRN[k][0]}</b> czekolady – stuknij kostki.`,a,`${a} ${pl(a,'kostka','kostki','kostek')}`,`${FRN[k][1]} z ${n} to ${n} : ${k}.`,{sh:'bar',n,cols})},
+ '4|Ułamek jako część całości':()=>{const pie=R(0,1),d=pie?P([3,4,5,6,8]):P([3,4,5,6]),c=pie?d:P([1,2])*d,num=R(1,d-1);
+  if(pie)return wdShade(`Zamaluj <b>${F(num,d)}</b> pizzy – stuknij kawałki.`,num,`${num} z ${d} kawałków`,`Pizza jest pocięta na ${d} równych kawałków. Zamaluj ${num} z nich.`,{sh:'pie',n:d});
+  const k=c/d,a=num*k;return wdShade(`Zamaluj <b>${F(num,d)}</b> czekolady – stuknij kostki.`,a,`${a} z ${c} kostek`,k>1?`Czekolada ma ${c} kostek, czyli ${d} ${pl(d,'część','części','części')} po ${k}. ${F(num,d)} to ${num} · ${k} = ${a} kostek.`:`Zamaluj ${num} z ${d} kostek.`,{sh:'bar',n:c,cols:c>6?c/2:c})}
+});
+function clockFace(){let s='<circle cx="120" cy="120" r="110" class="cf"/>';for(let i=0;i<60;i++){const a=i*Math.PI/30,r1=i%5?100:94;s+=`<line x1="${120+r1*Math.sin(a)}" y1="${120-r1*Math.cos(a)}" x2="${120+104*Math.sin(a)}" y2="${120-104*Math.cos(a)}" class="${i%5?'ct':'ct b'}"/>`}
+ for(let i=1;i<=12;i++){const a=i*Math.PI/6;s+=`<text x="${120+80*Math.sin(a)}" y="${127-80*Math.cos(a)}" class="cnum">${i}</text>`}return s}
+const WDH={
+ clock:w=>`<div class="wdg wclock" id="wd"><svg viewBox="0 0 240 240" id="wsvg" role="img" aria-label="Zegar do ustawiania">${clockFace()}<line id="hH" x1="120" y1="120" x2="120" y2="62" class="hh"/><line id="hM" x1="120" y1="120" x2="120" y2="30" class="hmn"/><circle cx="120" cy="120" r="7" class="hc"/></svg><div class="wtxt" id="wtxt">Przeciągnij długą albo krótką wskazówkę.</div></div>`,
+ shade:w=>{if(w.sh==='pie'){const n=w.n;let s='';for(let i=0;i<n;i++){const a0=i/n*2*Math.PI,a1=(i+1)/n*2*Math.PI,p=(a)=>`${110+100*Math.sin(a)} ${110-100*Math.cos(a)}`;s+=`<path d="M110 110L${p(a0)}A100 100 0 0 1 ${p(a1)}Z" class="pz" data-i="${i}"/>`}
+  return`<div class="wdg wshade" id="wd"><svg viewBox="0 0 220 220" id="wsvg" role="img" aria-label="Pizza do zamalowania"><circle cx="110" cy="110" r="106" class="pzc"/>${s}</svg><div class="wtxt" id="wtxt">Zamalowano: 0 z ${n}</div></div>`}
+  const c=w.cols,r=w.n/c,S0=46;let s='';for(let i=0;i<w.n;i++)s+=`<rect x="${(i%c)*S0+3}" y="${Math.floor(i/c)*S0+3}" width="${S0-6}" height="${S0-6}" rx="6" class="ck" data-i="${i}"/>`;
+  return`<div class="wdg wshade bar" id="wd"><svg viewBox="-6 -6 ${c*S0+12} ${r*S0+12}" id="wsvg" role="img" aria-label="Czekolada do zamalowania" style="max-width:${c*58}px"><rect x="-4" y="-4" width="${c*S0+8}" height="${r*S0+8}" rx="10" class="cbg"/>${s}</svg><div class="wtxt" id="wtxt">Zamalowano: 0 z ${w.n}</div></div>`}
+};
+const WDI={
+ clock:(q,w,svg,set)=>{const hH=$('hH'),hM=$('hM'),tx=$('wtxt');let h=12,m=0,drag=null,touched=false;
+  const pos=(el,ang,len)=>{el.setAttribute('x2',120+len*Math.sin(ang));el.setAttribute('y2',120-len*Math.cos(ang))};
+  const draw=()=>{pos(hM,m/60*2*Math.PI,90);pos(hH,((h%12)+m/60)/12*2*Math.PI,58);if(touched){tx.innerHTML=`Na zegarze: <b>${hm(h,m)}</b>`;set(hm(h,m),true)}};
+  const ang=e=>{const p=wdSvgPt(svg,e);let a=Math.atan2(p.x-120,120-p.y);if(a<0)a+=2*Math.PI;return{a,r:Math.hypot(p.x-120,p.y-120)}};
+  const apply=e=>{const{a}=ang(e);if(drag==='m'){const st=w.step||5;let nm=Math.round(a/(2*Math.PI)*60/st)*st%60;if(nm!==m){const d=nm-m;if(d<-30)h=h%12+1;else if(d>30)h=(h+10)%12+1;m=nm}}else{let nh=Math.round(a/(2*Math.PI)*12-m/60)%12;if(nh<=0)nh+=12;h=nh}touched=true;draw()};
+  svg.onpointerdown=e=>{if(L.phase!=='ask')return;const{a,r}=ang(e),am=m/60*2*Math.PI,ah=((h%12)+m/60)/12*2*Math.PI,df=x=>{const d=Math.abs(x-a)%(2*Math.PI);return Math.min(d,2*Math.PI-d)};
+   drag=r<62?'h':r>78?'m':(df(am)<=df(ah)?'m':'h');if(w.step===60&&drag==='m'&&df(ah)<.5)drag='h';svg.setPointerCapture(e.pointerId);(drag==='m'?hM:hH).classList.add('act');apply(e)};
+  svg.onpointermove=e=>{if(drag)apply(e)};svg.onpointerup=svg.onpointercancel=()=>{if(drag)(drag==='m'?hM:hH).classList.remove('act');drag=null};draw()},
+ shade:(q,w,svg,set)=>{const tx=$('wtxt'),on=new Set();svg.onclick=e=>{if(L.phase!=='ask')return;const el=e.target.closest('[data-i]');if(!el)return;const i=+el.dataset.i;on.has(i)?on.delete(i):on.add(i);el.classList.toggle('on',on.has(i));tx.innerHTML=`Zamalowano: <b>${on.size}</b> z ${w.n}`;set(String(on.size),on.size>0)}}
+};
+const WDS={
+ clock:(q,ok)=>{if(ok)return;const[h,m]=q.a.split(':').map(Number),svg=$('wsvg');svg.insertAdjacentHTML('beforeend',`<g class="cok"><line x1="120" y1="120" x2="${120+90*Math.sin(m/30*Math.PI)}" y2="${120-90*Math.cos(m/30*Math.PI)}"/><line x1="120" y1="120" x2="${120+58*Math.sin(((h%12)+m/60)/6*Math.PI)}" y2="${120-58*Math.cos(((h%12)+m/60)/6*Math.PI)}" class="sh"/></g>`);$('wtxt').insertAdjacentHTML('beforeend',` · <span class="okc">poprawnie: <b>${q.a}</b> (zielone wskazówki)</span>`)},
+ shade:(q,ok)=>{const box=$('wd');box.classList.add(ok?'ok':'bad');if(!ok)$('wtxt').insertAdjacentHTML('beforeend',` · <span class="okc">trzeba zamalować <b>${q.a}</b></span>`)}
+};
+/* ---------- animowane działanie pisemne ---------- */
+function colAnimOk(c){return(c.op==='+'||c.op==='−'||(c.op==='·'&&String(c.y).length===1))&&Number.isInteger(c.x)&&Number.isInteger(c.y)&&c.x>=0&&c.y>=0}
+function colAnimHTML(c){const res=c.op==='+'?c.x+c.y:c.op==='−'?c.x-c.y:c.x*c.y,X=String(c.x),Y=String(c.y),Rs=String(res),W=Math.max(X.length,Y.length+1,Rs.length);
+ const dg=(t,i)=>i<t.length?t[t.length-1-i]:'';const carry=[],mark=[];
+ if(c.op==='+'){let cr=0;for(let i=0;i<W;i++){const s=+(dg(X,i)||0)+ +(dg(Y,i)||0)+cr;cr=s>9?1:0;carry[i+1]=cr?'1':''}}
+ else if(c.op==='·'){let cr=0;for(let i=0;i<X.length;i++){const s=+dg(X,i)*c.y+cr;cr=Math.floor(s/10);carry[i+1]=i<X.length-1&&cr?String(cr):''}}
+ else{let br=0;for(let i=0;i<X.length;i++){const a=+dg(X,i)-br,b=+(dg(Y,i)||0);if(a<b){mark[i]=1;br=1}else br=0}}
+ const cell=(ch,cls='')=>`<span class="cc ${cls}">${ch}</span>`;let rows='';
+ rows+=`<div class="cr ca">${Array.from({length:W},(_,k)=>{const i=W-1-k;return cell(carry[i]||'',carry[i]?'cy':'')+''}).join('')}</div>`;
+ rows+=`<div class="cr">${Array.from({length:W},(_,k)=>{const i=W-1-k;return cell(dg(X,i),mark[i]?'bw':'')}).join('')}</div>`;
+ rows+=`<div class="cr"><span class="cop">${c.op}</span>${Array.from({length:W},(_,k)=>cell(dg(Y,W-1-k))).join('')}</div><div class="cl"></div>`;
+ rows+=`<div class="cr cres">${Array.from({length:W},(_,k)=>{const i=W-1-k;return cell(i<Rs.length?Rs[Rs.length-1-i]:'','rd')}).join('')}</div>`;
+ return`<div class="canim" data-n="${Math.min(W,Rs.length)}"><div class="cbd">${rows}</div><button class="anb" type="button">▶ Pokaż krok po kroku</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.anb');if(!b)return;const box=b.closest('.canim'),bd=box.querySelector('.cbd'),exp=box.closest('.exp'),lis=exp?[...exp.querySelectorAll('ol li')]:[];
+ const rd=[...bd.querySelectorAll('.cres .cc')].reverse(),cy=[...bd.querySelectorAll('.ca .cc')].reverse(),bw=[...bd.querySelectorAll('.bw')];const col=[...bd.querySelectorAll('.cr:not(.ca):not(.cres)')].map(r=>[...r.querySelectorAll('.cc')].reverse());
+ clearTimeout(box._t);box.classList.add('run');rd.forEach(x=>x.classList.remove('sh'));cy.forEach(x=>x.classList.remove('sh'));bw.forEach(x=>x.classList.remove('sh'));lis.forEach(l=>l.classList.remove('on','dn'));b.disabled=true;
+ const n=rd.length;let i=0;const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const step=()=>{bd.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(i>=n){b.disabled=false;b.textContent='↻ Jeszcze raz';box.classList.remove('run');lis.forEach(l=>l.classList.remove('on'));return}
+  col.forEach(r=>r[i]&&r[i].classList.add('hl'));if(cy[i])cy[i].classList.add('hl');const rb=bd.querySelector('.cr:nth-child(2)').querySelectorAll('.cc');const bwi=[...rb].reverse()[i];if(bwi&&bwi.classList.contains('bw'))bwi.classList.add('sh');
+  rd[i].classList.add('sh','hl');{const j=i;if(cy[j+1]&&cy[j+1].textContent)setTimeout(()=>cy[j+1].classList.add('sh'),red?0:350)}
+  const li=lis[Math.min(i,lis.length-1)];lis.forEach(l=>l.classList.remove('on'));if(li&&i<lis.length){li.classList.add('on');lis.slice(0,i).forEach(l=>l.classList.add('dn'))}
+  i++;box._t=setTimeout(step,red?600:1500)};step()});
+
 wdWrap();
+/* ---------- słowniczek pojęć ---------- */
+const GLOS=[
+ ['Suma',1,'sum(?:a|y|ę|ie|ą)','Wynik dodawania.','3 + 4 = 7 → 7 to suma.'],
+ ['Różnica',1,'różnic(?:a|y|ę|ą)','Wynik odejmowania.','9 − 4 = 5 → 5 to różnica.'],
+ ['Składnik',2,'składnik(?:a|i|ów|iem)?','Liczby, które dodajemy.','W 3 + 4 składniki to 3 i 4.'],
+ ['Iloczyn',2,'iloczyn(?:u|em|y|ów)?','Wynik mnożenia.','4 · 5 = 20 → 20 to iloczyn.'],
+ ['Czynnik',2,'czynnik(?:a|i|ów|iem)?','Liczby, które mnożymy.','W 4 · 5 czynniki to 4 i 5.'],
+ ['Iloraz',2,'iloraz(?:u|em|y)?','Wynik dzielenia.','12 : 3 = 4 → 4 to iloraz.'],
+ ['Dzielna',3,'dzieln(?:a|ej|ą)','Liczba, którą dzielimy.','W 12 : 3 dzielna to 12.'],
+ ['Dzielnik',3,'dzielnik(?:a|i|ów|iem)?','Liczba, przez którą dzielimy. Też: liczba, przez którą inna dzieli się bez reszty.','W 12 : 3 dzielnik to 3. Dzielniki 6: 1, 2, 3, 6.'],
+ ['Obwód',3,'obw(?:ód|odu|odem|odzie)','Suma długości wszystkich boków figury.','Kwadrat o boku 3 cm ma obwód 4 · 3 = 12 cm.'],
+ ['Pole',3,'pol(?:e|a|em|u)','Ile miejsca zajmuje figura – liczba kwadracików, które się w niej mieszczą.','Prostokąt 3 cm × 2 cm ma pole 6 cm².'],
+ ['Prostokąt',1,'prostokąt(?:a|y|em|ów|u)?','Czworokąt, który ma cztery kąty proste.','Kartka zeszytu to prostokąt.'],
+ ['Kąt prosty',3,'kąt(?:a|y|em)? prost(?:y|ego|ym)','Kąt jak róg kartki – 90°.','Ściany pokoju spotykają się pod kątem prostym.'],
+ ['Kąt ostry',4,'kąt(?:a|y|em)? ostr(?:y|ego|ym|e)','Kąt mniejszy od kąta prostego (mniej niż 90°).','Kąt 45° jest ostry.'],
+ ['Kąt rozwarty',4,'kąt(?:a|y|em)? rozwart(?:y|ego|ym|e)','Kąt większy od prostego, ale mniejszy od półpełnego (między 90° a 180°).','Kąt 120° jest rozwarty.'],
+ ['Ułamek',3,'ułam(?:ek|ka|ki|ków|kiem|kach|kami|kom)','Zapis części całości: licznik nad kreską, mianownik pod kreską.','¾ – całość podzielona na 4 części, wzięte 3.'],
+ ['Licznik',4,'licznik(?:a|i|ów|iem|u)?','Liczba nad kreską ułamkową – mówi, ile części wzięto.','W ¾ licznik to 3.'],
+ ['Mianownik',4,'mianownik(?:a|i|ów|iem|u|ach)?','Liczba pod kreską ułamkową – mówi, na ile równych części podzielono całość.','W ¾ mianownik to 4.'],
+ ['Liczba mieszana',4,'liczb(?:a|y|ę|ą) mieszan(?:a|ej|ą)|liczby mieszane','Liczba złożona z części całkowitej i ułamka.','2½ = 2 + ½.'],
+ ['Ułamek dziesiętny',4,'ułam(?:ek|ka|ki|ków|kiem|kach|kami) dziesiętn(?:y|ego|e|ych|ym|ymi)','Ułamek zapisany z przecinkiem.','0,5 = ½, 1,25 = 1¼.'],
+ ['Liczba pierwsza',5,'liczb(?:a|y|ę|ą) pierwsz(?:a|ej|ą|e)|liczby pierwsze|liczb pierwszych','Liczba większa od 1, która dzieli się tylko przez 1 i przez siebie.','2, 3, 5, 7, 11, 13…'],
+ ['Liczba złożona',5,'liczb(?:a|y|ę|ą) złożon(?:a|ej|ą|e)|liczby złożone','Liczba większa od 1, która ma więcej niż dwa dzielniki.','4, 6, 8, 9, 10…'],
+ ['Wielokrotność',4,'wielokrotn(?:ość|ości|ością)','Wynik mnożenia liczby przez 1, 2, 3, …','Wielokrotności 4: 4, 8, 12, 16…'],
+ ['NWD',5,'NWD','Największy wspólny dzielnik dwóch liczb.','NWD(12, 18) = 6.'],
+ ['NWW',5,'NWW','Najmniejsza wspólna wielokrotność dwóch liczb.','NWW(4, 6) = 12.'],
+ ['Liczba ujemna',5,'liczb(?:a|y|ę|ą) ujemn(?:a|ej|ą|e)|liczby ujemne|liczb ujemnych','Liczba mniejsza od zera, zapisywana z minusem.','−3 to liczba ujemna; na osi leży na lewo od 0.'],
+ ['Liczby przeciwne',5,'liczb(?:a|y|ę|ą) przeciwn(?:a|ej|ą|e)|liczby przeciwne','Dwie liczby, które różnią się tylko znakiem.','5 i −5 są przeciwne.'],
+ ['Wartość bezwzględna',6,'wartoś(?:ć|ci) bezwzględn(?:a|ej|ą)','Odległość liczby od zera na osi.','|−7| = 7.'],
+ ['Oś liczbowa',2,'os(?:i|ią)? liczbow(?:a|ej|ą)|oś liczbow(?:a|ej|ą)','Prosta z zaznaczonym zerem, jednostką i kierunkiem, na której zaznacza się liczby.','Na osi 3 leży na prawo od 2.'],
+ ['Potęga',4,'potęg(?:a|i|ę|ą|ach)','Skrócony zapis mnożenia tej samej liczby.','2³ = 2 · 2 · 2 = 8.'],
+ ['Kwadrat liczby',4,'kwadrat liczby','Liczba pomnożona przez siebie (druga potęga).','5² = 25.'],
+ ['Pierwiastek',7,'pierwiast(?:ek|ka|ki|kiem)','Liczba, która podniesiona do potęgi daje liczbę pod pierwiastkiem.','√49 = 7, bo 7² = 49.'],
+ ['Procent',5,'procent(?:a|y|ów|em)?','Setna część całości (1% = 1/100).','25% z 80 = 20.'],
+ ['Średnia arytmetyczna',5,'średni(?:a|ą|ej) arytmetyczn(?:a|ą|ej)|średni(?:a|ą|ej)','Suma liczb podzielona przez ich liczbę.','Średnia z 2, 4, 9 to (2+4+9) : 3 = 5.'],
+ ['Promień',6,'promie(?:ń|nia|niem|niu)','Odcinek od środka okręgu do punktu na okręgu.','Gdy średnica ma 10 cm, promień ma 5 cm.'],
+ ['Średnica',6,'średnic(?:a|y|ę|ą)','Odcinek przechodzący przez środek okręgu, łączący dwa jego punkty. Jest 2 razy dłuższa od promienia.','d = 2r.'],
+ ['Prędkość',6,'prędkoś(?:ć|ci|cią)','Droga przebyta w jednostce czasu.','60 km w 2 h → 30 km/h.'],
+ ['Równanie',6,'równani(?:e|a|em|u|ach)','Równość z niewiadomą (np. x). Rozwiązać równanie to znaleźć x.','x + 3 = 10 → x = 7.'],
+ ['Niewiadoma',6,'niewiadom(?:a|ej|ą)','Litera (np. x) oznaczająca liczbę, której szukamy.','W 2x = 8 niewiadoma to x.'],
+ ['Wyrażenie algebraiczne',6,'wyrażeni(?:e|a|em|u) algebraiczn(?:e|ego|ym)','Zapis z liczbami, literami i znakami działań.','3a + 2.'],
+ ['Proporcja',7,'proporcj(?:a|i|ę|ą)','Równość dwóch ilorazów.','2 : 3 = 4 : 6.'],
+ ['Objętość',6,'objętoś(?:ć|ci|cią)','Ile miejsca zajmuje bryła – liczba sześcianików, które się w niej mieszczą.','Prostopadłościan 2 × 3 × 4 ma objętość 24.'],
+ ['Prostopadłościan',4,'prostopadłościan(?:u|y|ie|em|ów)?','Bryła, której wszystkie ściany są prostokątami.','Pudełko po butach.'],
+ ['Graniastosłup',6,'graniastosłup(?:a|y|ie|em|ów)?','Bryła o dwóch jednakowych, równoległych podstawach i ścianach bocznych będących prostokątami.','Graniastosłup trójkątny ma 5 ścian.'],
+ ['Symetria',4,'symetri(?:a|i|ę|ą)|symetryczn(?:y|a|e|ego|ej)','Figura jest symetryczna, gdy po złożeniu wzdłuż osi obie połowy się pokrywają.','Litera A ma oś symetrii.'],
+ ['Układ współrzędnych',6,'układ(?:zie|u)? współrzędnych','Dwie prostopadłe osie liczbowe; każdy punkt opisują dwie liczby (x, y).','A = (2, 3): 2 w prawo, 3 w górę.'],
+ ['Twierdzenie Pitagorasa',7,'Pitagorasa','W trójkącie prostokątnym a² + b² = c², gdzie c to przeciwprostokątna.','3² + 4² = 5².']
+].map(([n,g,rx,d,ex])=>({n,g,re:new RegExp('(?<![\\p{L}])('+rx+')(?![\\p{L}])','iu'),d,ex}));
+function glMark(root,g){if(!root||S.glos===false)return;const pool=GLOS.map((t,i)=>[t,i]).filter(([t])=>t.g<=g);if(!pool.length)return;const used=new Set();let cnt=0;
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,.fr,button,.gl,.fsteps,input,.slot,.pics')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ for(let nd of nodes){let best=null;do{best=null;if(cnt>=3)break;for(const[t,i]of pool){if(used.has(t.n))continue;const m=nd.nodeValue.match(t.re);if(m&&(!best||m.index<best.m.index||(m.index===best.m.index&&m[0].length>best.m[0].length)))best={t,i,m}}
+  if(best){const{t,i,m}=best,after=nd.splitText(m.index),rest=after.splitText(m[0].length),b=document.createElement('button');b.type='button';b.className='gl';b.dataset.g=i;b.textContent=after.nodeValue;after.replaceWith(b);used.add(t.n);cnt++;nd=rest}}while(best)}}
+function glPop(i,anchor){const t=GLOS[i];let p=$('glPop');if(!p){p=document.createElement('div');p.id='glPop';p.className='glpop';p.setAttribute('role','dialog');document.body.appendChild(p)}
+ p.innerHTML=`<div class="glh"><span>📖 ${t.n}</span><button type="button" class="glx" aria-label="Zamknij">×</button></div><p>${t.d}</p><p class="glex"><b>Przykład:</b> ${t.ex}</p>`;p.hidden=false;
+ const r=anchor.getBoundingClientRect(),w=Math.min(320,innerWidth-24);p.style.width=w+'px';p.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';const below=r.bottom+8,ph=p.offsetHeight;p.style.top=(below+ph<innerHeight-10?below:Math.max(10,r.top-ph-8))+'px'}
+document.addEventListener('click',e=>{const b=e.target.closest('.gl');if(b){e.preventDefault();e.stopPropagation();glPop(+b.dataset.g,b);return}const p=$('glPop');if(p&&!p.hidden&&(e.target.closest('.glx')||!e.target.closest('#glPop')))p.hidden=true},true);
+function openGlos(){const g=S.grade||8;let m=$('glosM');if(!m){m=document.createElement('div');m.id='glosM';m.className='ovl';m.setAttribute('role','dialog');document.body.appendChild(m)}
+ const list=GLOS.filter(t=>t.g<=Math.max(g,3)).sort((a,b)=>a.n.localeCompare(b.n,'pl'));
+ const draw=f=>{const q=f.trim().toLowerCase();$('glL').innerHTML=list.filter(t=>!q||t.n.toLowerCase().includes(q)||t.d.toLowerCase().includes(q)).map(t=>`<div class="gli"><h4>${t.n}</h4><p>${t.d}</p><p class="glex"><b>Przykład:</b> ${t.ex}</p></div>`).join('')||'<p class="muted">Nic nie znaleziono.</p>'};
+ m.innerHTML=`<div class="parin"><div class="parhd"><div><small>Klasa ${g}</small><h2>📖 Słowniczek</h2></div><button class="pclose" id="glClose" aria-label="Zamknij">✕</button></div><input id="glQ" class="glq" placeholder="Szukaj pojęcia…" autocomplete="off"><p class="muted" style="margin:6px 0 10px">Słowa z tej listy są podkreślone w zadaniach – stuknij je, żeby zobaczyć wyjaśnienie.</p><div id="glL"></div></div>`;m.hidden=false;document.body.style.overflow='hidden';m.scrollTop=0;
+ draw('');$('glQ').oninput=e=>draw(e.target.value);$('glClose').onclick=()=>{m.hidden=true;document.body.style.overflow=''}}
+
+/* ---------- sprawdzian z działu i próbny egzamin ---------- */
+const ocN=p=>p>=98?6:p>=90?5:p>=75?4:p>=50?3:p>=30?2:1;
+function startSpr(g,u){const[un,,ts]=G[g][u];startQuiz({topics:ts.map((_,j)=>`${g}.${u}.${j}`),n:Math.min(15,Math.max(10,ts.length*2)),d:'mix',title:'Sprawdzian',spr:`${g}.${u}`,sprN:un})}
+function examTopics(g){return topicsOf(4).concat(topicsOf(5),topicsOf(6),topicsOf(7),g>=8?topicsOf(8):[]).filter(t=>!/zegar|godzin|monet|kalendarz/i.test(t.name)).map(t=>t.id)}
+function startExam(){const g=S.grade||8;startQuiz({topics:examTopics(g),n:20,d:'mix',title:'Próbny egzamin',exam:1,lim:45*60})}
+let exT=null;
+function exTick(){const el=$('lTime');if(!L||!L.dl||L.phase==='end'){clearInterval(exT);exT=null;if(el)el.hidden=true;return}
+ const r=Math.max(0,Math.round((L.dl-Date.now())/1000));el.hidden=false;el.textContent=`⏱ ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}`;el.classList.toggle('low',r<=300);
+ if(r<=0){clearInterval(exT);exT=null;L.timeout=1;if(L.phase!=='end')finish(false);el.hidden=true}}
+function prTools(g){const ex=(S.exam||[]).slice(-1)[0];return`<div class="prtools"><button class="ptool" id="glBtn" type="button"><i>📖</i><span><b>Słowniczek</b><small>Pojęcia matematyczne z przykładami</small></span></button>${g>=7?`<button class="ptool ex" id="exBtn" type="button"><i>🎓</i><span><b>Próbny egzamin ósmoklasisty</b><small>20 zadań · 45 minut${ex?` · ostatnio ${ex.p}%`:''}</small></span></button>`:''}</div>`}
+
+/* ---------- historyjki: zadania wieloetapowe ---------- */
+const FEM=new Set(['Ola','Zosia','Maja','Lena']);const KIDS=[['Ola','Oli'],['Kuba','Kuby'],['Zosia','Zosi'],['Antek','Antka'],['Maja','Mai'],['Staś','Stasia'],['Lena','Leny'],['Franek','Franka']];
+const story=(t,a,steps,unit='')=>({q:`<div class="story"><span class="stag">Historyjka</span>${t}</div>`,a:String(a),show:fmt(a)+(unit?' '+unit:''),steps,hint:'Podziel zadanie na kroki: co policzysz najpierw, a co potem?'});
+const ST_LO=[
+ ()=>{const a=R(6,12),b=R(2,a-2),c=R(1,20-(a-b)>8?8:20-(a-b));return story(`Na drzewie siedziało ${a} ${pl(a,'wróbel','wróble','wróbli')}. ${b} ${pl(b,'odleciał','odleciały','odleciało')}, a potem ${pl(c,'przyleciał','przyleciały','przyleciało')} ${c}. Ile wróbli jest teraz na drzewie?`,a-b+c,[`Po odlocie: ${a} − ${b} = ${a-b}.`,`Po przylocie: ${a-b} + ${c} = ${a-b+c}.`])},
+ ()=>{const[n,ng]=P(KIDS),a=R(5,10),b=R(2,6),c=R(2,Math.min(9,a+b-1));return story(`${n} ${FEM.has(n)?'miała':'miał'} ${a} ${pl(a,'naklejkę','naklejki','naklejek')}. Od babci ${FEM.has(n)?'dostała':'dostał'} jeszcze ${b}, a potem ${c} ${FEM.has(n)?'dała':'dał'} koledze. Ile naklejek ma teraz?`,a+b-c,[`Po prezencie: ${a} + ${b} = ${a+b}.`,`Po oddaniu: ${a+b} − ${c} = ${a+b-c}.`])},
+ ()=>{const a=R(4,9),b=R(2,5),c=R(1,a+b-1);return story(`Na pierwszym przystanku do autobusu ${pl(a,'wsiadła','wsiadły','wsiadło')} ${a} ${pl(a,'osoba','osoby','osób')}, a na drugim ${b}. Na trzecim przystanku ${pl(c,'wysiadła','wysiadły','wysiadło')} ${c}. Ile osób jedzie teraz autobusem?`,a+b-c,[`Wsiedli: ${a} + ${b} = ${a+b}.`,`Wysiedli: ${a+b} − ${c} = ${a+b-c}.`])},
+ ()=>{const p=R(2,4),k=R(2,5),z=R(1,p*k-1);return story(`Mama kupiła ${p} ${pl(p,'paczkę','paczki','paczek')} ciastek, w każdej po ${k} ciastka. Dzieci zjadły ${z} ${pl(z,'ciastko','ciastka','ciastek')}. Ile ciastek zostało?`,p*k-z,[`Wszystkie ciastka: ${p} · ${k} = ${p*k}.`,`Zostało: ${p*k} − ${z} = ${p*k-z}.`])}
+];
+const ST_MID=[
+ ()=>{const[n]=P(KIDS),z=R(3,6),c=R(3,9),d=R(4,12),a=10*Math.ceil((z*c+d+R(5,40))/10);return story(`${n} ${FEM.has(n)?'miała':'miał'} ${a} zł. ${FEM.has(n)?'Kupiła':'Kupił'} ${z} ${pl(z,'zeszyt','zeszyty','zeszytów')} po ${c} zł i piórnik za ${d} zł. Ile złotych ${FEM.has(n)?'jej':'mu'} zostało?`,a-z*c-d,[`Zeszyty: ${z} · ${c} = ${z*c} zł.`,`Wszystkie zakupy: ${z*c} + ${d} = ${z*c+d} zł.`,`Zostało: ${a} − ${z*c+d} = ${a-z*c-d} zł.`],'zł')},
+ ()=>{const k=R(4,9),u=R(20,28),w=R(30,k*u-20);return story(`W szkole jest ${k} klas po ${u} uczniów. Na wycieczkę do muzeum pojechało ${w} uczniów. Ilu uczniów zostało w szkole?`,k*u-w,[`Wszyscy uczniowie: ${k} · ${u} = ${k*u}.`,`Zostało: ${k*u} − ${w} = ${k*u-w}.`])},
+ ()=>{const a=R(6,20)*2,b=R(2,10)*2,c=(a+b)/2;return story(`Pan Jan w poniedziałek przejechał rowerem ${a} km, we wtorek o ${b} km więcej, a w środę 2 razy mniej niż we wtorek. Ile kilometrów przejechał w ciągu tych trzech dni?`,a+(a+b)+c,[`Wtorek: ${a} + ${b} = ${a+b} km.`,`Środa: ${a+b} : 2 = ${c} km.`,`Razem: ${a} + ${a+b} + ${c} = ${a+a+b+c} km.`],'km')},
+ ()=>{const t=P([2,3,5]),bags=R(8,30),x=R(10,60),j=P([10,12,15,20,25]);const tot=bags*t+x;const s=Math.ceil(tot/j);const tot2=s*j,x2=tot2-bags*t;return story(`Do sklepu przywieziono ${s} skrzynek jabłek, po ${j} kg w każdej. Sprzedano ${x2} kg, a resztę zapakowano do torebek po ${t} kg. Ile było torebek?`,bags,[`Wszystkie jabłka: ${s} · ${j} = ${tot2} kg.`,`Zostało: ${tot2} − ${x2} = ${bags*t} kg.`,`Torebki: ${bags*t} : ${t} = ${bags}.`])},
+ ()=>{const d=R(2,3),u=P([8,9,12,14,15]),n=R(1,2),v=u*2,sum=d*u+n*v,pay=sum<100?100:200;return story(`Rodzina kupiła do kina ${d} bilety ulgowe po ${u} zł i ${n} ${pl(n,'bilet normalny','bilety normalne','biletów normalnych')} po ${v} zł. Zapłacili banknotem ${pay} zł. Ile reszty dostali?`,pay-sum,[`Ulgowe: ${d} · ${u} = ${d*u} zł.`,`Normalne: ${n} · ${v} = ${n*v} zł.`,`Reszta: ${pay} − ${sum} = ${pay-sum} zł.`],'zł')}
+];
+const ST_HI=[
+ ()=>{const p=R(8,40)*10,x=P([10,20,25,30]),y=R(1,5)*5,p1=p*(100-x)/100;return story(`Kurtka kosztowała ${p} zł. Najpierw potaniała o ${x}%, a po tygodniu jeszcze o ${y} zł. Ile kosztuje teraz?`,p1-y,[`${x}% z ${p} zł to ${fmt(p*x/100)} zł.`,`Po pierwszej obniżce: ${p} − ${fmt(p*x/100)} = ${fmt(p1)} zł.`,`Po drugiej: ${fmt(p1)} − ${y} = ${fmt(p1-y)} zł.`],'zł')},
+ ()=>{const[n]=P(KIDS),a=P([3,4,5]),b=P([2,3,4]),k=R(3,8)*2,N=a*b*k,w1=N/a,rest=N-w1,w2=rest/b,r=rest-w2;return story(`${n} w pierwszym tygodniu ${FEM.has(n)?'przeczytała':'przeczytał'} ${F(1,a)} książki, a w drugim ${F(1,b)} pozostałej części. Książka ma ${N} stron. Ile stron zostało do przeczytania?`,r,[`Pierwszy tydzień: ${N} : ${a} = ${w1} ${pl(w1,'strona','strony','stron')}.`,`Zostało ${N} − ${w1} = ${rest}, z tego ${F(1,b)} to ${rest} : ${b} = ${w2}.`,`Do przeczytania: ${rest} − ${w2} = ${r} ${pl(r,'strona','strony','stron')}.`])},
+ ()=>{const t1=R(2,3),v1=R(6,10)*10,t2=R(1,2),v2=R(4,8)*10;return story(`Samochód jechał ${t1} h z prędkością ${v1} km/h, a potem ${t2} h z prędkością ${v2} km/h. Jaką drogę przejechał?`,t1*v1+t2*v2,[`Pierwsza część: ${t1} · ${v1} = ${t1*v1} km.`,`Druga część: ${t2} · ${v2} = ${t2*v2} km.`,`Razem: ${t1*v1} + ${t2*v2} = ${t1*v1+t2*v2} km.`],'km')},
+ ()=>{const[[n1],[n2]]=shuffle(KIDS.slice()).slice(0,2),x=R(10,60),d=R(5,30),s=2*x+d;return story(`${n1} i ${n2} mają razem ${s} zł. ${n1} ma o ${d} zł więcej niż ${n2}. Ile złotych ma ${n2}?`,x,[`Gdyby ${n1} ${FEM.has(n1)?'oddała':'oddał'} nadwyżkę ${d} zł, razem byłoby ${s} − ${d} = ${s-d} zł.`,`Wtedy oboje mieliby po równo: ${s-d} : 2 = ${x} zł.`,`Sprawdzenie: ${x} + ${x+d} = ${s}.`],'zł')},
+ ()=>{let c,k,ans,m;do{c=R(4,12);k=R(2,3);ans=R(1,10);m=k*(c+ans)-ans}while(m<26||m>48);return story(`Mama ma ${m} lat, a córka ${c} lat. Za ile lat mama będzie ${k} razy starsza od córki?`,ans,[`Za x lat: mama ${m} + x, córka ${c} + x.`,`${m} + x = ${k}(${c} + x), czyli ${m} + x = ${k*c} + ${k}x.`,`${m-k*c} = ${k-1}x, więc x = ${ans}.`],pl(ans,'rok','lata','lat'))}
+];
+const STGEN={'1|Zadania z treścią do 20':ST_LO.slice(0,3),'2|Zadania z treścią':ST_LO,'3|Zadania dwudziałaniowe':ST_LO.concat(ST_MID.slice(1,2)),'4|Zadania tekstowe':ST_MID,'4|Działania pisemne – zadania tekstowe':ST_MID,'5|Zadania tekstowe':ST_MID.concat(ST_HI.slice(2,3)),'5|Ułamki w zadaniach':[ST_HI[1]],'6|Zadania tekstowe':ST_HI.slice(0,4),'7|Równania w zadaniach':ST_HI.slice(3),'8|Równania w zadaniach':ST_HI.slice(3)};
+/* ---------- znajdź błąd ---------- */
+const errQ=(lines,k,why,tip)=>{const[n,ng]=P(KIDS);return{q:`${n} ${FEM.has(n)?'rozwiązała':'rozwiązał'} zadanie, ale w jednym kroku jest błąd. <b>W którym?</b><div class="fsteps">${lines.map((l,i)=>`<div><span class="fk">${i+1}</span>${l}</div>`).join('')}</div>`,a:'Krok '+(k+1),choices:lines.map((_,i)=>'Krok '+(i+1)),show:'Krok '+(k+1),hint:tip,why,ferr:1}};
+const offBy=v=>{let d=0;while(!d)d=P([-10,-2,-1,1,2,10]);return v+d};
+const EF_ORD=g=>()=>{const neg=g>=6;let a=R(2,20),b=R(2,9),c=R(2,9),d=R(1,15);if(neg){a=R(-15,15)||3;d=R(1,15)}
+ const p=b*c,s=a+p,r=s-d,E=`${fmt(a)} + ${b} · ${c} − ${d}`;const t=R(0,2);
+ if(t===0){const w=(a+b)*c,w2=w-d;return errQ([`${E} = ${fmt(a+b)} · ${c} − ${d}`,`= ${fmt(w)} − ${d}`,`= ${fmt(w2)}`],0,`W kroku 1 dodano przed mnożeniem. Najpierw mnożymy: ${b} · ${c} = ${p}, więc ${E} = ${fmt(a)} + ${p} − ${d} = ${fmt(r)}.`,'Pamiętaj: mnożenie i dzielenie wykonujemy przed dodawaniem i odejmowaniem.')}
+ const k=t===1?1:2,v1=k===1?offBy(s):s,v2=k===1?v1-d:offBy(r);
+ return errQ([`${E} = ${fmt(a)} + ${p} − ${d}`,`= ${fmt(v1)} − ${d}`,`= ${fmt(v2)}`],k,k===1?`W kroku 2 jest błąd rachunkowy: ${fmt(a)} + ${p} = ${fmt(s)}, a nie ${fmt(v1)}. Poprawny wynik: ${fmt(r)}.`:`W kroku 3 jest błąd rachunkowy: ${fmt(s)} − ${d} = ${fmt(r)}, a nie ${fmt(v2)}.`,'Sprawdź każde działanie po kolei.')};
+const EF_FR=()=>{let b=P([2,3,4,5,6]),d=P([3,4,6,8,9,10]);while(d===b)d=P([3,4,6,8,9,10]);const a=R(1,b-1),c=R(1,d-1),Lc=b*d/gcd(b,d),A=a*Lc/b,C=c*Lc/d,S0=A+C,g0=gcd(S0,Lc);const t=R(0,2);
+ const fin=Lc/g0===1?String(S0/g0):g0>1?`${F(S0/g0,Lc/g0)}`:F(S0,Lc);
+ if(t===0&&gcd(a+c,b+d)>1)return errQ([`${F(a,b)} + ${F(c,d)} = ${F(a+c,b+d)}`,`= ${(()=>{const g1=gcd(a+c,b+d);return g1>1?F((a+c)/g1,(b+d)/g1):F(a+c,b+d)})()}`],0,`Nie dodaje się mianowników! Trzeba sprowadzić do wspólnego mianownika: ${F(A,Lc)} + ${F(C,Lc)} = ${F(S0,Lc)}${g0>1?' = '+fin:''}.`,'Jak dodaje się ułamki o różnych mianownikach?');
+ if(t===1){const Aw=A+1;return errQ([`${F(a,b)} + ${F(c,d)} = ${F(Aw,Lc)} + ${F(C,Lc)}`,`= ${F(Aw+C,Lc)}`],0,`Rozszerzając ${F(a,b)} do mianownika ${Lc}, licznik trzeba pomnożyć przez ${Lc/b}: ${a} · ${Lc/b} = ${A}, a nie ${Aw}.`,'Sprawdź, czy rozszerzając ułamek pomnożono licznik i mianownik przez tę samą liczbę.')}
+ if(t!==2)return errQ([`${F(a,b)} + ${F(c,d)} = ${F(A,Lc)} + ${F(C,Lc)}`,`= ${F(S0+1,Lc)}`],1,`${A} + ${C} = ${S0}, a nie ${S0+1}. Poprawnie: ${F(S0,Lc)}${g0>1?' = '+fin:''}.`,'Sprawdź dodawanie liczników.');const Sw=S0+P([1,2,-1]);return errQ([`${F(a,b)} + ${F(c,d)} = ${F(A,Lc)} + ${F(C,Lc)}`,`= ${F(Sw,Lc)}`],1,`${A} + ${C} = ${S0}, a nie ${Sw}. Poprawnie: ${F(S0,Lc)}${g0>1?' = '+fin:''}.`,'Sprawdź dodawanie liczników.')};
+const EF_EQ=br=>()=>{const x=R(-6,9)||2,a=R(2,6),b=R(1,12)*(R(0,1)?1:-1);
+ if(br){const c=a*(x+b),t=R(0,2);const L0=`${a}(x ${b<0?'−':'+'} ${Math.abs(b)}) = ${fmt(c)}`;
+  if(t===0){const w=c-b,ok2=w%a===0;return errQ([L0,`${a}x ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)}`,`${a}x = ${fmt(w)}`,`x = ${ok2?fmt(w/a):(w<0?'−':'')+F(Math.abs(w),a)}`],1,`Mnożąc nawias przez ${a}, trzeba pomnożyć oba składniki: ${a}x ${a*b<0?'−':'+'} ${Math.abs(a*b)}. Poprawnie x = ${fmt(x)}.`,'Sprawdź, czy liczba przed nawiasem pomnożyła każdy wyraz w nawiasie.')}
+  const ab=a*b;const L1=`${a}x ${ab<0?'−':'+'} ${Math.abs(ab)} = ${fmt(c)}`;const rr=c-ab;
+  if(t===1){const w=c+ab;return errQ([L0,L1,`${a}x = ${fmt(w)}`,`x = ${w%a===0?fmt(w/a):(w<0?'−':'')+F(Math.abs(w),a)}`],2,`Przenosząc ${fmt(ab)} na drugą stronę, zmieniamy znak: ${a}x = ${fmt(c)} ${ab<0?'+':'−'} ${Math.abs(ab)} = ${fmt(rr)}, więc x = ${fmt(x)}.`,'Co się dzieje ze znakiem liczby przeniesionej na drugą stronę równania?')}
+  const w=offBy(x);return errQ([L0,L1,`${a}x = ${fmt(rr)}`,`x = ${fmt(w)}`],3,`${fmt(rr)} : ${a} = ${fmt(x)}, a nie ${fmt(w)}.`,'Sprawdź ostatnie dzielenie.')}
+ const c=a*x+b,L0=`${a}x ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)}`,t=R(0,1);
+ if(t===0){const w=c+b;return errQ([L0,`${a}x = ${fmt(c)} ${b<0?'−':'+'} ${Math.abs(b)}`,`${a}x = ${fmt(w)}`,`x = ${w%a===0?fmt(w/a):(w<0?'−':'')+F(Math.abs(w),a)}`],1,`Liczbę ${fmt(b)} przenosimy na drugą stronę ze zmienionym znakiem: ${a}x = ${fmt(c)} ${b<0?'+':'−'} ${Math.abs(b)} = ${fmt(c-b)}, więc x = ${fmt(x)}.`,'Co się dzieje ze znakiem liczby przeniesionej na drugą stronę równania?')}
+ const w=offBy(a*x);return errQ([L0,`${a}x = ${fmt(c)} ${b<0?'+':'−'} ${Math.abs(b)}`,`${a}x = ${fmt(w)}`,`x = ${w%a===0?fmt(w/a):(w<0?'−':'')+F(Math.abs(w),a)}`],2,`${fmt(c)} ${b<0?'+':'−'} ${Math.abs(b)} = ${fmt(a*x)}, a nie ${fmt(w)}. Poprawnie x = ${fmt(x)}.`,'Sprawdź odejmowanie w drugim kroku.')};
+const EFGEN={'4|Kolejność wykonywania działań':EF_ORD(4),'5|Kolejność działań':EF_ORD(5),'6|Kolejność działań z całkowitymi':EF_ORD(6),'5|Dodawanie i odejmowanie ułamków':EF_FR,'6|Działania na ułamkach zwykłych':EF_FR,'7|Działania na ułamkach':EF_FR,'6|Liczba spełniająca równanie':EF_EQ(0),'7|Równania z nawiasami':EF_EQ(1),'8|Równania – powtórka':()=>EF_EQ(R(0,1))()};
+function xWrap(){for(const t of Object.values(T)){const k=t.g+'|'+t.name,s=STGEN[k],e=EFGEN[k];if(!s&&!e)continue;const g1=t.gen;t.gen=d=>{const r=R(0,99);try{if(s&&r<30){const q=P(s)();if(+q.a>0&&Number.isFinite(+q.a))return q}if(e&&r>=85)return e()}catch(er){console.warn('x',k,er)}return g1(d)}}}
+xWrap();
+
 const topicsOf=g=>Object.values(T).filter(t=>t.g===g);
 /* ---------- year plan: ~300 daily lessons per grade (September–June) ---------- */
 const YEAR=300,MONTHS=['wrzesień','październik','listopad','grudzień','styczeń','luty','marzec','kwiecień','maj','czerwiec'];
@@ -2187,7 +2399,7 @@ function renderPractice(){
  {const nm=Qm||g!==(S.grade||4)?0:mistOf(g).length,mc=$('mistCard');mc.hidden=!nm;if(nm){mc.innerHTML=`<div><h3 style="margin:0 0 4px">Powtórka błędów</h3><p class="muted" style="margin:0">${nm} ${pl(nm,'zadanie','zadania','zadań')} z błędem ${pl(nm,'czeka','czekają','czeka')} na poprawę. Dobre rozwiązanie usuwa zadanie z listy.</p></div><button class="big bad" id="mistGo" type="button">Popraw błędy</button>`;$('mistGo').onclick=startMist}}
  if(Qm)return renderQuizCfg(g);
  $('countSeg').innerHTML=[0,5,10,15,20].map(n=>`<button aria-pressed="${n===count}" data-n="${n}"${n?'':' title="Zadania bez końca – kończysz, kiedy chcesz"'}>${n||'∞ Bez limitu'}</button>`).join('');
- $('units').innerHTML=G[g].map(([un,col,ts],u)=>`<div class="card uc" style="--c:${col}"><h3>${un}<small>${ts.length} ${pl(ts.length,'temat','tematy','tematów')}</small></h3>${ts.map(([n],j)=>{const id=`${g}.${u}.${j}`,s=S.t[id];const p=s&&s.n?s.ok/s.n:0;return`<button class="topic" data-id="${id}"><span>${n}</span>${l2(id)}<span class="mini" style="flex:none" title="Skuteczność"><i style="width:${p*100}%"></i></span></button>`}).join('')}</div>`).join('');
+ $('units').innerHTML=prTools(g)+G[g].map(([un,col,ts],u)=>{const sp=(S.spr||{})[`${g}.${u}`];return`<div class="card uc" style="--c:${col}"><h3>${un}<small>${ts.length} ${pl(ts.length,'temat','tematy','tematów')}</small></h3><button class="sprb" data-u="${u}" type="button">📝 Sprawdzian${sp?`<b class="g${sp}">${sp}</b>`:''}</button>`+ts.map(([n],j)=>{const id=`${g}.${u}.${j}`,s=S.t[id];const p=s&&s.n?s.ok/s.n:0;return`<button class="topic" data-id="${id}"><span>${n}</span>${l2(id)}<span class="mini" style="flex:none" title="Skuteczność"><i style="width:${p*100}%"></i></span></button>`}).join('')+'</div>'}).join('');
 }
 const l2=id=>lv(id)?`<b style="color:var(--sunD);font-size:14px;flex:none">★ ${lv(id)}</b>`:'';
 function qInit(g){const ok=new Set(topicsOf(g).map(t=>t.id));if(!qSel||qSel.g!==g){const q=S.quiz||{};qSel={g,set:new Set((q.topics||[]).filter(x=>ok.has(x))),n:q.n||10,d:q.d||'mix'}}return qSel}
@@ -2206,9 +2418,9 @@ $('qGo').onclick=()=>{const q=qSel;if(!q||!q.set.size)return;S.quiz={topics:[...
 function startQuiz(c){const ok=new Set(Object.keys(T)),tp=c.topics.filter(x=>ok.has(x));if(!tp.length)return;
  let pool=[];while(pool.length<c.n)pool=pool.concat(shuffle(tp));pool=shuffle(pool.slice(0,c.n));
  const items=pool.map((id,i)=>mkItem(id,c.d==='mix'?Math.min(2,Math.floor(i*3/c.n)):c.d));
- begin({kind:'quiz',quiz:1,title:'Quiz',items,cfg:c,res:{}})}
+ begin({kind:'quiz',quiz:1,title:c.title||'Quiz',items,cfg:c,res:{},spr:c.spr,sprN:c.sprN,exam:c.exam});if(c.lim){L.dl=Date.now()+c.lim*1000;clearInterval(exT);exT=setInterval(exTick,1000);exTick()}}
 $('countSeg').onclick=e=>{const b=e.target.closest('button');if(b){count=+b.dataset.n;renderPractice()}};
-$('units').onclick=e=>{if(prMode==='quiz')return;const b=e.target.closest('.topic');if(b)startTopic(b.dataset.id,count)};
+$('units').onclick=e=>{if(prMode==='quiz')return;if(e.target.closest('#glBtn'))return openGlos();if(e.target.closest('#exBtn'))return startExam();const sb=e.target.closest('.sprb');if(sb)return startSpr(prGrade||S.grade||4,+sb.dataset.u);const b=e.target.closest('.topic');if(b)startTopic(b.dataset.id,count)};
 const STC=[['#ff7a1a','<svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#fff"/></svg>'],['#ffb020','<svg viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M10 14h4v4h3v3H7v-3h3z" fill="#fff"/></svg>'],['#2f6bff','<svg viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2z" fill="#fff"/></svg>'],['#8b5cf6','<svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z" fill="#fff"/><path d="M9 3v15M15 6v15" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/></svg>'],['#14a3a3','<svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#fff"/><path d="M14 6l4 4" stroke="rgba(0,0,0,.25)" stroke-width="2"/></svg>'],['#1fae57','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg>']];
 function renderStats(){renderOpts();renderBadges();renderWeak();
  const acc=S.solved?Math.round(S.good/S.solved*100):0;
@@ -2461,11 +2673,11 @@ function explain(q,tname){
  else if(!q.choices&&(q.q.match(BL)||[]).length&&(q.multi||(q.q.match(BL)||[]).length===1)){const A=q.multi?q.a.split('|').map(x=>fmt(+x)):[/\//.test(q.a)?(q.show||q.a):fmt(+q.a)];let k=0;
   const filled=strip(q.q).replace(BL,(m0,p)=>p+`<span class="fill">${A[Math.min(k++,A.length-1)]}</span>`);const bs=filled.match(/<b>[\s\S]*?<\/b>/g)||[];const seg=bs.find(x=>x.includes('fill'));sol=seg||`Odpowiedź: <b>${ans}</b>`}
  else sol=`Odpowiedź: <b>${ans}</b>`;
- const steps=q.col?colSteps(q.col):[];let meth=METH[q.mname||tname]||'';const hint=steps.length?'':(q.hint||'');
+ const steps=q.col?colSteps(q.col):q.steps||[];let meth=METH[q.mname||tname]||'';const hint=steps.length||q.why?'':(q.hint||'');
  if(hint&&meth){const w=hint.toLowerCase().match(/[a-ząćęłńóśźż0-9°]+/g)||[],m2=meth.toLowerCase();if(w.filter(x=>m2.includes(x)).length/w.length>=.6)meth=''}
  return`<div class="exp" id="exp"><div class="exh"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="var(--sun)"/><path d="M9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z" fill="var(--soft)"/></svg>Wyjaśnienie</div>
- <div class="sol">${sol}</div>${(()=>{if(steps.length)return'';const cs=calcSteps(q);return cs.length?`<div class="calc">${cs.map((x,i)=>i?`<div>= ${x}</div>`:`<div>${x}</div>`).join('')}</div>`:''})()}${steps.length?`<ol>${steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${hint?`<p class="hl">${hint}</p>`:''}${meth?`<p>${meth}</p>`:''}</div>`}
-function hintParts(q,tname){const st=q.col?colSteps(q.col):[];const meth=METH[q.mname||tname]||'';const P=[];
+ <div class="sol">${sol}</div>${q.why?`<p class="hl">${q.why}</p>`:''}${(()=>{if(steps.length)return'';const cs=calcSteps(q);return cs.length?`<div class="calc">${cs.map((x,i)=>i?`<div>= ${x}</div>`:`<div>${x}</div>`).join('')}</div>`:''})()}${steps.length?(q.col&&colAnimOk(q.col)?colAnimHTML(q.col):'')+`<ol class="cst">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${hint?`<p class="hl">${hint}</p>`:''}${meth?`<p>${meth}</p>`:''}</div>`}
+function hintParts(q,tname){const st=q.col?colSteps(q.col):q.steps||[];const meth=METH[q.mname||tname]||'';const P=[];
  if(q.hint)P.push(q.hint);else if(st.length)P.push('Licz po kolei, zaczynając od prawej strony – od jedności.');
  if(meth&&!P.includes(meth))P.push(meth);
  if(st.length)P.push(`Pierwszy krok: ${st[0]}`);else{try{const cs=calcSteps(q);if(cs.length>2)P.push(`Pierwszy krok: ${cs[0]} = ${cs[1]}`)}catch(e){}}
@@ -2499,7 +2711,7 @@ function renderQ(){
  const a=q.choices?`<div class="choices" id="ch">${q.choices.map((c,i)=>`<button data-c="${i}" aria-pressed="${L.sel===c}">${c}</button>`).join('')}</div>`:`${UI.w}${UI.help?`<div class="hint">${UI.help}</div>`:''}${q.wd?'':pad(UI.n)}`;
  $('lMain').innerHTML=`<span class="ttag">${L.kind==='plan'?`Dzień ${L.idx+1} · `:L.kind==='daily'?`Klasa ${t.g} · `:L.quiz?`Pytanie ${Math.min(L.done+1,L.total)} z ${L.total} · `:''}${t.name}</span>${it.tries?'<div class="muted" style="font-weight:800;color:var(--bad);margin-bottom:6px">Poprzedni błąd – spróbuj jeszcze raz</div>':''}<div class="q">${UI.qh||q.q}</div><div class="qbtns">${it.helped?hintCard(q,t.name,it.helped):`<button class="help" id="help"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="var(--sun)"/><path d="M9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z" fill="var(--soft)"/></svg>Nie umiem – pokaż wskazówkę</button>`}${need?`<button class="help scrbtn" id="scrOpen"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 6l4 4" stroke="var(--ink)" stroke-width="1.6"/></svg>Brudnopis</button>`:''}</div><div class="ans">${a}</div>`;
  if($('help'))$('help').onclick=()=>{if(L.phase!=='ask')return;it.helped=1;$('help').outerHTML=hintCard(q,t.name);const h=$('hcard');if(h)h.scrollIntoView({block:'nearest',behavior:'smooth'})};
- if(q.wd)wdInit(q);
+ if(q.wd)wdInit(q);glMark(document.querySelector('#lMain .q'),t.g);
  footAsk();scrSet(need,it);if($('scrOpen'))$('scrOpen').onclick=()=>{$('lesson').classList.add('scrOpen');scrFit()};
  if(!q.choices){document.querySelectorAll('#lMain .slot').forEach((e,i)=>e.value=L.sel[i]||'');setAct(L.act)}
  const ch=$('ch');if(ch)ch.onclick=e=>{const b=e.target.closest('button');if(!b||L.phase!=='ask')return;L.sel=q.choices[+b.dataset.c];ch.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()};
@@ -2585,17 +2797,18 @@ function finish(dead){scrSet(false);
  const ks=Object.keys(S.days).sort();while(ks.length>200)delete S.days[ks.shift()];
  if(Q&&uniq>=10&&accuracy>=98)S.q6=(S.q6||0)+1;
  rvUpdate();{const sc=Math.round((Date.now()-L.t0)/1000);S.sec=S.sec||{};S.sec[t]=(S.sec[t]||0)+Math.min(sc,5400);const k2=Object.keys(S.sec).sort();while(k2.length>120)delete S.sec[k2.shift()]}
+ if(L.spr){S.spr=S.spr||{};L.prevSpr=S.spr[L.spr]||0;S.spr[L.spr]=Math.max(ocN(accuracy),L.prevSpr)}if(L.exam){S.exam=(S.exam||[]).concat([{d:t,p:accuracy}]).slice(-20)}
  const nb=newBadges();
  save();renderAll();if(pass)setTimeout(()=>snd('end'),150);
  const secs=Math.round((Date.now()-L.t0)/1000);
  $('lBar').style.width='100%';
- $('lMain').innerHTML=`${pass?confetti():''}<div class="end"><div class="efox ${pass?'fwin':'fsad'}">${mascot(dead||!pass?'sad':'happy')}</div><h1>${Q?(pass?'Quiz zaliczony!':'Quiz ukończony'):E?(pass?'Świetny trening!':'Trening zakończony'):L.kind==='jump'?(pass?'Przeskok udany!':'Jeszcze nie tym razem'):dead?'Koniec serduszek':!pass?'Prawie!':L.kind==='plan'?`Dzień ${L.idx+1} zaliczony!`:perfect?'Lekcja bez błędu!':'Lekcja ukończona!'}</h1>${Q?`<div class="qscore">${L.good} / ${uniq}</div>`:''}<p class="muted" style="font-size:17px">${Q?`Ocena orientacyjna: <b style="color:var(--ink)">${ocena(accuracy)}</b>. ${pass?(streakUp?`Seria rośnie: ${S.streak} ${S.streak===1?'dzień':'dni'} z rzędu! ${frzMsg}`:'Dobra robota!'):'Przejrzyj tematy z błędami i spróbuj jeszcze raz.'}`:E&&!pass?(uniq<10?`Rozwiązano ${uniq} ${pl(uniq,'zadanie','zadania','zadań')}. Żeby temat dostał gwiazdkę, rozwiąż w jednym treningu co najmniej 10 zadań, z czego 60% dobrze.`:'Żeby temat dostał gwiazdkę, potrzeba co najmniej 60% poprawnych odpowiedzi. Spróbuj jeszcze raz!'):E&&!lvUp&&!streakUp?`Rozwiązano ${uniq} ${pl(uniq,'zadanie','zadania','zadań')}. Dobra robota!`:L.kind==='jump'?(pass?`Odblokowano lekcje aż do dnia ${L.to+1}.`:'Test przeskoku wymaga 70% poprawnych odpowiedzi. Możesz spróbować ponownie albo przerobić te lekcje po kolei.'):dead?'Nic straconego – spróbuj jeszcze raz, tym razem pójdzie lepiej.':!pass?`${L.kind==='plan'?'Żeby zaliczyć ten dzień, potrzeba':'Żeby lekcja się liczyła, potrzeba'} co najmniej ${L.type==='test'?70:60}% poprawnych odpowiedzi. Spróbuj jeszcze raz!`:dayUp&&L.idx+1>=plan(L.g).length?'Cały plan roku ukończony. Jesteś mistrzem matematyki!':streakUp?`Seria rośnie: ${S.streak} ${S.streak===1?'dzień':'dni'} z rzędu! ${frzMsg}`:lvUp?`Temat „${T[one].name}” ma teraz ★ ${S.t[one].lv}.`:'Dobra robota, ćwiczenie czyni mistrza.'}</p>
+ $('lMain').innerHTML=`${pass?confetti():''}<div class="end"><div class="efox ${pass?'fwin':'fsad'}">${mascot(dead||!pass?'sad':'happy')}</div><h1>${L.spr?'Sprawdzian: '+L.sprN:L.exam?'Próbny egzamin':Q?(pass?'Quiz zaliczony!':'Quiz ukończony'):E?(pass?'Świetny trening!':'Trening zakończony'):L.kind==='jump'?(pass?'Przeskok udany!':'Jeszcze nie tym razem'):dead?'Koniec serduszek':!pass?'Prawie!':L.kind==='plan'?`Dzień ${L.idx+1} zaliczony!`:perfect?'Lekcja bez błędu!':'Lekcja ukończona!'}</h1>${Q?`<div class="qscore">${L.good} / ${uniq}</div>`:''}${L.spr||L.exam?`<div class="sgrade g${ocN(accuracy)}"><b>${ocN(accuracy)}</b><span>${ocena(accuracy).replace(/ \(\d\)/,'')}</span></div>`:''}<p class="muted" style="font-size:17px">${Q?`${L.timeout?'<b>Czas minął</b> – zadania bez odpowiedzi liczą się jako błędne. ':''}${L.exam?`Wynik: <b style="color:var(--ink)">${accuracy}%</b>. `:L.spr?(L.prevSpr&&ocN(accuracy)<=L.prevSpr?`Twoja najlepsza ocena z tego działu: <b>${L.prevSpr}</b>. `:L.prevSpr?'Nowa najlepsza ocena! ':''):`Ocena orientacyjna: <b style="color:var(--ink)">${ocena(accuracy)}</b>. `}${pass?(streakUp?`Seria rośnie: ${S.streak} ${S.streak===1?'dzień':'dni'} z rzędu! ${frzMsg}`:'Dobra robota!'):'Przejrzyj tematy z błędami i spróbuj jeszcze raz.'}`:E&&!pass?(uniq<10?`Rozwiązano ${uniq} ${pl(uniq,'zadanie','zadania','zadań')}. Żeby temat dostał gwiazdkę, rozwiąż w jednym treningu co najmniej 10 zadań, z czego 60% dobrze.`:'Żeby temat dostał gwiazdkę, potrzeba co najmniej 60% poprawnych odpowiedzi. Spróbuj jeszcze raz!'):E&&!lvUp&&!streakUp?`Rozwiązano ${uniq} ${pl(uniq,'zadanie','zadania','zadań')}. Dobra robota!`:L.kind==='jump'?(pass?`Odblokowano lekcje aż do dnia ${L.to+1}.`:'Test przeskoku wymaga 70% poprawnych odpowiedzi. Możesz spróbować ponownie albo przerobić te lekcje po kolei.'):dead?'Nic straconego – spróbuj jeszcze raz, tym razem pójdzie lepiej.':!pass?`${L.kind==='plan'?'Żeby zaliczyć ten dzień, potrzeba':'Żeby lekcja się liczyła, potrzeba'} co najmniej ${L.type==='test'?70:60}% poprawnych odpowiedzi. Spróbuj jeszcze raz!`:dayUp&&L.idx+1>=plan(L.g).length?'Cały plan roku ukończony. Jesteś mistrzem matematyki!':streakUp?`Seria rośnie: ${S.streak} ${S.streak===1?'dzień':'dni'} z rzędu! ${frzMsg}`:lvUp?`Temat „${T[one].name}” ma teraz ★ ${S.t[one].lv}.`:'Dobra robota, ćwiczenie czyni mistrza.'}</p>
  <div class="stats"><div class="stat hot"><b data-cu="${L.xp}" data-pre="+">+${L.xp}</b><span>XP</span></div>${E?`<div class="stat"><b>${L.good}</b><span>${pl(L.good,'dobre rozwiązanie','dobre rozwiązania','dobrych rozwiązań')}</span></div>`:''}<div class="stat"><b data-cu="${accuracy}" data-suf="%">${accuracy}%</b><span>poprawnie</span></div>${L.unsolved?`<div class="stat"><b>${L.unsolved}</b><span>${pl(L.unsolved,'pominięte zadanie','pominięte zadania','pominiętych zadań')} – nie liczą się</span></div>`:''}<div class="stat"><b data-cu="${secs}" data-t="1">${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b><span>czas</span></div></div>
  ${nb.length?`<div class="newb">${nb.map(b=>`<div class="bdg got"><i>${b[1]}</i><span><b>${b.w?'Nowość w szafie liska':'Nowa odznaka'}: ${b[2]}</b><small>${b[3]}</small></span></div>`).join('')}</div>`:''}${L.dblNew?'<p class="dblmsg">⚡ Trzeci dzień z rzędu z osiągniętym celem! Przez 15 minut zdobywasz podwójne XP.</p>':L.dblXp?'<p class="dblmsg">⚡ Podwójne XP – punkty z tej lekcji liczą się razy dwa!</p>':''}${L.kind==='rev'?rvEndHTML():''}${Q?qResHTML():''}${xpToday()>=S.goal&&xpToday()-L.xp<S.goal?'<p style="font-weight:800;color:var(--ok)">Cel dzienny osiągnięty!</p>':''}</div>`;
  $('lFoot').className='lfoot';
  const ts=L.kind==='topic'?topicsOf(T[L.topic].g):[],nx=ts[ts.findIndex(t=>t.id===L.topic)+1];
  const mleft=L.kind==='mist'?mistOf(S.grade||4).length:0;
- const again=L.kind==='mist'?(mleft?`<button class="big blue" id="again">Dalej poprawiaj (${mleft})</button>`:''):Q?'<button class="big blue" id="again">Powtórz quiz</button><button class="big blue" id="newQ">Nowy quiz</button>':L.kind==='topic'||(L.kind!=='daily'&&!pass)?`<button class="big blue" id="again">${E?'Ćwicz dalej':dead||!pass?'Spróbuj ponownie':'Jeszcze raz'}</button>`:'';
+ const again=L.kind==='mist'?(mleft?`<button class="big blue" id="again">Dalej poprawiaj (${mleft})</button>`:''):Q?(L.spr||L.exam?'<button class="big blue" id="again">Napisz jeszcze raz</button>':'<button class="big blue" id="again">Powtórz quiz</button><button class="big blue" id="newQ">Nowy quiz</button>'):L.kind==='topic'||(L.kind!=='daily'&&!pass)?`<button class="big blue" id="again">${E?'Ćwicz dalej':dead||!pass?'Spróbuj ponownie':'Jeszcze raz'}</button>`:'';
  $('lFootIn').innerHTML=`${again}${nx?`<button class="big blue" id="nxtT" title="${nx.name}">Następny temat →</button>`:''}<button class="big ok" id="fin">Dalej</button>`;
  countUp();if(streakUp&&!Q){const L0=L;setTimeout(()=>{if(L===L0&&L.phase==='end'&&$('lesson').classList.contains('on'))streakFx(before,S.streak)},900)}
  L.phase='end';endCnt();$('lCnt').hidden=true;const tp=L.topic,n=E?0:L.items.filter(x=>!x.re).length,pk=L.kind,pg=L.g,pi=L.idx,jt=L.to,qc=L.cfg;
@@ -2605,7 +2818,7 @@ function finish(dead){scrSet(false);
 }
 const ocena=p=>p>=98?'celujący (6)':p>=90?'bardzo dobry (5)':p>=75?'dobry (4)':p>=50?'dostateczny (3)':p>=30?'dopuszczający (2)':'niedostateczny (1)';
 function endIt(){if(!L||!L.endless||L.phase==='end')return;if(!L.ans){close();return}if(L.phase==='fb'){L.phase='x'}finish(false)}
-function close(){scrSet(false);$('lesson').classList.remove('on');document.body.style.overflow='';L=null;renderAll();if(view==='home')toCur()}
+function close(){scrSet(false);$('lTime').hidden=true;$('lesson').classList.remove('on');document.body.style.overflow='';L=null;renderAll();if(view==='home')toCur()}
 $('lCnt').onclick=()=>endIt();
 $('quit').onclick=()=>{if(!L||L.phase==='end'){close();return}if(L.endless){endIt();return}modal(`<h3 style="justify-content:center">Przerwać lekcję?</h3><p>Postęp tej lekcji przepadnie.</p><div class="row" style="justify-content:center"><button class="big blue" data-a="no">Ćwiczę dalej</button><button class="big bad" data-a="yes">Przerwij</button></div>`,a=>{if(a==='yes')close()})};
 document.addEventListener('keydown',e=>{if(!L||$('modal').classList.contains('on'))return;
