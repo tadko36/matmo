@@ -138,7 +138,7 @@ h2.s{font-size:26px;margin:30px 0 12px}
 .slot.act,.slot:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
 .q .slot{font-size:inherit;vertical-align:middle;margin:2px 4px;padding:2px}
 .slot.big1{width:min(100%,240px)}
-.unit{font:800 26px Nunito,sans-serif;margin-left:8px}
+.aunit{font:800 26px Nunito,sans-serif;margin-left:10px;color:var(--ink)}
 .wid{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
 .fx{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
 .fx2{display:inline-flex;flex-direction:column;align-items:center;gap:5px}
@@ -2812,7 +2812,7 @@ function makeUI(q){
  else if(blanks>=1&&(blanks===1||q.multi)){mode='blank';const A=q.multi?q.a.split('|'):[q.a];let k=0;
   qh=q.q.replace(BL,(m,p)=>p+box('inl','',Math.max(2.4,(fmt(+A[Math.min(k++,A.length-1)])||'').length+1.4)));
   if(q.multi)comp=v=>v.map(x=>x.trim()).join('|')}
- else{mode='num';const u=((q.show||'').match(/^[−\-\d\s\u00a0,]+?\s?([^\d\s,].*)$/)||[])[1]||'';w=`<span class="wid">${box('big1','Odpowiedź')}${u?`<span class="unit">${u}</span>`:''}</span>`}
+ else{mode='num';const u=((q.show||'').match(/^[−\-\d\s\u00a0,]+?\s?([^\d\s,].*)$/)||[])[1]||'';w=`<span class="wid">${box('big1','Odpowiedź')}${u?`<span class="aunit">${u}</span>`:''}</span>`}
  return{mode,qh,w,n:sl.length,cells:mode==='col',dir,comp,ready,help}}
 const POS=['jedności','dziesiątki','setki','tysiące','dziesiątki tysięcy','setki tysięcy','miliony'];
 function colSteps(c){const st=[];
@@ -2883,17 +2883,18 @@ $('lMain').addEventListener('click',e=>{if(e.target.id!=='hmore'||!L||L.phase!==
 const pad=n=>`<div class="pad" id="pad">${['7','8','9','⌫','4','5','6','−','1','2','3',',','','0',n>1?'→':'','OK'].map(k=>k?`<button data-k="${k}" aria-label="${k==='→'?'Następne pole':k==='⌫'?'Usuń':k}" ${k==='OK'?'style="background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 3px 0 var(--blueD);font-size:17px"':''}>${k}</button>`:'<span></span>').join('')}</div>`;
 /* ---------- brudnopis (rysowanie palcem / myszką) ---------- */
 function needScr(q,t){if(q.choices||q.time||q.wd||q.q.includes('class="pics'))return false;if(q.col)return true;const n=(strip(q.q).replace(/<[^>]+>/g,' ').match(/\d+(?:[,.]\d+)?/g)||[]).length;return t.g>=4?n>=2:t.g>=2&&n>=3}
-const scr={ctx:null,er:false,item:null,dr:null};
+const scr={ctx:null,er:false,item:null,dr:new Map()};
 function scrFit(){const c=$('scrC');if(!c.offsetParent)return;const r=c.getBoundingClientRect(),dp=devicePixelRatio||1,w=Math.round(r.width*dp),h=Math.round(r.height*dp);if(!w||!h||(c.width===w&&c.height===h))return;
  const o=document.createElement('canvas');o.width=c.width;o.height=c.height;if(c.width&&c.height)o.getContext('2d').drawImage(c,0,0);c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(o,0,0);x.setTransform(dp,0,0,dp,0,0);x.lineCap=x.lineJoin='round';scr.ctx=x}
 function scrClear(){const c=$('scrC');c.getContext('2d').clearRect(0,0,c.width*4,c.height*4)}
 function scrTool(er){scr.er=er;$('scrPen').setAttribute('aria-pressed',!er);$('scrEr').setAttribute('aria-pressed',er);$('scrC').classList.toggle('er',er)}
 function scrSet(on,it){const ls=$('lesson');ls.classList.toggle('hasScr',!!on);if(!on)ls.classList.remove('scrOpen');if(it!==scr.item){scr.item=it||null;scrClear();scrTool(false)}if(on)requestAnimationFrame(scrFit)}
 (()=>{const c=$('scrC');
- c.addEventListener('pointerdown',e=>{scrFit();const x=scr.ctx;if(!x)return;c.setPointerCapture(e.pointerId);scr.dr={x:e.offsetX,y:e.offsetY};
-  x.globalCompositeOperation=scr.er?'destination-out':'source-over';x.strokeStyle=getComputedStyle(c).color;x.lineWidth=scr.er?24:(e.pointerType==='pen'?2.2:3);x.beginPath();x.arc(e.offsetX,e.offsetY,x.lineWidth/2,0,7);x.fillStyle=x.strokeStyle;x.fill();e.preventDefault()});
- c.addEventListener('pointermove',e=>{if(!scr.dr)return;const x=scr.ctx,ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const p of(ev.length?ev:[e])){x.beginPath();x.moveTo(scr.dr.x,scr.dr.y);x.lineTo(p.offsetX,p.offsetY);x.stroke();scr.dr={x:p.offsetX,y:p.offsetY}}e.preventDefault()});
- const up=()=>scr.dr=null;c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+ const sty=(x,w)=>{x.globalCompositeOperation=scr.er?'destination-out':'source-over';x.strokeStyle=x.fillStyle=getComputedStyle(c).color;x.lineWidth=w};
+ c.addEventListener('pointerdown',e=>{scrFit();const x=scr.ctx;if(!x)return;try{c.setPointerCapture(e.pointerId)}catch(_){}const w=scr.er?24:(e.pointerType==='pen'?2.2:3);scr.dr.set(e.pointerId,{x:e.offsetX,y:e.offsetY,w});
+  sty(x,w);x.beginPath();x.arc(e.offsetX,e.offsetY,w/2,0,7);x.fill();e.preventDefault()});
+ c.addEventListener('pointermove',e=>{const d=scr.dr.get(e.pointerId);if(!d)return;const x=scr.ctx,ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];sty(x,d.w);for(const p of(ev.length?ev:[e])){x.beginPath();x.moveTo(d.x,d.y);x.lineTo(p.offsetX,p.offsetY);x.stroke();d.x=p.offsetX;d.y=p.offsetY}e.preventDefault()});
+ const up=e=>scr.dr.delete(e.pointerId);c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('lostpointercapture',up);
  $('scrPen').onclick=()=>scrTool(false);$('scrEr').onclick=()=>scrTool(true);$('scrClr').onclick=scrClear;$('scrX').onclick=()=>$('lesson').classList.remove('scrOpen');
  addEventListener('resize',()=>requestAnimationFrame(scrFit))})();
 /* ---------- czytanie zadań na głos ---------- */
