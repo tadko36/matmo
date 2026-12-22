@@ -606,7 +606,6 @@ button.gl{all:unset;cursor:pointer;border-bottom:2px dotted var(--blue);color:in
 .rays{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-150px 0 0 -130px;background:repeating-conic-gradient(#ffc83d55 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 4s linear infinite;-webkit-mask:radial-gradient(#000 30%,transparent 70%);mask:radial-gradient(#000 30%,transparent 70%)}@keyframes spin{to{transform:rotate(1turn)}}
 .cha3{opacity:0;visibility:hidden;animation:chrv .5s 1.7s forwards}@keyframes chrv{from{visibility:visible;opacity:0;transform:scale(.6)}to{visibility:visible;opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cha1,.cha2{display:none}.cha3{animation:none;opacity:1;visibility:visible}.chop{min-height:0}}
-.petch{display:flex;gap:8px;justify-content:center;margin:8px 0 4px}.pet{border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:6px 14px;font-weight:800;background:var(--card)}.pet.on{border-color:var(--blue);color:var(--blue)}
 .wline svg{max-width:640px;margin:0 auto}
 .wline .ax{stroke:var(--ink);stroke-width:3}.wline .axh{fill:var(--ink)}
 .wline .tk{stroke:var(--ink);stroke-width:2}.wline .tk.bg{stroke-width:3}
@@ -2320,18 +2319,18 @@ const wearOk=w=>{const[v,m]=w[4]();return v>=m};
 const wearNow=()=>{const W={...(S.wear||{})};if(W.hat===undefined&&new Date().getMonth()===11)W.hat='santa';return W};
 const wearSvg=()=>{const W=wearNow();return ['face','neck','hat'].map(sl=>{const w=WEAR.find(x=>x[0]===W[sl]&&x[1]===sl);return w&&wearOk(w)?w[5]:''}).join('')};
 function openWardrobe(){const W=wearNow();
- const html=`<div style="max-width:150px;margin:auto" id="wdPrev">${mascot()}</div><div class="petch">${Object.entries(PETS).map(([k,v])=>`<button class="pet${pet()===k?' on':''}" data-p="${k}" type="button">${v[0]}</button>`).join('')}</div><h3 style="justify-content:center">Szafa</h3><p class="muted" style="text-align:center;margin:0 0 10px">Za naukę odblokowujesz nowe dodatki. Kliknij, żeby przebrać liska.</p>
+ const html=`<div style="max-width:150px;margin:auto" id="wdPrev">${mascot()}</div><h3 style="justify-content:center">Szafa liska</h3><p class="muted" style="text-align:center;margin:0 0 10px">Za naukę odblokowujesz nowe dodatki. Kliknij, żeby przebrać liska.</p>
  <div class="wd">${WEAR.map(w=>{const[v,m]=w[4](),ok=v>=m,on=W[w[1]]===w[0];return`<button class="wdi${ok?'':' lk'}${on?' on':''}" data-w="${w[0]}" ${ok?'':'disabled'}><svg viewBox="${w[1]==='hat'?'50 0 100 70':w[1]==='face'?'35 55 130 70':'50 130 100 70'}">${w[5]}</svg><b>${w[2]}</b><small>${ok?(on?'Założone':'Załóż'):w[3]+(m>1?` (${Math.min(v,m)}/${m})`:'')}</small></button>`}).join('')}</div>
  <div style="text-align:center;margin-top:14px"><button class="big" data-a="x">Gotowe</button></div>`;
  modal(html,()=>{});const box=document.querySelector('#modal .wd');if(!box)return;
- document.querySelector('#modal .petch').onclick=e=>{const b=e.target.closest('.pet');if(!b)return;S.pet=b.dataset.p;save();document.querySelectorAll('#modal .pet').forEach(x=>x.classList.toggle('on',x===b));$('wdPrev').innerHTML=mascot();renderAll();toast(`${PETS[S.pet][0]} będzie teraz uczyć się z Tobą!`)};
+
  box.onclick=e=>{const b=e.target.closest('.wdi');if(!b||b.disabled)return;const w=WEAR.find(x=>x[0]===b.dataset.w);S.wear=S.wear||{};S.wear[w[1]]=wearNow()[w[1]]===w[0]?null:w[0];save();
   box.querySelectorAll('.wdi').forEach(x=>{const ww=WEAR.find(y=>y[0]===x.dataset.w),on=wearNow()[ww[1]]===ww[0];x.classList.toggle('on',on);if(!x.disabled)x.querySelector('small').textContent=on?'Założone':'Załóż'});
   $('wdPrev').innerHTML=mascot();if($('heroMascot'))$('heroMascot').innerHTML=mascot()}}
 /* ---------- mascot ---------- */
 let mascN=0;
 const PETS={fox:['Lisek','#ff8a1f','#ea6f0c','#fff4e4','#5a2a0c'],owl:['Sówka','#9a6a48','#7d5236','#f6e2bf','#4a2c18'],panda:['Panda','#fbfbfd','#dfe1ea','#ffffff','#26262e']};
-const pet=()=>PETS[S&&S.pet]?S.pet:'fox';
+const pet=()=>'fox';
 const mascot=(mood='happy',head)=>{const sad=mood==='sad',px=sad?-1:2,py=sad?4:1,pk=pet(),pf=pk==='fox',po=pk==='owl',pp=pk==='panda';
  const[,O,D,C,B]=PETS[pk],K='#2a1a0e',FT=po?'#f2a33a':B;
  const ear=f=>`<g${f?' transform="translate(200 0) scale(-1 1)"':''}>${pp?`<circle cx="50" cy="50" r="22" fill="${B}"/><circle cx="52" cy="52" r="11" fill="#4a4a55"/>`:po?`<path d="M40 76C34 52 34 34 40 18C56 30 70 44 80 56z" fill="${f?D:O}"/><path d="M44 60C42 48 42 38 45 30C53 38 60 46 66 54z" fill="${B}" opacity=".55"/>`:`<path d="M38 84C30 56 34 30 48 12C64 20 80 34 90 48z" fill="${f?D:O}"/><path d="M48 70C45 52 47 38 53 28C62 36 70 44 76 52z" fill="${B}"/>`}</g>`;
